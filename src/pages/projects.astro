@@ -1,0 +1,1230 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { url } from '@utils/url-utils';
+
+const pageTitle = 'Projects | Reemo Studio';
+const pageDescription =
+  'Complete directory of shipped apps, developer extensions, open-source web products, and archived experiments built by Reemo Studio.';
+
+interface ProjectItem {
+  id: string;
+  category: 'apps' | 'devtools' | 'web-ai' | 'archived';
+  kind: string;
+  title: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+  external?: boolean;
+  img?: string;
+  alt: string;
+}
+
+const allProjects: ProjectItem[] = [
+  {
+    id: 'spoolbook',
+    category: 'apps',
+    kind: 'Android and offline PWA',
+    title: 'Spoolbook',
+    description:
+      'Local-first 3D-printing filament inventory, print-usage ledger, and glass home-screen widgets with shared JSON backup.',
+    href: 'https://github.com/r48n34/3d--printer-filament-ms',
+    linkLabel: 'View on GitHub',
+    external: true,
+    img: '/projects/spoolbook.png',
+    alt: 'Spoolbook filament inventory and light and dark glass home-screen widgets',
+  },
+  {
+    id: 'db-graphers',
+    category: 'web-ai',
+    kind: 'Browser schema editor',
+    title: 'DB graphers',
+    description:
+      'Free ER diagram editor running in the browser. Draw tables and keys once, then export SQL, Prisma, Drizzle, Knex, Kysely, and Zod.',
+    href: 'https://db-erd-gen.vercel.app/',
+    linkLabel: 'Open DB graphers',
+    external: true,
+    img: '/projects/db-graphers.png',
+    alt: 'DB graphers browser ER diagram editor showing tables and foreign-key relationships',
+  },
+  {
+    id: 'tab-to-components',
+    category: 'devtools',
+    kind: 'Vite plugin on npm',
+    title: 'tab-to-components',
+    description:
+      'Dev-only Vite plugin for Alt+clicking any rendered React element to jump straight to its JSX source or copy its path.',
+    href: 'https://www.npmjs.com/package/tab-to-components',
+    linkLabel: 'View on npm',
+    external: true,
+    img: '/projects/tab-to-components.jpg',
+    alt: 'tab-to-components jumping from a browser button straight to its JSX source file',
+  },
+  {
+    id: 'global-color-picker',
+    category: 'devtools',
+    kind: 'Chrome extension',
+    title: 'Global Color Picker',
+    description:
+      'Sample exact colors from anywhere on your screen in one click and copy clean HEX or RGB values directly to your clipboard.',
+    href: 'https://chrome.google.com/webstore/detail/global-color-picker/iohmkhahkpicmogdfbnjkejnilbaccgg',
+    linkLabel: 'Chrome Web Store',
+    external: true,
+    alt: 'Global Color Picker Chrome extension sampling exact HEX and RGB colors',
+  },
+  {
+    id: 'sekai-sticker-v2',
+    category: 'web-ai',
+    kind: 'Offline-ready web app',
+    title: 'Sekai Sticker V2',
+    description:
+      'Browser sticker studio for designing, batch-generating, and exporting crisp Project Sekai packs with layers and portable JSON.',
+    href: 'https://github.com/r48n34/sekai-sticker-v2',
+    linkLabel: 'View on GitHub',
+    external: true,
+    img: '/projects/sekai-sticker-v2.png',
+    alt: 'Sekai Sticker V2 browser sticker studio banner with illustrated character stickers',
+  },
+  {
+    id: 'patterns-generator',
+    category: 'devtools',
+    kind: 'Figma plugin',
+    title: 'Patterns generator',
+    description:
+      'Build customizable shape patterns inside Figma in one click with rows, columns, density controls, templates, and presets.',
+    href: 'https://github.com/r48n34/Patterns-generator',
+    linkLabel: 'View on GitHub',
+    external: true,
+    img: '/projects/patterns-generator.png',
+    alt: 'Patterns generator Figma plugin UI showing shape density and grid controls',
+  },
+  {
+    id: 'modern-scoreboard',
+    category: 'apps',
+    kind: 'Open-source web app',
+    title: 'Modern Score Board',
+    description:
+      'Clean, distraction-free digital scoreboards for table tennis, badminton, and pickleball with instant browser play.',
+    href: 'https://modern-table-tennis-score-board.vercel.app/',
+    linkLabel: 'Open scoreboard',
+    external: true,
+    img: '/projects/modern-scoreboard.jpg',
+    alt: 'Modern Score Board glass scoreboard for table tennis, badminton, and pickleball',
+  },
+  {
+    id: 'reeodev',
+    category: 'web-ai',
+    kind: 'Reference library',
+    title: 'Reeodev',
+    description:
+      'Curated library of 500+ design and front-end development references, searchable immediately without signing up.',
+    href: 'https://reeodev.github.io/',
+    linkLabel: 'Open Reeodev',
+    external: true,
+    alt: 'Reeodev searchable library of design and front-end references',
+  },
+  {
+    id: 'mantine-import-table',
+    category: 'devtools',
+    kind: 'React library',
+    title: 'mantine-import-table',
+    description:
+      'Parses and validates XLSX and CSV spreadsheet uploads using Zod schemas with column mapping inside Mantine 7 and 8.',
+    href: 'https://mantine-import-table.vercel.app',
+    linkLabel: 'Open docs',
+    external: true,
+    alt: 'mantine-import-table spreadsheet import validation flow',
+  },
+  {
+    id: 'dsh-side-memo',
+    category: 'devtools',
+    kind: 'DeepSeek Harness plugin',
+    title: 'dsh-side-memo',
+    description:
+      'Toggleable right-side notes panel for DSH with searchable memos, inline images, labels, drag-to-chat, and Excel export.',
+    href: 'https://github.com/r48n34/dsh-side-memo',
+    linkLabel: 'View on GitHub',
+    external: true,
+    alt: 'dsh-side-memo right-side notes panel plugin for DeepSeek Harness',
+  },
+  {
+    id: 'local-tools',
+    category: 'web-ai',
+    kind: 'Privacy-first toolbox',
+    title: 'Local Tools',
+    description:
+      'Open-source collection of client-side browser utilities that run locally on your device with no file uploads required.',
+    href: 'https://github.com/r48n34/local-tools',
+    linkLabel: 'View on GitHub',
+    external: true,
+    alt: 'Local Tools client-side browser utility collection',
+  },
+  {
+    id: 'data-template-generator',
+    category: 'devtools',
+    kind: 'Developer utility',
+    title: 'Data Template Generator',
+    description:
+      'Lightweight utility for quickly building reusable custom data templates to streamline repetitive development work.',
+    href: 'https://github.com/r48n34/Data-Template-Generator',
+    linkLabel: 'View on GitHub',
+    external: true,
+    alt: 'Data Template Generator interface for structuring reusable templates',
+  },
+  {
+    id: 'leafers',
+    category: 'archived',
+    kind: 'Archived AI web app',
+    title: 'Leafers',
+    description:
+      'Deep learning Hong Kong plant recognition app backed by open Kaggle flower datasets (flower400 and flower258) with YOLOv5.',
+    href: 'https://leafers.vercel.app/',
+    linkLabel: 'Open Leafers',
+    external: true,
+    alt: 'Leafers Hong Kong plant recognition classifier',
+  },
+  {
+    id: 'health-adventure',
+    category: 'archived',
+    kind: 'Archived browser game',
+    title: '健康生活大冒險',
+    description:
+      'Four-stage interactive health adventure game with Easy, Hard, and Custom modes covering running, rhythm cues, and movement.',
+    href: '/game/index.html/',
+    linkLabel: 'Open game',
+    alt: 'Four-stage health adventure browser game progression',
+  },
+  {
+    id: 'game-of-life',
+    category: 'archived',
+    kind: 'Archived experiment',
+    title: 'Game of Life windows',
+    description:
+      'Conway cellular automaton built with p5.js that mirrors living and dead grid cells across tiled browser popup windows.',
+    href: '/game/play.html/',
+    linkLabel: 'Open experiment',
+    alt: 'Game of Life cellular automaton grid',
+  },
+  {
+    id: 'song-rng',
+    category: 'archived',
+    kind: 'Archived utility',
+    title: 'Play songs RNG',
+    description:
+      'Random YouTube song selector loaded from a curated text list with Enter-key triggering and saved playback history.',
+    href: '/randProj/randpp.html/',
+    linkLabel: 'Open tool',
+    alt: 'Play songs RNG audio selector waveform',
+  },
+  {
+    id: 'minecraft-school',
+    category: 'archived',
+    kind: 'Archived community page',
+    title: 'Minecraft school',
+    description:
+      'Showcase and download page for the LCCSC secondary school Minecraft 1.12 map created by 17-18 graduating students.',
+    href: '/school/newSchoool.html/',
+    linkLabel: 'Open page',
+    alt: 'Minecraft school isometric block campus',
+  },
+];
+
+const totalCount = allProjects.length;
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} activeNav="projects">
+  <!-- Hero: Perspective Tool Grid + Centered Headline (Image 2 direction) -->
+  <section class="projects-hero" aria-label="Reemo Studio projects">
+    <div class="ph-glow" aria-hidden="true"></div>
+
+    <div class="tile-stage" id="tileStage" aria-hidden="true">
+      <div class="tile-plane">
+        <!-- Row 1 -->
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15l4-6 4 6 4-6 4 6" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="#f97316" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="7" stroke="#f4f7fc" stroke-width="1.8" />
+            <path d="M12 5a7 7 0 010 14M5 12h14" stroke="#f4f7fc" stroke-width="1.6" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18V7l4.5 5L14 7l5 11" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17L17 7M10 7h7v7" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="tile-card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" fill="#38bdf8" />
+            <path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8" stroke="#d8f558" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" fill="url(#tileSpark)" />
+            <defs>
+              <linearGradient id="tileSpark" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8" />
+                <stop offset="0.55" stop-color="#34d399" />
+                <stop offset="1" stop-color="#d8f558" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="tile-card is-spacer"></div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4l8 15H4L12 4z" fill="#f4f7fc" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="#1f47e6" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="#38bdf8" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="#34d399" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="#d8f558" />
+          </svg>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M6 16c4-1 5-6 12-10-1 7-6 11-12 10z" stroke="#34d399" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M8 9l-3.5 3L8 15M16 9l3.5 3L16 15M13.5 5l-3 14" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8" stroke="#1f47e6" stroke-width="2" />
+            <circle cx="12" cy="12" r="3" fill="#d8f558" />
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="7" stroke="url(#tileRing)" stroke-width="3.2" stroke-dasharray="3 2" />
+            <defs>
+              <linearGradient id="tileRing" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f97316" />
+                <stop offset="0.5" stop-color="#ec4899" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="tile-card">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="6" width="16" height="12" rx="2.5" stroke="#a78bfa" stroke-width="1.9" />
+            <path d="M12 6v12M4 12h16" stroke="#a78bfa" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="tile-focus" id="tileFocus">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+          <rect x="7" y="7" width="12" height="12" rx="3" stroke="#f4f7fc" stroke-width="2.4" />
+          <rect x="17" y="17" width="12" height="12" rx="3" stroke="#f4f7fc" stroke-width="2.4" />
+          <circle cx="24" cy="12" r="2.2" fill="#d8f558" />
+        </svg>
+      </div>
+      <div class="tile-vignette"></div>
+    </div>
+
+    <div class="container ph-inner">
+      <h1 class="ph-title">Every project built by Reemo Studio</h1>
+      <p class="ph-lead">
+        Shipped apps, developer extensions, browser utilities, and earlier experiments collected in one place.
+      </p>
+      <div class="ph-action">
+        <a class="ph-cta" href="#catalog">Browse projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlight Showcase Bento Row (Image 3 direction) -->
+  <section class="section showcase-band" aria-labelledby="showcase-heading">
+    <div class="container">
+      <h2 id="showcase-heading" class="showcase-heading">Built across apps, tools, and web</h2>
+
+      <div class="showcase-grid">
+        <!-- Wide Card 1: Developer workflows -->
+        <a class="sc-card is-wide" href="#catalog" data-jump-filter="devtools">
+          <div class="sc-stage is-dusk-blue" aria-hidden="true">
+            <div class="sc-flow">
+              <div class="sc-flow-root">
+                <span class="sc-ok">✓</span>
+                <span>Release shipped</span>
+              </div>
+              <div class="sc-flow-list">
+                <div class="sc-flow-line"></div>
+                <div class="sc-flow-item">
+                  <span class="sc-dot" style="background:#5e8bff"></span>
+                  <span>tab-to-components · Vite plugin</span>
+                </div>
+                <div class="sc-flow-item">
+                  <span class="sc-dot" style="background:#38bdf8"></span>
+                  <span>Global Color Picker · Chrome</span>
+                </div>
+                <div class="sc-flow-item">
+                  <span class="sc-dot" style="background:#d8f558"></span>
+                  <span>dsh-side-memo · DSH plugin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sc-progress" aria-hidden="true"></div>
+          <p class="sc-copy">
+            <strong>Focused developer tools</strong> built to remove daily friction across React, Vite, Figma, Chrome, and spreadsheets.
+          </p>
+        </a>
+
+        <!-- Card 2: Local-first apps -->
+        <a class="sc-card" href="#catalog" data-jump-filter="apps">
+          <div class="sc-stage is-dusk-green" aria-hidden="true">
+            <svg class="sc-map" viewBox="0 0 320 260" fill="none">
+              <g fill="rgba(244,247,252,0.22)">
+                <circle cx="48" cy="64" r="2" /><circle cx="64" cy="64" r="2" /><circle cx="80" cy="64" r="2" />
+                <circle cx="48" cy="80" r="2" /><circle cx="64" cy="80" r="2" /><circle cx="80" cy="80" r="2" /><circle cx="96" cy="80" r="2" />
+                <circle cx="64" cy="96" r="2" /><circle cx="80" cy="96" r="2" /><circle cx="96" cy="96" r="2" /><circle cx="112" cy="96" r="2" />
+                <circle cx="80" cy="112" r="2" /><circle cx="96" cy="112" r="2" /><circle cx="112" cy="112" r="2" />
+                <circle cx="96" cy="128" r="2" /><circle cx="112" cy="128" r="2" />
+                <circle cx="96" cy="144" r="2" /><circle cx="112" cy="144" r="2" />
+                <circle cx="112" cy="160" r="2" /><circle cx="128" cy="160" r="2" />
+
+                <circle cx="176" cy="48" r="2" /><circle cx="192" cy="48" r="2" /><circle cx="208" cy="48" r="2" />
+                <circle cx="160" cy="64" r="2" /><circle cx="176" cy="64" r="2" /><circle cx="192" cy="64" r="2" /><circle cx="208" cy="64" r="2" /><circle cx="224" cy="64" r="2" /><circle cx="240" cy="64" r="2" />
+                <circle cx="160" cy="80" r="2" /><circle cx="176" cy="80" r="2" /><circle cx="192" cy="80" r="2" /><circle cx="208" cy="80" r="2" /><circle cx="224" cy="80" r="2" /><circle cx="240" cy="80" r="2" /><circle cx="256" cy="80" r="2" />
+                <circle cx="176" cy="96" r="2" /><circle cx="192" cy="96" r="2" /><circle cx="208" cy="96" r="2" /><circle cx="224" cy="96" r="2" /><circle cx="240" cy="96" r="2" /><circle cx="256" cy="96" r="2" /><circle cx="272" cy="96" r="2" />
+                <circle cx="176" cy="112" r="2" /><circle cx="192" cy="112" r="2" /><circle cx="208" cy="112" r="2" /><circle cx="224" cy="112" r="2" /><circle cx="240" cy="112" r="2" /><circle cx="256" cy="112" r="2" />
+                <circle cx="192" cy="128" r="2" /><circle cx="208" cy="128" r="2" /><circle cx="224" cy="128" r="2" /><circle cx="240" cy="128" r="2" />
+                <circle cx="192" cy="144" r="2" /><circle cx="208" cy="144" r="2" /><circle cx="224" cy="144" r="2" />
+                <circle cx="208" cy="160" r="2" /><circle cx="224" cy="160" r="2" />
+                <circle cx="256" cy="176" r="2" /><circle cx="272" cy="176" r="2" />
+                <circle cx="256" cy="192" r="2" /><circle cx="272" cy="192" r="2" />
+              </g>
+              <g>
+                <circle cx="88" cy="114" r="18" fill="#0f1218" stroke="#f4f7fc" stroke-width="2" />
+                <circle cx="88" cy="114" r="8" fill="#38bdf8" />
+                <circle cx="212" cy="108" r="20" fill="#0f1218" stroke="#f4f7fc" stroke-width="2" />
+                <circle cx="212" cy="108" r="9" fill="#d8f558" />
+                <circle cx="262" cy="178" r="15" fill="#0f1218" stroke="#f4f7fc" stroke-width="1.8" />
+                <circle cx="262" cy="178" r="6" fill="#34d399" />
+              </g>
+            </svg>
+          </div>
+          <p class="sc-copy"><strong>Local-first apps</strong></p>
+        </a>
+
+        <!-- Card 3: Web and AI index menu -->
+        <a class="sc-card" href="#catalog" data-jump-filter="web-ai">
+          <div class="sc-stage is-dusk-slate" aria-hidden="true">
+            <div class="sc-menu">
+              <div class="sc-menu-row"><span>DB graphers</span><span>SQL</span></div>
+              <div class="sc-menu-row"><span>Sekai Sticker V2</span><span>PNG</span></div>
+              <div class="sc-menu-row"><span>Reeodev</span><span>500+</span></div>
+              <div class="sc-menu-row"><span>Local Tools</span><span>Web</span></div>
+              <div class="sc-menu-row is-active"><span>Archived pages</span><span>5</span></div>
+            </div>
+          </div>
+          <p class="sc-copy"><strong>Web and AI products</strong></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Filterable Project Directory -->
+  <section class="section section-obsidian catalog-section" id="catalog" aria-labelledby="catalog-heading">
+    <div class="container">
+      <div class="catalog-head">
+        <h2 id="catalog-heading" class="section-heading">All projects.</h2>
+        <span class="catalog-count" id="catalogCount">{totalCount} projects</span>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter all projects">
+        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-catalog-filter="all">
+          All projects
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-catalog-filter="apps">
+          Apps
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-catalog-filter="devtools">
+          Developer tools
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-catalog-filter="web-ai">
+          Web and AI
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-catalog-filter="archived">
+          Archived
+        </button>
+      </div>
+
+      <div class="catalog-grid">
+        {allProjects.map((item) => {
+          const itemHref = item.external ? item.href : url(item.href);
+          const linkAttrs = item.external
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {};
+
+          return (
+            <article class="catalog-card" data-category={item.category}>
+              <a class="catalog-visual" href={itemHref} {...linkAttrs} aria-label={`Open ${item.title}`}>
+                {item.img ? (
+                  <img src={item.img} alt={item.alt} loading="lazy" />
+                ) : item.id === 'global-color-picker' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <rect x="48" y="48" width="248" height="264" rx="18" fill="url(#pgGcpGrad)" fill-opacity="0.22" stroke="rgba(255,255,255,0.12)" />
+                    <defs>
+                      <linearGradient id="pgGcpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0750cd" />
+                        <stop offset="50%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#d8f558" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="172" cy="180" r="70" fill="#0c1528" stroke="#f4f7fc" stroke-width="4" />
+                    <rect x="136" y="144" width="36" height="36" fill="#1f47e6" stroke="#d8f558" stroke-width="2.5" />
+                    <rect x="172" y="144" width="36" height="36" fill="#38bdf8" />
+                    <rect x="136" y="180" width="36" height="36" fill="#2563eb" />
+                    <rect x="172" y="180" width="36" height="36" fill="#34d399" />
+                    <rect x="336" y="72" width="256" height="216" rx="16" fill="#101520" stroke="rgba(255,255,255,0.12)" />
+                    <rect x="364" y="110" width="200" height="46" rx="10" fill="#151b29" />
+                    <rect x="378" y="122" width="22" height="22" rx="6" fill="#1f47e6" />
+                    <text x="412" y="138" fill="#f4f7fc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">#1F47E6</text>
+                    <rect x="364" y="168" width="200" height="46" rx="10" fill="#151b29" />
+                    <rect x="378" y="180" width="22" height="22" rx="6" fill="#38bdf8" />
+                    <text x="412" y="196" fill="#f4f7fc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">31, 71, 230</text>
+                    <circle cx="378" cy="246" r="9" fill="#1f47e6" />
+                    <circle cx="406" cy="246" r="9" fill="#38bdf8" />
+                    <circle cx="434" cy="246" r="9" fill="#34d399" />
+                    <circle cx="462" cy="246" r="9" fill="#d8f558" />
+                  </svg>
+                ) : item.id === 'reeodev' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <rect x="130" y="54" width="380" height="252" rx="18" fill="#101520" stroke="rgba(255,255,255,0.12)" />
+                    <text x="166" y="102" fill="#f4f7fc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="18" font-weight="800">500+ references</text>
+                    <line x1="166" y1="122" x2="474" y2="122" stroke="rgba(255,255,255,0.08)" />
+                    <rect x="166" y="144" width="14" height="14" rx="4" fill="#5e8bff" />
+                    <rect x="194" y="146" width="160" height="10" rx="5" fill="rgba(255,255,255,0.22)" />
+                    <rect x="166" y="182" width="14" height="14" rx="4" fill="#d8f558" />
+                    <rect x="194" y="184" width="210" height="10" rx="5" fill="rgba(255,255,255,0.22)" />
+                    <rect x="166" y="220" width="14" height="14" rx="4" fill="#38bdf8" />
+                    <rect x="194" y="222" width="132" height="10" rx="5" fill="rgba(255,255,255,0.22)" />
+                    <rect x="166" y="258" width="14" height="14" rx="4" fill="#34d399" />
+                    <rect x="194" y="260" width="184" height="10" rx="5" fill="rgba(255,255,255,0.22)" />
+                  </svg>
+                ) : item.id === 'mantine-import-table' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <rect x="110" y="64" width="420" height="232" rx="16" fill="#101520" stroke="rgba(255,255,255,0.12)" />
+                    <rect x="142" y="96" width="356" height="36" rx="8" fill="#183066" />
+                    <text x="160" y="120" fill="#f4f7fc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700">XLSX / CSV</text>
+                    <text x="418" y="120" fill="#d8f558" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="700">Zod valid</text>
+                    <rect x="142" y="152" width="108" height="28" rx="6" fill="rgba(52,211,153,0.18)" />
+                    <rect x="266" y="152" width="108" height="28" rx="6" fill="rgba(255,255,255,0.08)" />
+                    <rect x="390" y="152" width="108" height="28" rx="6" fill="rgba(52,211,153,0.18)" />
+                    <rect x="142" y="196" width="108" height="28" rx="6" fill="rgba(255,255,255,0.08)" />
+                    <rect x="266" y="196" width="108" height="28" rx="6" fill="rgba(52,211,153,0.18)" />
+                    <rect x="390" y="196" width="108" height="28" rx="6" fill="rgba(255,255,255,0.08)" />
+                    <rect x="142" y="240" width="108" height="28" rx="6" fill="rgba(52,211,153,0.18)" />
+                    <rect x="266" y="240" width="108" height="28" rx="6" fill="rgba(52,211,153,0.18)" />
+                    <rect x="390" y="240" width="108" height="28" rx="6" fill="rgba(255,255,255,0.08)" />
+                  </svg>
+                ) : item.id === 'dsh-side-memo' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <rect x="88" y="54" width="290" height="252" rx="14" fill="#0f131d" stroke="rgba(255,255,255,0.08)" />
+                    <rect x="116" y="92" width="196" height="14" rx="7" fill="rgba(255,255,255,0.14)" />
+                    <rect x="116" y="122" width="228" height="14" rx="7" fill="rgba(255,255,255,0.1)" />
+                    <rect x="116" y="168" width="150" height="14" rx="7" fill="rgba(31,71,230,0.45)" />
+                    <rect x="116" y="250" width="234" height="34" rx="10" fill="#151b29" stroke="rgba(255,255,255,0.1)" />
+                    <rect x="396" y="54" width="156" height="252" rx="14" fill="#131926" stroke="rgba(216,245,88,0.45)" stroke-width="1.5" />
+                    <text x="418" y="88" fill="#d8f558" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="800">Side memo</text>
+                    <rect x="418" y="108" width="112" height="50" rx="8" fill="#1b2334" />
+                    <rect x="418" y="170" width="112" height="50" rx="8" fill="#1b2334" />
+                    <rect x="418" y="232" width="112" height="50" rx="8" fill="#1b2334" />
+                  </svg>
+                ) : item.id === 'local-tools' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <circle cx="320" cy="180" r="118" fill="#132245" fill-opacity="0.55" />
+                    <rect x="248" y="160" width="144" height="106" rx="18" fill="#101520" stroke="#1f47e6" stroke-width="3" />
+                    <path d="M278 160v-26a42 42 0 0184 0v26" fill="none" stroke="#d8f558" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="320" cy="206" r="12" fill="#d8f558" />
+                    <rect x="315" y="212" width="10" height="24" rx="5" fill="#d8f558" />
+                  </svg>
+                ) : item.id === 'data-template-generator' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <rect x="132" y="64" width="376" height="232" rx="16" fill="#101520" stroke="rgba(255,255,255,0.12)" />
+                    <text x="168" y="128" fill="#38bdf8" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="22" font-weight="700">{`{`}</text>
+                    <rect x="206" y="114" width="136" height="14" rx="7" fill="#d8f558" fill-opacity="0.85" />
+                    <rect x="206" y="150" width="224" height="14" rx="7" fill="#1f47e6" />
+                    <rect x="206" y="186" width="178" height="14" rx="7" fill="#34d399" />
+                    <rect x="206" y="222" width="248" height="14" rx="7" fill="rgba(255,255,255,0.22)" />
+                    <text x="168" y="266" fill="#38bdf8" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="22" font-weight="700">{`}`}</text>
+                  </svg>
+                ) : item.id === 'leafers' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <g stroke="rgba(216,245,88,0.65)" stroke-width="3" fill="none" stroke-linecap="round">
+                      <path d="M210 92V64H238" /><path d="M402 64H430V92" />
+                      <path d="M210 268V296H238" /><path d="M402 296H430V268" />
+                    </g>
+                    <path d="M320 278 C236 254, 214 166, 320 78 C426 166, 404 254, 320 278 Z" fill="#183066" stroke="#1f47e6" stroke-width="3" />
+                    <path d="M320 278 C272 242, 262 168, 320 96 C378 168, 368 242, 320 278 Z" fill="#1f47e6" fill-opacity="0.65" />
+                    <path d="M320 108 V292" stroke="#d8f558" stroke-width="3" stroke-linecap="round" />
+                    <path d="M320 160 L282 134 M320 198 L358 170 M320 234 L280 208" stroke="#d8f558" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                ) : item.id === 'health-adventure' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <line x1="80" y1="266" x2="560" y2="266" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+                    <rect x="96" y="176" width="88" height="90" rx="10" fill="#132245" />
+                    <rect x="216" y="138" width="88" height="128" rx="10" fill="#183066" />
+                    <rect x="336" y="102" width="88" height="164" rx="10" fill="#1f47e6" />
+                    <rect x="456" y="74" width="88" height="192" rx="10" fill="#d8f558" />
+                  </svg>
+                ) : item.id === 'game-of-life' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <g stroke="rgba(255,255,255,0.08)" stroke-width="1.5">
+                      <path d="M128 48V312M192 48V312M256 48V312M320 48V312M384 48V312M448 48V312M512 48V312" />
+                      <path d="M80 80H560M80 144H560M80 208H560M80 272H560" />
+                    </g>
+                    <rect x="194" y="82" width="60" height="60" rx="6" fill="#d8f558" />
+                    <rect x="258" y="146" width="60" height="60" rx="6" fill="#d8f558" />
+                    <rect x="130" y="210" width="60" height="60" rx="6" fill="#1f47e6" />
+                    <rect x="194" y="210" width="60" height="60" rx="6" fill="#1f47e6" />
+                    <rect x="258" y="210" width="60" height="60" rx="6" fill="#d8f558" />
+                    <rect x="386" y="82" width="60" height="60" rx="6" fill="#183066" />
+                    <rect x="450" y="146" width="60" height="60" rx="6" fill="#1f47e6" />
+                  </svg>
+                ) : item.id === 'song-rng' ? (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <rect x="112" y="148" width="22" height="64" rx="11" fill="#183066" />
+                    <rect x="152" y="114" width="22" height="132" rx="11" fill="#1f47e6" />
+                    <rect x="192" y="136" width="22" height="88" rx="11" fill="#183066" />
+                    <rect x="232" y="86" width="22" height="188" rx="11" fill="#d8f558" />
+                    <rect x="272" y="122" width="22" height="116" rx="11" fill="#1f47e6" />
+                    <rect x="312" y="68" width="22" height="224" rx="11" fill="#d8f558" />
+                    <rect x="352" y="108" width="22" height="144" rx="11" fill="#1f47e6" />
+                    <rect x="392" y="132" width="22" height="96" rx="11" fill="#183066" />
+                    <rect x="432" y="96" width="22" height="168" rx="11" fill="#1f47e6" />
+                    <rect x="472" y="142" width="22" height="76" rx="11" fill="#183066" />
+                    <rect x="512" y="118" width="22" height="124" rx="11" fill="#1f47e6" />
+                    <circle cx="323" cy="180" r="38" fill="#090b10" fill-opacity="0.88" stroke="#d8f558" stroke-width="2.5" />
+                    <path d="M314 162 L344 180 L314 198 Z" fill="#d8f558" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 640 360" width="640" height="360" aria-hidden="true">
+                    <rect width="640" height="360" fill="#090b10" />
+                    <polygon points="320,62 464,144 320,226 176,144" fill="#1f47e6" />
+                    <polygon points="176,144 320,226 320,310 176,228" fill="#132245" />
+                    <polygon points="464,144 320,226 320,310 464,228" fill="#183066" />
+                    <polygon points="320,90 404,138 320,186 236,138" fill="#d8f558" fill-opacity="0.9" />
+                  </svg>
+                )}
+              </a>
+
+              <div class="catalog-body">
+                <p class="catalog-kind">{item.kind}</p>
+                <h3 class="catalog-title">
+                  <a href={itemHref} {...linkAttrs}>{item.title}</a>
+                </h3>
+                <p class="catalog-desc">{item.description}</p>
+                <a class="catalog-link" href={itemHref} {...linkAttrs}>
+                  {item.linkLabel} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const catalogTabs = document.querySelectorAll('[data-catalog-filter]');
+    const catalogCards = document.querySelectorAll('.catalog-card');
+    const catalogCount = document.getElementById('catalogCount');
+
+    const applyFilter = (filter) => {
+      let visible = 0;
+      catalogTabs.forEach((tab) => {
+        const active = tab.getAttribute('data-catalog-filter') === filter;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      catalogCards.forEach((card) => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (catalogCount) {
+        catalogCount.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+      }
+    };
+
+    catalogTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        applyFilter(tab.getAttribute('data-catalog-filter') || 'all');
+      });
+    });
+
+    document.querySelectorAll('[data-jump-filter]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const target = card.getAttribute('data-jump-filter') || 'all';
+        applyFilter(target);
+      });
+    });
+
+    const stage = document.getElementById('tileStage');
+    const focusTile = document.getElementById('tileFocus');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (stage && focusTile && !reducedMotion) {
+      let rafId = 0;
+      let tx = 0;
+      let ty = 0;
+      const update = () => {
+        rafId = 0;
+        focusTile.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px))`;
+      };
+      stage.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        tx = nx * 16;
+        ty = ny * 10;
+        if (!rafId) rafId = requestAnimationFrame(update);
+      });
+      stage.addEventListener('pointerleave', () => {
+        tx = 0;
+        ty = 0;
+        if (!rafId) rafId = requestAnimationFrame(update);
+      });
+    }
+  </script>
+</SiteLayout>
+
+<style>
+  /* Hero: Perspective tool tile stage (Image 2) */
+  .projects-hero {
+    position: relative;
+    padding-top: clamp(5.75rem, 8.5vw, 7.25rem);
+    padding-bottom: clamp(4.25rem, 7vw, 6rem);
+    background-color: var(--bg-obsidian);
+    overflow: hidden;
+  }
+
+  .ph-glow {
+    position: absolute;
+    inset-block-start: -12%;
+    inset-inline: 50%;
+    transform: translateX(-50%);
+    width: min(1240px, 145vw);
+    height: 540px;
+    background: radial-gradient(
+      ellipse 46% 52% at 50% 42%,
+      rgba(7, 80, 205, 0.28),
+      rgba(7, 80, 205, 0.08) 54%,
+      transparent 76%
+    );
+    pointer-events: none;
+  }
+
+  .tile-stage {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1040px);
+    height: clamp(230px, 31vw, 330px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 920px;
+    overflow: hidden;
+  }
+
+  .tile-plane {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.8vw, 1.5rem) clamp(1rem, 2.4vw, 2.1rem);
+    width: min(920px, 112%);
+    flex-shrink: 0;
+    transform: rotateX(40deg) scale(1.04);
+    transform-style: preserve-3d;
+    -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 36%, transparent 96%);
+    mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 36%, transparent 96%);
+  }
+
+  .tile-card {
+    aspect-ratio: 1.06 / 1;
+    border-radius: 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(160deg, #13161f 0%, #0b0d13 100%);
+    display: grid;
+    place-items: center;
+  }
+
+  .tile-card.is-spacer {
+    opacity: 0.28;
+  }
+
+  .tile-focus {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: clamp(78px, 8.6vw, 108px);
+    height: clamp(78px, 8.6vw, 108px);
+    border-radius: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background:
+      radial-gradient(circle at 72% 28%, rgba(56, 189, 248, 0.34), transparent 62%),
+      radial-gradient(circle at 30% 78%, rgba(7, 80, 205, 0.42), transparent 65%),
+      linear-gradient(155deg, #252b3b 0%, #141822 100%);
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .tile-vignette {
+    position: absolute;
+    inset: auto 0 0;
+    height: 110px;
+    background: linear-gradient(180deg, rgba(9, 11, 16, 0) 0%, rgba(9, 11, 16, 0.72) 60%, #090b10 100%);
+    pointer-events: none;
+  }
+
+  .ph-inner {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(0.75rem, 2vw, 1.75rem);
+    text-align: center;
+  }
+
+  .ph-title {
+    margin: 0 auto;
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 5.8vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+    color: var(--ink);
+  }
+
+  .ph-lead {
+    margin: 1.15rem auto 0;
+    max-width: 48ch;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .ph-action {
+    margin-top: 1.75rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ph-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1.5rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line-strong);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition:
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .ph-cta:hover,
+  .ph-cta:focus-visible {
+    border-color: var(--accent);
+    background-color: rgba(216, 245, 88, 0.08);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* Showcase Bento Row (Image 3) */
+  .showcase-band {
+    background-color: var(--bg-obsidian);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
+  }
+
+  .showcase-heading {
+    margin: 0 0 2rem;
+    max-width: 18ch;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .sc-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .sc-card:hover,
+  .sc-card:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .sc-stage {
+    position: relative;
+    height: clamp(270px, 28vw, 360px);
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .sc-stage.is-dusk-blue {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 105%, rgba(7, 80, 205, 0.36), transparent 70%),
+      linear-gradient(175deg, #2d2c28 0%, #262934 56%, #181d29 100%);
+  }
+
+  .sc-stage.is-dusk-green {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 105%, rgba(52, 211, 153, 0.2), transparent 70%),
+      linear-gradient(175deg, #2b2c27 0%, #21262c 58%, #151b20 100%);
+  }
+
+  .sc-stage.is-dusk-slate {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 105%, rgba(167, 139, 250, 0.22), transparent 70%),
+      linear-gradient(175deg, #2d2a28 0%, #23222b 58%, #171620 100%);
+  }
+
+  .sc-progress {
+    height: 2px;
+    width: 100%;
+    margin-top: 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1f47e6 0%, #38bdf8 55%, #d8f558 100%);
+  }
+
+  .sc-copy {
+    margin: 0.85rem 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+
+  .sc-card:not(.is-wide) .sc-copy {
+    margin-top: calc(0.7rem + 2px + 0.85rem);
+  }
+
+  .sc-copy strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .sc-flow {
+    width: min(100%, 340px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .sc-flow-root {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.78rem 1rem;
+    border-radius: 0.75rem;
+    background-color: rgba(11, 13, 19, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .sc-ok {
+    color: #34d399;
+    font-weight: 800;
+  }
+
+  .sc-flow-list {
+    position: relative;
+    padding-left: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.62rem;
+  }
+
+  .sc-flow-line {
+    position: absolute;
+    left: 0.72rem;
+    top: -0.8rem;
+    bottom: 1.25rem;
+    border-left: 1px dashed rgba(255, 255, 255, 0.25);
+  }
+
+  .sc-flow-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.66rem 0.95rem;
+    border-radius: 0.7rem;
+    background-color: rgba(11, 13, 19, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .sc-flow-item::before {
+    content: '';
+    position: absolute;
+    left: -1.03rem;
+    top: 50%;
+    width: 1.03rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  }
+
+  .sc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sc-map {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .sc-menu {
+    width: min(100%, 236px);
+    padding: 0.55rem;
+    border-radius: 0.85rem;
+    background-color: rgba(12, 14, 20, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sc-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.72rem;
+    border-radius: 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-menu-row.is-active {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Complete Project Catalog */
+  .catalog-section {
+    scroll-margin-top: 4.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .catalog-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .catalog-count {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .catalog-card {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .catalog-card[hidden] {
+    display: none;
+  }
+
+  .catalog-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background-color: #0b1019;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    aspect-ratio: 16 / 9;
+    transition:
+      border-color 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+
+  .catalog-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .catalog-visual svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .catalog-visual:hover,
+  .catalog-visual:focus-visible {
+    border-color: rgba(216, 245, 88, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .catalog-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 1.15rem;
+    flex: 1;
+  }
+
+  .catalog-kind {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .catalog-title {
+    margin: 0.3rem 0 0;
+    font-size: var(--text-body);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .catalog-title a:hover,
+  .catalog-title a:focus-visible {
+    color: var(--accent);
+  }
+
+  .catalog-desc {
+    margin: 0.55rem 0 0;
+    max-width: 58ch;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .catalog-link {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .catalog-link:hover,
+  .catalog-link:focus-visible {
+    opacity: 0.85;
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 960px) {
+    .showcase-grid {
+      grid-template-columns: 1fr;
+    }
+    .sc-stage {
+      height: 280px;
+    }
+    .sc-card:not(.is-wide) .sc-copy {
+      margin-top: 0.85rem;
+    }
+    .catalog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tile-stage {
+      height: 205px;
+    }
+    .tile-plane {
+      width: 520px;
+      gap: 0.65rem;
+    }
+    .tile-card {
+      border-radius: 0.85rem;
+    }
+    .ph-title {
+      font-size: clamp(2rem, 9.5vw, 2.75rem);
+      max-width: 13ch;
+    }
+  }
+</style>

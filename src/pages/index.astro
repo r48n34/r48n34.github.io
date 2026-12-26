@@ -259,10 +259,15 @@ const featuredProjects = [
   <section class="section section-obsidian" id="projects" aria-labelledby="projects-heading">
     <div class="container">
       <div class="projects-head">
-        <h2 id="projects-heading" class="section-heading">Selected work.</h2>
-        <p class="section-sub">
-          Shipped products and open-source tools built by Reemo Studio.
-        </p>
+        <div>
+          <h2 id="projects-heading" class="section-heading">Selected work.</h2>
+          <p class="section-sub">
+            Shipped products and open-source tools built by Reemo Studio.
+          </p>
+        </div>
+        <a class="projects-all-link" href={url('/projects/')}>
+          All projects <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <div class="filter-tabs" role="tablist" aria-label="Filter projects">
@@ -472,7 +477,72 @@ const featuredProjects = [
             <p class="mc-copy"><strong>mantine-import-table</strong> parses and validates XLSX and CSV uploads using Zod schemas inside Mantine 7/8.</p>
           </a>
 
-          <!-- Card 3: Archived experiments -->
+          <!-- Card 3: dsh-side-memo -->
+          <a class="more-card" href="https://github.com/r48n34/dsh-side-memo" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-flow">
+                <div class="mc-flow-root">
+                  <span class="mc-flow-ok">✓</span>
+                  Side memo panel
+                </div>
+                <div class="mc-flow-children">
+                  <div class="mc-flow-line"></div>
+                  <div class="mc-flow-item">
+                    <span class="mc-swatch" style="background:#34d399"></span>
+                    Labels &amp; starred
+                  </div>
+                  <div class="mc-flow-item">
+                    <span class="mc-swatch" style="background:#5e8bff"></span>
+                    Drag note to chat
+                  </div>
+                  <div class="mc-flow-item">
+                    <span class="mc-swatch" style="background:#d8f558"></span>
+                    Export Excel
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mc-copy"><strong>dsh-side-memo</strong> DeepSeek Harness side panel plugin for searchable notes, images, labels, drag-to-chat, and Excel export.</p>
+          </a>
+
+          <!-- Card 4: Local Tools -->
+          <a class="more-card" href="https://github.com/r48n34/local-tools" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-menu is-right">
+                <div class="mc-menu-head">Toolbox <span>▾</span></div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#34d399"></span>Browser-based</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#5e8bff"></span>No file uploads</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#d8f558"></span>Privacy-first</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#a78bfa"></span>Open source</div>
+              </div>
+              <div class="mc-fade"></div>
+            </div>
+            <p class="mc-copy"><strong>Local Tools</strong> open-source collection of browser-based utilities that run locally with no file uploads.</p>
+          </a>
+
+          <!-- Card 5: Data Template Generator -->
+          <a class="more-card" href="https://github.com/r48n34/Data-Template-Generator" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-note-stack">
+                <div class="mc-note-back"></div>
+                <div class="mc-note">
+                  <div class="mc-note-head">
+                    <span>Data template</span>
+                    <span>3/4</span>
+                  </div>
+                  <ul>
+                    <li class="is-done"><span class="mc-chk">✓</span>Add fields</li>
+                    <li class="is-done"><span class="mc-chk">✓</span>Set template</li>
+                    <li class="is-done"><span class="mc-chk">✓</span>Preview data</li>
+                    <li><span class="mc-circ"></span>Generate output</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="mc-copy"><strong>Data Template Generator</strong> quick, user-friendly utility for generating custom data templates to save development time.</p>
+          </a>
+
+          <!-- Card 6: Archived experiments -->
           <a class="more-card" href={url('/archived/')}>
             <div class="mc-stage" aria-hidden="true">
               <div class="mc-flow">
@@ -1657,6 +1727,38 @@ const featuredProjects = [
   /* Selected Projects */
   .projects-head {
     margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    flex-wrap: wrap;
+  }
+
+  .projects-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.05rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line-strong);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .projects-all-link:hover,
+  .projects-all-link:focus-visible {
+    border-color: var(--accent);
+    background-color: rgba(216, 245, 88, 0.08);
+    color: var(--accent);
+    transform: translateY(-1px);
   }
 
   .project-list {
