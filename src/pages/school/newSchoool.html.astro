@@ -1,209 +1,776 @@
-<!DOCTYPE html>
-<html>
-<head>
+---
+import { url } from '@utils/url-utils';
 
-    <meta charset='utf-8'>
-    <meta name="viewport" content="width=device-width, initial-scale=1 shrink-to-fit=no" />
-    <meta name="author" content="Reemo">
-    <meta name="keywords" content="LCCSC, lccs, Minecraft lccs,Minecraft lccsc,Minecraft Lccs ">
-    <meta name="description" content="Secondary school build in minectaft!?">
+const contributors = [
+  {
+    name: 'Rsyiaun',
+    role: 'Project supervisor',
+    img: '/schoolImgs/117111826_965983770530509_4096621781916101844_n.jpg',
+  },
+  {
+    name: 'chingbb',
+    role: 'Chair builder and indoor designer',
+    img: '/schoolImgs/pose_yubisashi_kakunin_sagyouin_man.png',
+  },
+  {
+    name: 'Eric Tsang',
+    role: 'Builder and references provider',
+    img: '/schoolImgs/116115551_195685578640799_6099121842176252547_n.jpg',
+  },
+  {
+    name: 'Jason',
+    role: 'Bob the Builder',
+    img: '/schoolImgs/bobo-4.png',
+  },
+  {
+    name: 'Greesy',
+    role: 'Redstone builder and server destroyer',
+    img: '/schoolImgs/96878842_243936813534006_2657381813193801728_n.jpg',
+  },
+  {
+    name: 'desolate0819',
+    role: 'Chair builder',
+    img: '/schoolImgs/wow.jpg',
+  },
+  {
+    name: 'Simon',
+    role: 'Junior builder',
+    img: '/schoolImgs/73010201_10206158413755776_7432905286181978112_n.jpg',
+  },
+  {
+    name: 'LoLo',
+    role: 'Creative director',
+    img: '/schoolImgs/eto_nezumi_head.png',
+  },
+  {
+    name: 'r48n34',
+    role: 'Server hoster',
+    img: '/schoolImgs/dogogogo.png',
+  },
+];
 
-    <title>Minecraft school</title>
-
-    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Tangerine"> -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
+const gallery = [
+  {
+    src: '/schoolImgs/p11-1.jpg',
+    caption: 'Courtyard and classroom wing under moonlight',
+    featured: true,
+  },
+  {
+    src: '/schoolImgs/20194-1.jpg',
+    caption: 'Assembly hall interior with stage balcony',
+    featured: false,
+  },
+  {
+    src: '/schoolImgs/p110110111.jpg',
+    caption: 'Main school facade at night',
+    featured: false,
+  },
+  {
+    src: '/schoolImgs/20181-1.jpg',
+    caption: 'Daylight basketball court and playground',
+    featured: false,
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1b7f4d" />
+    <meta name="author" content="Reemo Studio" />
+    <meta name="keywords" content="LCCSC, lccs, Minecraft lccs, Minecraft lccsc" />
+    <meta name="description" content="LCCSC secondary school recreated block by block in Minecraft 1.12 by 17-18 graduating students." />
+    <title>Minecraft school | Reemo Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
+      :root {
+        --bg: #f6f8f5;
+        --surface: #eaf1ea;
+        --surface-white: #ffffff;
+        --ink: #142219;
+        --ink-muted: #43574b;
+        --line: #d3dfd6;
+        --accent: #1b7f4d;
+        --accent-ink: #ffffff;
+        --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+        --text-heading: clamp(1.75rem, 3vw, 2.35rem);
+        --text-body: 1rem;
+        --text-sm: 0.875rem;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
 
-        .topWords{
-            font-size: 30px;
-            margin-top: 6px;
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+      }
+
+      /* Floating Header bleeding over Hero */
+      .site-header {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        z-index: 40;
+        transition:
+          background-color 200ms var(--ease-out),
+          border-color 200ms var(--ease-out),
+          color 200ms var(--ease-out),
+          backdrop-filter 200ms var(--ease-out);
+        border-bottom: 1px solid transparent;
+        color: #ffffff;
+      }
+
+      .site-header.is-scrolled {
+        background-color: rgba(246, 248, 245, 0.92);
+        border-bottom-color: var(--line);
+        backdrop-filter: blur(12px);
+        color: var(--ink);
+      }
+
+      .header-inner {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+        height: 4.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        opacity: 0.9;
+        white-space: nowrap;
+        transition: opacity 160ms var(--ease-out);
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        opacity: 1;
+        text-decoration: underline;
+        text-underline-offset: 0.25rem;
+      }
+
+      /* Full-bleed Campus Hero */
+      .hero {
+        position: relative;
+        min-height: min(92dvh, 780px);
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: clamp(3rem, 7vw, 5.25rem);
+        padding-top: 6rem;
+        overflow: hidden;
+        background-color: #163022;
+      }
+
+      .hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+      }
+
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(10, 22, 16, 0.5) 0%, rgba(10, 22, 16, 0.08) 38%, rgba(10, 22, 16, 0.78) 100%);
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        color: #ffffff;
+        max-width: 780px;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(2.85rem, 7.2vw, 5.8rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+      }
+
+      .hero-lead {
+        margin: 1.15rem 0 0;
+        max-width: 48ch;
+        font-size: var(--text-body);
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .hero-cta {
+        margin-top: 1.75rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.92rem 1.85rem;
+        border-radius: 999px;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        font-size: var(--text-body);
+        font-weight: 700;
+        transition:
+          transform 180ms var(--ease-out),
+          opacity 180ms var(--ease-out);
+      }
+
+      .hero-cta:hover,
+      .hero-cta:focus-visible {
+        transform: translateY(-2px);
+        opacity: 0.94;
+      }
+
+      /* Sections */
+      .section {
+        padding-block: clamp(4rem, 7vw, 6.25rem);
+      }
+
+      .section-tint {
+        background-color: var(--surface);
+      }
+
+      .section-heading {
+        margin: 0;
+        font-size: var(--text-heading);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+      }
+
+      .section-sub {
+        margin: 0.7rem 0 0;
+        max-width: 56ch;
+        font-size: var(--text-body);
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      /* Gallery */
+      .gallery-grid {
+        margin-top: 2.25rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .gallery-item {
+        margin: 0;
+      }
+
+      .gallery-item.is-featured {
+        grid-column: span 3;
+      }
+
+      .gallery-btn {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: transparent;
+        text-align: left;
+        cursor: zoom-in;
+        border-radius: 0.9rem;
+        overflow: hidden;
+      }
+
+      .gallery-btn img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 240ms var(--ease-out);
+      }
+
+      .gallery-item.is-featured .gallery-btn img {
+        aspect-ratio: 21 / 9;
+      }
+
+      .gallery-btn:hover img,
+      .gallery-btn:focus-visible img {
+        transform: scale(1.02);
+      }
+
+      .gallery-caption {
+        margin-top: 0.65rem;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      /* Progress & Notes Split */
+      .split-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: start;
+      }
+
+      .progress-row {
+        margin-top: 1.75rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .progress-label {
+        font-size: var(--text-body);
+        font-weight: 700;
+      }
+
+      .progress-pct {
+        font-size: var(--text-heading);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+
+      .progress-track {
+        margin-top: 0.6rem;
+        height: 12px;
+        border-radius: 999px;
+        background-color: var(--line);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 75%;
+        height: 100%;
+        border-radius: inherit;
+        background-color: var(--accent);
+      }
+
+      .build-list {
+        list-style: none;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .build-list li {
+        padding-block: 0.72rem;
+        border-bottom: 1px solid var(--line);
+        font-size: var(--text-body);
+        color: var(--ink);
+      }
+
+      .pause-note {
+        margin: 1.25rem 0 0;
+        font-size: var(--text-body);
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      .inline-code {
+        font-size: var(--text-sm);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        padding: 0.15rem 0.45rem;
+        border-radius: 0.35rem;
+        background-color: var(--surface-white);
+        border: 1px solid var(--line);
+      }
+
+      .notes-list {
+        list-style: none;
+        margin: 1.75rem 0 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .notes-list li {
+        padding-block: 1rem;
+        border-bottom: 1px solid var(--line);
+        font-size: var(--text-body);
+        line-height: 1.65;
+        color: var(--ink);
+      }
+
+      /* Contributors */
+      .roster-grid {
+        margin-top: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem 2.25rem;
+      }
+
+      .member {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .member img {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        background-color: var(--surface);
+      }
+
+      .member-name {
+        margin: 0;
+        font-size: var(--text-body);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .member-role {
+        margin: 0.25rem 0 0;
+        font-size: var(--text-sm);
+        line-height: 1.45;
+        color: var(--ink-muted);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #142219;
+        color: #e4ede6;
+        padding-block: 2.25rem;
+      }
+
+      .footer-inner {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: var(--text-sm);
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .footer-links a:hover,
+      .footer-links a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.25rem;
+      }
+
+      /* Lightbox Dialog */
+      dialog.lightbox {
+        width: min(1080px, calc(100% - 2rem));
+        padding: 0;
+        border: none;
+        border-radius: 1rem;
+        background-color: #0e1612;
+        color: #ffffff;
+        overflow: hidden;
+      }
+
+      dialog.lightbox::backdrop {
+        background-color: rgba(7, 14, 10, 0.82);
+        backdrop-filter: blur(4px);
+      }
+
+      .lightbox-img {
+        display: block;
+        width: 100%;
+        max-height: 76dvh;
+        object-fit: contain;
+        background-color: #0e1612;
+      }
+
+      .lightbox-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        font-size: var(--text-sm);
+      }
+
+      .lightbox-close {
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: transparent;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 900px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-
-        .bottomWords{
-            font-size: 18px;
+        .gallery-item.is-featured {
+          grid-column: span 2;
         }
-     
-    </style>    
-  
-</head>
-<body style="background-color: white; color: black;">
-    
+        .split-grid {
+          grid-template-columns: 1fr;
+        }
+        .roster-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
 
-    <div class="container" style="text-align: center; height: 100vh; display: flex; align-items: center; justify-content: center;" data-aos="flip-left">
+      @media (max-width: 640px) {
+        .container,
+        .header-inner,
+        .footer-inner {
+          width: min(100% - 1.5rem, 1160px);
+        }
+        .header-inner {
+          gap: 0.75rem;
+        }
+        .brand {
+          font-size: 1.15rem;
+        }
+        .nav-links {
+          gap: 0.7rem;
+        }
+        .nav-links a {
+          font-size: 0.8125rem;
+        }
+        .gallery-grid,
+        .roster-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-item.is-featured {
+          grid-column: span 1;
+        }
+        .gallery-item.is-featured .gallery-btn img {
+          aspect-ratio: 16 / 9;
+        }
+      }
 
-        <div>
-            <h1 style="font-size: 85px;"><b>Minecraft school</b></h1>        
-            <h1 style="font-size: 30px;"><b>Presented by 17-18 lccsc grad.student</b></h1>
-            <a href="https://drive.google.com/file/d/1VuhjaSf9ZxyBy0KEe6LNHyER-OHBcFTJ/view?usp=sharing" target="_blank">
-                <button style="font-size: 35px; margin-top: 10px;" type="button" class="btn btn-dark">Download now</button>
-            </a>
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href={url('/')}>Reemo.</a>
+        <nav class="nav-links" aria-label="Page navigation">
+          <a href="#gallery">Gallery</a>
+          <a href="#progress">Progress</a>
+          <a href="#builders">Builders</a>
+          <a href={url('/archived/')}>Archived</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Minecraft school showcase">
+        <img class="hero-img" src="/schoolImgs/20181-1.jpg" alt="Daylight view of the LCCSC school campus rebuilt in Minecraft" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <h1 class="hero-title">Minecraft school.</h1>
+          <p class="hero-lead">
+            LCCSC secondary school recreated block by block by 17-18 graduating students for Minecraft 1.12.
+          </p>
+          <a
+            class="hero-cta"
+            href="https://drive.google.com/file/d/1VuhjaSf9ZxyBy0KEe6LNHyER-OHBcFTJ/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download map
+          </a>
         </div>
-        
-    </div>
+      </section>
 
-    <div class="container" style="text-align: center;" data-aos="flip-left">
-        <h1 style="font-size: 5vh;"><b>Contributor</b></h1>
-        <br>
+      <section class="section" id="gallery" aria-labelledby="galleryHeading">
+        <div class="container">
+          <h2 class="section-heading" id="galleryHeading">Inside the build.</h2>
+          <p class="section-sub">Select any screenshot to inspect the courtyard, hall, and exterior wings at full size.</p>
 
-        <div class="card" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; border-radius: 30px;">
-            <div class="card-body">
-                <div class="row" style="margin-top: 30px;">
+          <div class="gallery-grid">
+            {gallery.map((item) => (
+              <figure class={`gallery-item ${item.featured ? 'is-featured' : ''}`}>
+                <button
+                  type="button"
+                  class="gallery-btn"
+                  data-src={item.src}
+                  data-caption={item.caption}
+                >
+                  <img src={item.src} alt={item.caption} loading={item.featured ? 'eager' : 'lazy'} />
+                </button>
+                <figcaption class="gallery-caption">{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                    <div class="col-lg-3" >
-                        <img style="border-radius: 50%;" src="/schoolImgs/117111826_965983770530509_4096621781916101844_n.jpg" width="200px" height="200px" alt="" >
-                        
-                        <h1 class="topWords"><b>Rsyiaun</b></h1>
-                        <h1 class="bottomWords"><b>Project Supervisor</b></h1>
-                    </div>
-                    
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" src="/schoolImgs/pose_yubisashi_kakunin_sagyouin_man.png" width="200px" height="200px" alt="">
-                        <h1 class="topWords"><b>chingbb</b></h1>
-                        <h1 class="bottomWords"><b>Chair Builder & Indoor designer</b></h1>
-                    </div>
-                    
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" class="img-circle" src="/schoolImgs/116115551_195685578640799_6099121842176252547_n.jpg" width="200px" height="200px" alt="">
-                        <h1 class="topWords"><b>Eric Tsang</b></h1>
-                        <h1 class="bottomWords"><b>Builder & references provider</b></h1>
-                    </div>
-                    
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" src="/schoolImgs/bobo-4.png" width="200px" height="200px" class="mx-auto d-block" alt="">
-                        <h1 class="topWords"><b>Jason</b></h1>
-                        <h1 class="bottomWords"><b>BOB the Builder</b></h1>
-                    </div>
-        
-                </div>
-        
-                <div class="row mt-5">
-        
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" src="/schoolImgs/96878842_243936813534006_2657381813193801728_n.jpg" width="200px" height="200px" class="d-inline-block " alt="">
-                        <h1 class="topWords"><b>Greesy</b></h1>
-                        <h1 class="bottomWords"><b>Red stone builder + server destroyer</b></h1>
-                    </div>
-                    
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" src="/schoolImgs/wow.jpg" width="200px" height="200px" class="d-inline-block " alt="">
-                        <h1 class="topWords"><b>desolate0819</b></h1>
-                        <h1 class="bottomWords"><b>Chair Builder</b></h1>
-                    </div>
-                    
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" src="/schoolImgs/73010201_10206158413755776_7432905286181978112_n.jpg" width="200px" height="200px" class="mx-auto d-block" alt="">
-                        <h1 class="topWords"><b>Simon</b></h1>
-                        <h1 class="bottomWords"><b>Junior Builders</b></h1>
-                    </div>
-                    
-                    <div class="col-lg-3">
-                        <img style="border-radius: 50%;" src="/schoolImgs/eto_nezumi_head.png" width="200px" height="200px" class="d-inline-block " alt="">
-                        <h1 class="topWords"><b>LoLo</b></h1>
-                        <h1 class="bottomWords"><b>Creative Director</b></h1>
-                    </div>
-        
-                </div>
-        
-                <div class="d-flex justify-content-center">
-                    <div>
-                        <img style="border-radius: 50%;" src="/schoolImgs/dogogogo.png" width="200px" height="200px" class="d-inline-block " alt="">
-                        <h1 class="topWords"><b>Reemo</b></h1>
-                        <h1 class="bottomWords"><b>Server hoster</b></h1>
-                    </div>
-                </div>
+      <section class="section section-tint" id="progress" aria-labelledby="progressHeading">
+        <div class="container split-grid">
+          <div>
+            <h2 class="section-heading" id="progressHeading">Map progress.</h2>
+            <div class="progress-row">
+              <span class="progress-label">Floors completed</span>
+              <span class="progress-pct">75%</span>
             </div>
+            <div class="progress-track" role="progressbar" aria-valuenow={75} aria-valuemin={0} aria-valuemax={100} aria-label="Map build progress">
+              <div class="progress-fill"></div>
+            </div>
+
+            <ul class="build-list" aria-label="Remaining floors to build">
+              <li>8/F 生活基地</li>
+              <li>7/F 教員室，701室</li>
+              <li>6樓 left classroom × 2</li>
+              <li>5樓 右面 IS lab · 左面 Geog</li>
+              <li>4樓 右面 生物室 · 左 IS lab</li>
+              <li>3樓 左 LIBS</li>
+            </ul>
+
+            <p class="pause-note">
+              Development is currently paused. If you would like to continue updating the map, reach out on Discord at <span class="inline-code">r48n34#6933</span>.
+            </p>
           </div>
 
-       
-        
-    </div>
-
-    <div class="container" style="margin-top: 30px;" data-aos="flip-left">
-
-        <h1 style="font-size: 5vh; text-align: center;"><b>Images</b></h1>
-
-        <div class="row mt-3">
-            
-            <div class="col-lg-6 mb-4">
-                <img class="img-fluid" src="/schoolImgs/20181-1.jpg" alt="">
-            </div>
-
-            <div class="col-lg-6 mb-4">
-                <img class="img-fluid" src="/schoolImgs/p110110111.jpg" alt="">    
-            </div>
-
-            <div class="col-lg-6 mb-4">
-                <img class="img-fluid" src="/schoolImgs/p11-1.jpg" alt="">
-            </div>
-
-            <div class="col-lg-6 mb-4">
-                <img class="img-fluid" src="/schoolImgs/20194-1.jpg" alt="">
-            </div>
-        </div>     
-
-    </div>
-
-    <div class="container" style="margin-top: 30px;" data-aos="flip-left">
-        <div class="row">
-            <div class="col-lg-6 mb-3">
-                <h1 style="text-align: center;"><b>Map process</b></h1>
-
-                <div class="progress" style="height:30px;">
-                    <div class="progress-bar bg-success" style="width:75%; height:30px;">75%</div>
-                </div>
-                <br>
-
-                <h1 style="font-size: 20px;">
-                    <b>
-
-                        List to Build:<br>
-                        8/F 生活基地<br>
-                        7/F 教員室，701室<br>
-                        6樓 left classroom x 2<br>
-                        5樓 右面is lab 左面geog<br>
-                        4樓 右面生物室 左Is-lab<br>
-                        3樓  左LIBS<br><br>
-                        The project is current stoped. For everyone who wants to update the map, please contact Discord <kbd>r48n34#6933</kbd> or               
-                    </b>
-            
-                </h1>
-
-            </div>
-            
-            <div class="col-lg-6 mb-3">
-                <h1 style="text-align: center;"><b>Special mention:</b></h1>
-
-                <h1 style="font-size: 20px;">
-                    <b>
-                        1. IF you can't find the spawn point, go to 2 69 1724 <br>
-                        2. Please add the references if using this map for any propose.<br>
-                        3. Free to distribute, but do not charge for any fees.<br>
-                        4. The map is made in 1.12. We recommended everyone to play this map in 1.12 or higher minecraft version.<br>
-                    </b>
-                </h1>
-
-            </div>
+          <div>
+            <h2 class="section-heading">Before you play.</h2>
+            <ul class="notes-list">
+              <li>If you cannot find the spawn point, teleport to <span class="inline-code">2 69 1724</span>.</li>
+              <li>Please credit the project when sharing or reusing this map anywhere.</li>
+              <li>Free to redistribute, and never charge fees for downloading or hosting it.</li>
+              <li>Originally built in Minecraft <span class="inline-code">1.12</span>. Load it in 1.12 or a newer version.</li>
+            </ul>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <div class="fixed-bottom d-flex justify-content-between bottomSticky">
-        <h5 style="font-size: 20px; padding-left: 18px; margin-bottom: 8px;" >
-            <a href="https://github.com/r48n34"><i style="color: black;" class="bi bi-github"></i></a>
-        </h5>
-        <h5 style="font-size: 15px; padding-right: 18px;">© Reemo studio 2021</h5>
-    </div>
+      <section class="section" id="builders" aria-labelledby="buildersHeading">
+        <div class="container">
+          <h2 class="section-heading" id="buildersHeading">Built by the team.</h2>
+          <p class="section-sub">Credits for the 17-18 LCCSC graduating students who mapped, furnished, and hosted the server.</p>
 
-    <script is:inline src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-    
-    <script is:inline src="https://cdn.jsdelivr.net/npm/bubbly-bg@1.0.0/dist/bubbly-bg.js"></script>
-    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+          <div class="roster-grid">
+            {contributors.map((person) => (
+              <div class="member">
+                <img src={person.img} alt={person.name} loading="lazy" />
+                <div>
+                  <h3 class="member-name">{person.name}</h3>
+                  <p class="member-role">{person.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© <span id="yr">{new Date().getFullYear()}</span> Reemo Studio</span>
+        <div class="footer-links">
+          <a href="https://github.com/r48n34" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={url('/archived/')}>Archived</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Image preview">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      </div>
+    </dialog>
 
     <script is:inline>
-        AOS.init();
-    </script>
+      (function () {
+        const header = document.getElementById('siteHeader');
+        const onScroll = () => {
+          header.classList.toggle('is-scrolled', window.scrollY > 48);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
 
-</body>
+        const dialog = document.getElementById('lightbox');
+        const img = document.getElementById('lightboxImg');
+        const cap = document.getElementById('lightboxCap');
+        const closeBtn = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.gallery-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            img.src = btn.dataset.src || '';
+            img.alt = btn.dataset.caption || '';
+            cap.textContent = btn.dataset.caption || '';
+            dialog.showModal();
+          });
+        });
+
+        closeBtn.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+
+        const yrEl = document.getElementById('yr');
+        if (yrEl) yrEl.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
 </html>

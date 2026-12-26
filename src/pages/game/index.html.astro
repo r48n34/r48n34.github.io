@@ -1,273 +1,1567 @@
+---
+import { url } from '@utils/url-utils';
+---
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b3982" />
+    <title>健康生活大冒險 | Reemo Studio</title>
+    <meta
+      name="description"
+      content="Four-stage interactive health adventure covering running, action cues, rhythm arrows, and movement."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --bg: #0b3982;
+        --bg-deep: #072659;
+        --surface: rgba(255, 255, 255, 0.08);
+        --surface-strong: rgba(255, 255, 255, 0.14);
+        --line: rgba(255, 255, 255, 0.18);
+        --ink: #f8fafc;
+        --ink-muted: #d0def5;
+        --accent: #d2f83c;
+        --accent-ink: #0f1d03;
+        --alert: #ff6242;
+        --alert-ink: #ffffff;
+        --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+        --text-heading: clamp(1.5rem, 2.8vw, 2.15rem);
+        --text-body: 1rem;
+        --text-sm: 0.875rem;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-    <style>
-        .container.ccw {
-          max-width: 1600px;  
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      body {
+        background-image:
+          radial-gradient(ellipse 80% 55% at 50% -10%, rgba(72, 146, 255, 0.42), transparent 68%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .topbar {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+        height: 4.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .nav-link {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        color: var(--ink);
+      }
+
+      .sound-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out);
+      }
+
+      .sound-toggle:hover,
+      .sound-toggle:focus-visible {
+        background-color: var(--surface);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      .sound-toggle[aria-pressed='true'] {
+        background-color: var(--surface-strong);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      main {
+        flex: 1;
+        width: min(1040px, calc(100% - 2.5rem));
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: clamp(1.75rem, 4vw, 3rem);
+      }
+
+      .view[hidden] {
+        display: none;
+      }
+
+      /* Setup View */
+      .setup-view {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-emblem {
+        width: min(180px, 42vw);
+        height: auto;
+        margin-bottom: 1.25rem;
+      }
+
+      .game-title {
+        margin: 0;
+        font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .game-sub {
+        margin: 0.9rem auto 0;
+        max-width: 52ch;
+        font-size: var(--text-body);
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      /* Segmented Difficulty Control */
+      .segmented {
+        margin-top: 2rem;
+        display: inline-grid;
+        grid-template-columns: repeat(3, minmax(92px, 1fr));
+        padding: 0.25rem;
+        border-radius: 999px;
+        background-color: rgba(0, 0, 0, 0.24);
+        border: 1px solid var(--line);
+      }
+
+      .segmented input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .segmented label {
+        padding: 0.6rem 1.2rem;
+        border-radius: 999px;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--ink-muted);
+        cursor: pointer;
+        user-select: none;
+        transition:
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .segmented input:checked + label {
+        background-color: var(--ink);
+        color: var(--bg-deep);
+      }
+
+      .segmented input:focus-visible + label {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .stage-overview {
+        margin-top: 2rem;
+        width: min(760px, 100%);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        text-align: left;
+      }
+
+      .overview-col {
+        padding: 1rem 1rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .overview-col:first-child {
+        border-left: none;
+      }
+
+      .overview-name {
+        display: block;
+        font-size: var(--text-body);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .overview-meta {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: var(--text-sm);
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-muted);
+      }
+
+      /* Custom Config Panel */
+      .custom-panel {
+        margin-top: 1.5rem;
+        width: min(760px, 100%);
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        text-align: left;
+      }
+
+      .custom-panel[hidden] {
+        display: none;
+      }
+
+      .custom-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem 1.5rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .field label {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .field input {
+        width: 100%;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.6rem;
+        background-color: rgba(0, 0, 0, 0.22);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: var(--text-body);
+        font-variant-numeric: tabular-nums;
+        transition: border-color 160ms var(--ease-out);
+      }
+
+      .field input:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      .form-error {
+        margin: 0.85rem 0 0;
+        min-height: 1.3em;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: #ffd3c8;
+      }
+
+      /* Primary Action */
+      .primary-cta {
+        margin-top: 2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        padding: 0.95rem 2.1rem;
+        border: none;
+        border-radius: 999px;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        font-family: inherit;
+        font-size: var(--text-body);
+        font-weight: 800;
+        cursor: pointer;
+        transition:
+          transform 160ms var(--ease-out),
+          opacity 160ms var(--ease-out);
+      }
+
+      .primary-cta:hover,
+      .primary-cta:focus-visible {
+        transform: translateY(-2px);
+        opacity: 0.95;
+      }
+
+      .primary-cta:active {
+        transform: translateY(0);
+      }
+
+      /* Intermission */
+      .intermission {
+        text-align: center;
+        padding-block: clamp(3rem, 8vw, 6rem);
+      }
+
+      .intermission-title {
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 5.5rem);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+      }
+
+      .intermission-desc {
+        margin: 1rem auto 0;
+        max-width: 46ch;
+        font-size: var(--text-body);
+        color: var(--ink-muted);
+      }
+
+      .intermission-count {
+        margin: 1.75rem 0 0;
+        font-size: clamp(3rem, 6vw, 4.5rem);
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+
+      /* Active Stage Chrome */
+      .stage-hud {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 2rem;
+      }
+
+      .stage-heading {
+        margin: 0;
+        font-size: var(--text-heading);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .stage-metrics {
+        display: flex;
+        align-items: baseline;
+        gap: 1.5rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .metric-value {
+        font-size: var(--text-heading);
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .metric-label {
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+        margin-right: 0.35rem;
+      }
+
+      /* Stage 1: Running */
+      .track-stage {
+        position: relative;
+        height: clamp(190px, 32vh, 270px);
+        border-radius: 1.25rem;
+        background-color: rgba(0, 0, 0, 0.24);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1.5rem;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .track-lanes {
+        position: absolute;
+        inset: auto 0 0;
+        height: 42%;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 24px,
+          rgba(255, 255, 255, 0.16) 24px,
+          rgba(255, 255, 255, 0.16) 26px
+        );
+        border-top: 2px solid rgba(255, 255, 255, 0.28);
+      }
+
+      .runner-wrap {
+        position: relative;
+        z-index: 1;
+        width: 84px;
+        transform: translateX(0);
+        transition: transform 180ms linear;
+      }
+
+      .runner-wrap.is-active .runner-leg-a {
+        animation: stride-a 0.38s ease-in-out infinite alternate;
+      }
+
+      .runner-wrap.is-active .runner-leg-b {
+        animation: stride-b 0.38s ease-in-out infinite alternate;
+      }
+
+      @keyframes stride-a {
+        from {
+          transform: rotate(-22deg);
         }
-
-        h1{
-          color: #FFFFFF;
+        to {
+          transform: rotate(22deg);
         }
+      }
 
-        h2{
-          color: #FFFFFF;
+      @keyframes stride-b {
+        from {
+          transform: rotate(22deg);
         }
-
-        #stageOne, #stagePage, #stageTwo, #stageThree, #stageFour, #ending, #com{
-          display: none;
+        to {
+          transform: rotate(-22deg);
         }
-              
-        #keepText{
-          font-size: 7vw;
-          margin-top: 12px;
+      }
 
-          position: relative;
-          animation-name: shinning;
-          animation-duration: 3s;
-          animation-iteration-count: infinite;
-          animation-timing-function: linear;
+      .progress-rail {
+        margin-top: 1.5rem;
+        height: 8px;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.16);
+        overflow: hidden;
+      }
 
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background-color: var(--accent);
+        transition: width 220ms linear;
+      }
+
+      .stage-hint {
+        margin: 1rem 0 0;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      /* Stage 2: Action */
+      .action-stage {
+        text-align: center;
+        padding: clamp(1.5rem, 4vw, 2.75rem);
+        border-radius: 1.25rem;
+        background-color: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--line);
+        transition:
+          background-color 220ms var(--ease-out),
+          border-color 220ms var(--ease-out);
+      }
+
+      .action-stage.is-inverted {
+        background-color: rgba(255, 98, 66, 0.22);
+        border-color: var(--alert);
+      }
+
+      .action-banner {
+        margin: 0;
+        font-size: var(--text-heading);
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .action-stage.is-inverted .action-banner {
+        color: #ffd1c7;
+      }
+
+      .action-figure {
+        width: 190px;
+        height: 190px;
+        margin: 1.25rem auto;
+        display: block;
+      }
+
+      .action-prompt {
+        margin: 0;
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      /* Stage 3: Rhythm Arrows */
+      .rhythm-arena {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        max-width: 680px;
+        margin-inline: auto;
+      }
+
+      .rhythm-lane {
+        position: relative;
+        height: clamp(290px, 46vh, 380px);
+        border-radius: 1rem;
+        background-color: rgba(0, 0, 0, 0.24);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        cursor: pointer;
+        padding: 0;
+        color: var(--ink);
+        transition:
+          border-color 140ms var(--ease-out),
+          background-color 140ms var(--ease-out);
+      }
+
+      .rhythm-lane.is-hit {
+        border-color: var(--accent);
+        background-color: rgba(210, 248, 60, 0.14);
+      }
+
+      .receptor {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 2px dashed rgba(255, 255, 255, 0.35);
+        display: grid;
+        place-items: center;
+      }
+
+      .falling-arrow {
+        position: absolute;
+        left: 50%;
+        width: 52px;
+        height: 52px;
+        margin-left: -26px;
+        border-radius: 50%;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        display: grid;
+        place-items: center;
+        will-change: transform;
+      }
+
+      .lane-key {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      /* Stage 4: Move & Bushes */
+      .bush-arena {
+        text-align: center;
+      }
+
+      .bush-banner {
+        margin: 0 0 1.5rem;
+        font-size: var(--text-heading);
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .bush-banner.is-inverted {
+        color: #ffd1c7;
+      }
+
+      .bush-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        max-width: 780px;
+        margin-inline: auto;
+      }
+
+      .bush-slot {
+        padding: 1.5rem 1rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--line);
+        background-color: rgba(0, 0, 0, 0.2);
+        transition:
+          border-color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out),
+          transform 180ms var(--ease-out);
+      }
+
+      .bush-slot.is-active {
+        border-color: var(--accent);
+        background-color: rgba(210, 248, 60, 0.16);
+        transform: translateY(-4px);
+      }
+
+      .bush-slot.is-alert {
+        border-color: var(--alert);
+        background-color: rgba(255, 98, 66, 0.24);
+        transform: translateY(-4px);
+      }
+
+      .bush-slot svg {
+        width: min(140px, 100%);
+        height: auto;
+        display: block;
+        margin-inline: auto;
+      }
+
+      .bush-label {
+        margin-top: 0.75rem;
+        font-size: var(--text-body);
+        font-weight: 700;
+      }
+
+      /* Ending View */
+      .ending-view {
+        text-align: center;
+        padding-block: clamp(2rem, 5vw, 3.5rem);
+      }
+
+      .medal-svg {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 1rem;
+      }
+
+      .ending-title {
+        margin: 0;
+        font-size: clamp(2.6rem, 6vw, 4.5rem);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .ending-summary {
+        margin: 1.75rem auto 0;
+        width: min(640px, 100%);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .summary-cell {
+        padding: 1.15rem 0.75rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .summary-cell:first-child {
+        border-left: none;
+      }
+
+      .summary-val {
+        display: block;
+        font-size: var(--text-heading);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+
+      .summary-lbl {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      /* Bottom Controls During Play */
+      .stage-footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: var(--text-sm);
+        color: var(--ink-muted);
+      }
+
+      .text-btn {
+        border: none;
+        background: transparent;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        cursor: pointer;
+        padding: 0.25rem 0.4rem;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .text-btn:hover,
+      .text-btn:focus-visible {
+        color: var(--accent);
+      }
+
+      @media (max-width: 720px) {
+        .topbar,
+        main {
+          width: min(100% - 1.5rem, 1040px);
         }
-
-        @keyframes shinning {
-          0%   {opacity: 1.0;}
-          50% {opacity: 0.6;}
-          100% {opacity: 1.0;}
-        }    
-
-        .runningCss{
-            position: relative;
-            animation-name: running;
-            animation-duration: 10s;
-            animation-delay: 1s;
-            animation-timing-function: linear;
-            animation-fill-mode: forwards;
-            animation-iteration-count: 6;
+        .stage-overview {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-       
-        @keyframes running {
-            0%   {left:0;}
-            100% {left:80%;}
+        .overview-col:nth-child(3) {
+          border-left: none;
         }
-
-        .moveArrow{
-          position: relative;
-          animation-name: rythms;
-          animation-duration: 2s;
-          animation-timing-function: linear;
-          animation-fill-mode: forwards;
-            
+        .overview-col:nth-child(n + 3) {
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
-
-        @keyframes rythms {
-            0%   { bottom: -300px; }
-            100% { bottom: 100%; }
+        .custom-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-
-        input{
-          width: 150px;
-          height: 35px;
-          font-size: 35px;
+        .bush-row {
+          gap: 0.6rem;
         }
+        .bush-slot {
+          padding: 1rem 0.5rem;
+        }
+        .ending-summary {
+          grid-template-columns: 1fr;
+        }
+        .summary-cell {
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .summary-cell:first-child {
+          border-top: none;
+        }
+      }
 
-
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
-
-   
-
-    <title>健康生活大冒險</title>
   </head>
-  <body style="background-color:#007BFF ;">
-
-    <div class="container">
-
-        <div id="mainPage" data-aos="fade-right">
-
-          <div style="text-align: center; margin-top: 20px;">
-            <img src="/gameImgs/logogame-1.png" width="90%" alt="">
-          </div>
-
-          <hr style="width: 90%; color: white; height: 2px; background-color:white;" >
-
-          <div style="text-align: center;">
-            
-            <h1>Select difficulty</h1>
-            <button style="font-size: 3vw; margin-top: 12px;" type="button" class="btn btn-light btn-lg" id="startBtnEasy"><i class="fas fa-hat-wizard"></i> Easy</button>
-            <br>       
-            <button style="font-size: 3vw; margin-top: 12px;" type="button" class="btn btn-light btn-lg" id="startBtnHard"> <i class="fas fa-book-dead"></i> Hard</button>
-            <br> 
-            <button style="font-size: 3vw; margin-top: 12px;" type="button" class="btn btn-light btn-lg" id="goCons"> <i class="fas fa-chess-knight"></i> Custom</button>
-
-          </div>
-
-        </div>
-
-        <div id="com" data-aos="fade-right">
-
-          <h1>Stage 1: (Running)</h1>
-          <h2>Running time <input type="number" id="s1RunTime"  min="1" value="15"></h2>
-          <br>
-          <h1>Stage 2: (Action)</h1>
-          <h2>Play Length <input type="number" id="s2RunTime"  min="1" value="50"></h2>
-          <h2>Inverted <input type="number" id="s2Inverted"  min="1" value="4"></h2>
-          <br>
-          <h1>Stage 3: (Dance)</h1>
-          <h2>Play Length <input type="number" id="s3RunTime"  min="1" value="40"></h2>
-          <br>
-          <h1>Stage 4: (Move)</h1>
-          <h2>Play Length <input type="number" id="s4RunTime"  min="1" value="40"></h2>
-          <h2>Inverted <input type="number" id="s4Inverted"  min="1" value="2"></h2>
-          <h2 id="comErr"></h2>
-          <button style="font-size: 2vw; margin-top: 12px; margin-right: 20px;" type="button" class="btn btn-light btn-lg" id="consBack"><i class="fas fa-arrow-left"></i> Back</button>       
-          <button style="font-size: 2vw; margin-top: 12px; margin-right: 20px;" type="button" class="btn btn-light btn-lg" id="consPlay"><i class="fas fa-hat-wizard"></i> Play</button> 
-
-
-        </div>
-
-        <div id="stagePage">
-            <h1 style="font-size: 12vw; text-align: center;" id="stageMessage"></h1>
-            
-        </div>
-
-        <div id ="stageOne">
-            <h1 id="keepText">Keep Running!</h1>
-            <img src="/gameImgs/rikujou_man_tankgyori.gif" width="30%" alt="" id="runppl">
-            <hr style="width: 90%; color: white; height: 2px; background-color:white;" >
-            <h1 id="stageOneTimer" style="font-size: 5vw;"></h1>
-            
-        </div>
-
-        <div id="stageTwo" style="text-align: center;">
-          <h1 id="twoTopMessgae" style="margin-top: 20px; font-size: 5vw"></h1>
-          <div id="actionPic">
-          </div>
-          <h1 id="picMessage" style="font-size: 5vw"></h1>
-          <h1 id="sTwoCount" style="font-size: 3.5vw"></h1>
-
-        </div>
-
-        <div id="stageThree" style="text-align: center;">
-           
-            <div class="row">
-
-                <div class="col-md-2" id="moveAct" style="padding-top: 30px;">
-        
-                </div>
-
-                <div class="col-md-2 " id="leftArr">
-                  <img src="/gameImgs/left.png" width="180" height="180" alt="">
-        
-                </div>
-
-                <div class="col-md-2" id="downArr">
-                  <img src="/gameImgs/down.png" width="180" height="180" alt="">
-        
-                </div>
-
-                <div class="col-md-2 " id="upArr">
-                  <img src="/gameImgs/up.png" width="180" height="180" alt="">
-        
-                </div>
-
-                <div class="col-md-2" id="rightArr">
-                  <img src="/gameImgs/right.png" width="180" height="180" alt="">
-        
-                </div>
-
-                <div class="col-md-2" >
-                  <h1 id="sTwoCount"></h1>
-                  <h1 id="threeTimer" style="padding-top: 30px;"></h1>
-        
-                </div>
-        
-        
-        
-              </div>
-
-        </div>
-
-        <div id="stageFour" style="text-align: center;">
-
-          <div class="row" style="margin-top: 30%;">
-
-            <div class="col-md-3">
-              <img src="/gameImgs/normalB.png" width="230"  alt="" id="bushA">
-    
-            </div>
-
-            <div class="col-md-3">
-              <img src="/gameImgs/normalB.png" width="230"  alt="" id="bushB">
-    
-            </div>
-
-            <div class="col-md-3">
-              <img src="/gameImgs/normalB.png" width="230"  alt="" id="bushC">
-    
-            </div>
-
-            <div class="col-md-3" id="otherPos">
-                         
-              <img src="/gameImgs/wood_kanban.png" width="230" alt="">
-              <h1 id="fourTimer"></h1>
-              
-    
-            </div>
-
-          </div>
-
-        </div>
-
-        <div id="ending" style="text-align: center;">
-          <h1 style="font-size: 8vw; margin-top: 5px;"> Done! </h1>
-          <img src="/gameImgs/kunsyou2_blue.png" alt="" width="18%">
-          <h1 style="font-size: 8vw;"> Nice work! </h1>
-        </div>
-
-    </div>
-
-    <div class="footer fixed-bottom">
-
-      <nav class="navbar navbar-expand-sm navbar-light">
-        <ul class="navbar-nav">
-
-          <li class="nav-item">
-            <h1 style="font-size: 20px;">健康生活大冒險</h1>
-            <button 
-                style="font-size: 15px;" 
-                type="button"
-                class="btn btn-light btn-lg"
-                id="musicPlayBtn"
-            >
-                &#9658; / &#9632;
-            </button>  
-          </li>
-
-        </ul>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={url('/')}>Reemo.</a>
+      <nav class="nav-actions" aria-label="Game navigation">
+        <a class="nav-link" href={url('/archived/')}>Archived</a>
+        <button
+          type="button"
+          class="sound-toggle"
+          id="soundToggle"
+          aria-pressed="false"
+        >
+          Sound off
+        </button>
       </nav>
-    </div>  
+    </header>
 
+    <main>
+      <!-- Setup View -->
+      <section class="view setup-view" id="viewSetup" aria-label="Game setup">
+        <svg class="hero-emblem" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+          <rect x="14" y="88" width="152" height="14" rx="7" fill="rgba(255,255,255,0.18)" />
+          <path d="M26 95 H154" stroke="#d2f83c" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
+          <circle cx="94" cy="30" r="14" fill="#d2f83c" />
+          <path d="M88 46 L78 72 L106 68" stroke="#f8fafc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M86 52 L114 44 L126 56" stroke="#f8fafc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M86 52 L60 56 L50 42" stroke="#f8fafc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M78 72 L62 92" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" />
+          <path d="M104 68 L120 90" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" />
+        </svg>
 
-    <script is:inline src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script is:inline src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script is:inline src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
-    
-    <script is:inline src="https://kit.fontawesome.com/79eb29e59b.js" crossorigin="anonymous"></script>
-    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <h1 class="game-title">健康生活大冒險</h1>
+        <p class="game-sub">
+          Four short movement stages covering running, action cues, rhythm arrows, and bush dodges.
+        </p>
+
+        <div class="segmented" role="radiogroup" aria-label="Difficulty">
+          <input type="radio" name="difficulty" id="diffEasy" value="easy" checked />
+          <label for="diffEasy">Easy</label>
+
+          <input type="radio" name="difficulty" id="diffHard" value="hard" />
+          <label for="diffHard">Hard</label>
+
+          <input type="radio" name="difficulty" id="diffCustom" value="custom" />
+          <label for="diffCustom">Custom</label>
+        </div>
+
+        <div class="stage-overview" aria-label="Stage schedule">
+          <div class="overview-col">
+            <span class="overview-name">Running</span>
+            <span class="overview-meta" id="ov1">15s</span>
+          </div>
+          <div class="overview-col">
+            <span class="overview-name">Action</span>
+            <span class="overview-meta" id="ov2">30s · 4s flip</span>
+          </div>
+          <div class="overview-col">
+            <span class="overview-name">Dance</span>
+            <span class="overview-meta" id="ov3">28s</span>
+          </div>
+          <div class="overview-col">
+            <span class="overview-name">Move</span>
+            <span class="overview-meta" id="ov4">24s · 4s flip</span>
+          </div>
+        </div>
+
+        <div class="custom-panel" id="customPanel" hidden>
+          <div class="custom-grid">
+            <div class="field">
+              <label for="s1RunTime">Running time (s)</label>
+              <input type="number" id="s1RunTime" min="5" max="120" value="15" />
+            </div>
+            <div class="field">
+              <label for="s2RunTime">Action length (s)</label>
+              <input type="number" id="s2RunTime" min="8" max="120" value="30" />
+            </div>
+            <div class="field">
+              <label for="s2Inverted">Action invert every (s)</label>
+              <input type="number" id="s2Inverted" min="2" max="30" value="6" />
+            </div>
+            <div class="field">
+              <label for="s3RunTime">Dance length (s)</label>
+              <input type="number" id="s3RunTime" min="10" max="120" value="28" />
+            </div>
+            <div class="field">
+              <label for="s4RunTime">Move length (s)</label>
+              <input type="number" id="s4RunTime" min="8" max="120" value="24" />
+            </div>
+            <div class="field">
+              <label for="s4Inverted">Move invert every (s)</label>
+              <input type="number" id="s4Inverted" min="2" max="30" value="6" />
+            </div>
+          </div>
+          <p class="form-error" id="comErr" role="alert"></p>
+        </div>
+
+        <button type="button" class="primary-cta" id="startBtn">
+          Start adventure
+        </button>
+      </section>
+
+      <!-- Intermission View -->
+      <section class="view intermission" id="viewIntermission" hidden aria-live="polite">
+        <h2 class="intermission-title" id="interTitle">Stage 1</h2>
+        <p class="intermission-desc" id="interDesc"></p>
+        <p class="intermission-count" id="interCount">3</p>
+      </section>
+
+      <!-- Stage 1: Running -->
+      <section class="view" id="viewStage1" hidden aria-label="Stage 1 Running">
+        <div class="stage-hud">
+          <h2 class="stage-heading">Keep running</h2>
+          <div class="stage-metrics">
+            <div><span class="metric-label">Left</span><span class="metric-value" id="s1Timer">15s</span></div>
+          </div>
+        </div>
+        <div class="track-stage" id="trackArea" title="Tap or press Space to boost stride">
+          <div class="track-lanes" aria-hidden="true"></div>
+          <div class="runner-wrap is-active" id="runnerWrap">
+            <svg viewBox="0 0 90 96" fill="none" aria-hidden="true">
+              <circle cx="52" cy="18" r="10" fill="#d2f83c" />
+              <path d="M46 30 L38 56" stroke="#f8fafc" stroke-width="10" stroke-linecap="round" />
+              <path d="M45 34 L66 44" stroke="#f8fafc" stroke-width="7" stroke-linecap="round" />
+              <path d="M43 35 L24 46" stroke="#f8fafc" stroke-width="7" stroke-linecap="round" />
+              <g class="runner-leg-a" style="transform-origin: 38px 56px;">
+                <path d="M38 56 L56 76 L64 88" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g class="runner-leg-b" style="transform-origin: 38px 56px;">
+                <path d="M38 56 L22 76 L14 86" stroke="#d0def5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="progress-rail" aria-hidden="true">
+          <div class="progress-fill" id="s1Progress"></div>
+        </div>
+        <p class="stage-hint">Jog in place, or tap the track / press Space for extra strides.</p>
+        <div class="stage-footer">
+          <span>Stage 1 of 4</span>
+          <div>
+            <button type="button" class="text-btn" data-action="skip">Skip stage</button>
+            <button type="button" class="text-btn" data-action="quit">Quit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 2: Action -->
+      <section class="view" id="viewStage2" hidden aria-label="Stage 2 Action">
+        <div class="stage-hud">
+          <h2 class="stage-heading">Action cues</h2>
+          <div class="stage-metrics">
+            <div><span class="metric-label">Cue</span><span class="metric-value" id="s2CueCount">1</span></div>
+            <div><span class="metric-label">Left</span><span class="metric-value" id="s2Timer">30s</span></div>
+          </div>
+        </div>
+        <div class="action-stage" id="actionCard">
+          <p class="action-banner" id="actionBanner">Follow the pose</p>
+          <svg class="action-figure" id="actionSvg" viewBox="0 0 180 180" fill="none" aria-hidden="true"></svg>
+          <p class="action-prompt" id="actionPrompt">Hands up</p>
+        </div>
+        <p class="stage-hint">When the panel turns coral, do the opposite movement.</p>
+        <div class="stage-footer">
+          <span>Stage 2 of 4</span>
+          <div>
+            <button type="button" class="text-btn" data-action="skip">Skip stage</button>
+            <button type="button" class="text-btn" data-action="quit">Quit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 3: Dance / Rhythm -->
+      <section class="view" id="viewStage3" hidden aria-label="Stage 3 Dance">
+        <div class="stage-hud">
+          <h2 class="stage-heading">Rhythm arrows</h2>
+          <div class="stage-metrics">
+            <div><span class="metric-label">Hits</span><span class="metric-value" id="s3Hits">0</span></div>
+            <div><span class="metric-label">Left</span><span class="metric-value" id="s3Timer">28s</span></div>
+          </div>
+        </div>
+        <div class="rhythm-arena" id="rhythmArena">
+          <button type="button" class="rhythm-lane" data-lane="0" aria-label="Left arrow lane">
+            <span class="receptor" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="lane-key">A / ←</span>
+          </button>
+          <button type="button" class="rhythm-lane" data-lane="1" aria-label="Down arrow lane">
+            <span class="receptor" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="lane-key">S / ↓</span>
+          </button>
+          <button type="button" class="rhythm-lane" data-lane="2" aria-label="Up arrow lane">
+            <span class="receptor" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="lane-key">W / ↑</span>
+          </button>
+          <button type="button" class="rhythm-lane" data-lane="3" aria-label="Right arrow lane">
+            <span class="receptor" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="lane-key">D / →</span>
+          </button>
+        </div>
+        <p class="stage-hint">Tap each lane or press arrow / WASD keys when arrows cross the top ring.</p>
+        <div class="stage-footer">
+          <span>Stage 3 of 4</span>
+          <div>
+            <button type="button" class="text-btn" data-action="skip">Skip stage</button>
+            <button type="button" class="text-btn" data-action="quit">Quit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 4: Move -->
+      <section class="view" id="viewStage4" hidden aria-label="Stage 4 Move">
+        <div class="stage-hud">
+          <h2 class="stage-heading">Move and dodge</h2>
+          <div class="stage-metrics">
+            <div><span class="metric-label">Left</span><span class="metric-value" id="s4Timer">24s</span></div>
+          </div>
+        </div>
+        <div class="bush-arena">
+          <p class="bush-banner" id="bushBanner">Step to the highlighted lane</p>
+          <div class="bush-row">
+            <div class="bush-slot" id="bush0">
+              <svg viewBox="0 0 140 110" fill="none" aria-hidden="true">
+                <ellipse cx="70" cy="96" rx="52" ry="10" fill="rgba(0,0,0,0.28)" />
+                <circle cx="42" cy="68" r="26" fill="#2ea86f" />
+                <circle cx="96" cy="68" r="26" fill="#228658" />
+                <circle cx="69" cy="48" r="32" fill="#3ac482" />
+                <circle cx="58" cy="42" r="5" fill="#d2f83c" />
+                <circle cx="88" cy="60" r="4" fill="#d2f83c" />
+              </svg>
+              <div class="bush-label">Left</div>
+            </div>
+            <div class="bush-slot" id="bush1">
+              <svg viewBox="0 0 140 110" fill="none" aria-hidden="true">
+                <ellipse cx="70" cy="96" rx="52" ry="10" fill="rgba(0,0,0,0.28)" />
+                <circle cx="42" cy="68" r="26" fill="#2ea86f" />
+                <circle cx="96" cy="68" r="26" fill="#228658" />
+                <circle cx="69" cy="48" r="32" fill="#3ac482" />
+                <circle cx="72" cy="36" r="5" fill="#d2f83c" />
+                <circle cx="52" cy="66" r="4" fill="#d2f83c" />
+              </svg>
+              <div class="bush-label">Center</div>
+            </div>
+            <div class="bush-slot" id="bush2">
+              <svg viewBox="0 0 140 110" fill="none" aria-hidden="true">
+                <ellipse cx="70" cy="96" rx="52" ry="10" fill="rgba(0,0,0,0.28)" />
+                <circle cx="42" cy="68" r="26" fill="#2ea86f" />
+                <circle cx="96" cy="68" r="26" fill="#228658" />
+                <circle cx="69" cy="48" r="32" fill="#3ac482" />
+                <circle cx="84" cy="44" r="5" fill="#d2f83c" />
+                <circle cx="60" cy="64" r="4" fill="#d2f83c" />
+              </svg>
+              <div class="bush-label">Right</div>
+            </div>
+          </div>
+        </div>
+        <p class="stage-hint">Lime means step toward that lane. Coral means avoid it.</p>
+        <div class="stage-footer">
+          <span>Stage 4 of 4</span>
+          <div>
+            <button type="button" class="text-btn" data-action="skip">Finish early</button>
+            <button type="button" class="text-btn" data-action="quit">Quit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ending View -->
+      <section class="view ending-view" id="viewEnding" hidden aria-label="Adventure complete">
+        <svg class="medal-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M40 10 H58 L64 50 H48 L40 10Z" fill="#ff6242" />
+          <path d="M80 10 H62 L56 50 H72 L80 10Z" fill="#f8fafc" />
+          <circle cx="60" cy="74" r="34" fill="#d2f83c" />
+          <circle cx="60" cy="74" r="25" fill="#0b3982" />
+          <path d="M60 56 L65 67 L77 68 L68 76 L70 88 L60 82 L50 88 L52 76 L43 68 L55 67 Z" fill="#d2f83c" />
+        </svg>
+        <h2 class="ending-title">Nice work</h2>
+        <p class="game-sub">All four movement stages are complete.</p>
+        <div class="ending-summary">
+          <div class="summary-cell">
+            <span class="summary-val" id="sumDiff">Easy</span>
+            <span class="summary-lbl">Difficulty</span>
+          </div>
+          <div class="summary-cell">
+            <span class="summary-val" id="sumHits">0</span>
+            <span class="summary-lbl">Rhythm hits</span>
+          </div>
+          <div class="summary-cell">
+            <span class="summary-val" id="sumTime">0s</span>
+            <span class="summary-lbl">Total time</span>
+          </div>
+        </div>
+        <button type="button" class="primary-cta" id="playAgainBtn">Play again</button>
+      </section>
+    </main>
 
     <script is:inline>
-        AOS.init();
+      (function () {
+        const PRESETS = {
+          easy: { label: 'Easy', s1: 15, s2: 30, s2Inv: 6, s3: 28, s4: 24, s4Inv: 6 },
+          hard: { label: 'Hard', s1: 25, s2: 45, s2Inv: 4, s3: 40, s4: 36, s4Inv: 4 },
+        };
+
+        const POSES = [
+          {
+            label: 'Hands up',
+            svg: '<circle cx="90" cy="40" r="16" fill="#d2f83c"/><path d="M90 58V110M90 70L54 34M90 70L126 34M90 110L66 158M90 110L114 158" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+          },
+          {
+            label: 'Squat down',
+            svg: '<circle cx="90" cy="54" r="16" fill="#d2f83c"/><path d="M90 72L90 108M90 80L50 86M90 80L130 86M90 108L56 128L64 158M90 108L124 128L116 158" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+          },
+          {
+            label: 'Stretch left',
+            svg: '<circle cx="78" cy="44" r="16" fill="#d2f83c"/><path d="M84 62L92 110M84 74L38 66M88 74L126 52M92 110L68 158M92 110L118 158" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+          },
+          {
+            label: 'Stretch right',
+            svg: '<circle cx="102" cy="44" r="16" fill="#d2f83c"/><path d="M96 62L88 110M96 74L142 66M92 74L54 52M88 110L62 158M88 110L112 158" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+          },
+          {
+            label: 'Jumping jack',
+            svg: '<circle cx="90" cy="36" r="16" fill="#d2f83c"/><path d="M90 54V106M90 66L42 40M90 66L138 40M90 106L46 156M90 106L134 156" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+          },
+        ];
+
+        const ARROW_PATHS = [
+          'M19 12H5M11 6l-6 6 6 6',
+          'M12 5v14M6 13l6 6 6-6',
+          'M12 19V5M6 11l6-6 6 6',
+          'M5 12h14M13 6l6 6-6 6',
+        ];
+
+        const views = {
+          setup: document.getElementById('viewSetup'),
+          inter: document.getElementById('viewIntermission'),
+          s1: document.getElementById('viewStage1'),
+          s2: document.getElementById('viewStage2'),
+          s3: document.getElementById('viewStage3'),
+          s4: document.getElementById('viewStage4'),
+          end: document.getElementById('viewEnding'),
+        };
+
+        let soundOn = false;
+        let audioCtx = null;
+        let activeTimers = [];
+        let rafId = 0;
+        let currentStage = 0;
+        let config = { ...PRESETS.easy };
+        let stats = { hits: 0, totalTime: 0, startedAt: 0 };
+        let activeArrows = [];
+
+        const soundToggle = document.getElementById('soundToggle');
+        soundToggle.addEventListener('click', () => {
+          soundOn = !soundOn;
+          soundToggle.setAttribute('aria-pressed', String(soundOn));
+          soundToggle.textContent = soundOn ? 'Sound on' : 'Sound off';
+          if (soundOn && !audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (soundOn) beep(520, 0.08);
+        });
+
+        function beep(freq, dur, type = 'sine') {
+          if (!soundOn || !audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        }
+
+        function clearAll() {
+          activeTimers.forEach((id) => {
+            clearInterval(id);
+            clearTimeout(id);
+          });
+          activeTimers = [];
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          activeArrows.forEach((a) => a.el.remove());
+          activeArrows = [];
+          window._s1Boost = null;
+          window._s3Trigger = null;
+        }
+
+        function showView(key) {
+          Object.entries(views).forEach(([name, el]) => {
+            el.hidden = name !== key;
+          });
+        }
+
+        function readSelectedDifficulty() {
+          const checked = document.querySelector('input[name="difficulty"]:checked');
+          return checked ? checked.value : 'easy';
+        }
+
+        function updateOverview() {
+          const diff = readSelectedDifficulty();
+          const customPanel = document.getElementById('customPanel');
+          customPanel.hidden = diff !== 'custom';
+          let cfg = PRESETS.easy;
+          if (diff === 'hard') cfg = PRESETS.hard;
+          if (diff === 'custom') {
+            cfg = {
+              label: 'Custom',
+              s1: Number(document.getElementById('s1RunTime').value) || 15,
+              s2: Number(document.getElementById('s2RunTime').value) || 30,
+              s2Inv: Number(document.getElementById('s2Inverted').value) || 6,
+              s3: Number(document.getElementById('s3RunTime').value) || 28,
+              s4: Number(document.getElementById('s4RunTime').value) || 24,
+              s4Inv: Number(document.getElementById('s4Inverted').value) || 6,
+            };
+          }
+          document.getElementById('ov1').textContent = `${cfg.s1}s`;
+          document.getElementById('ov2').textContent = `${cfg.s2}s · ${cfg.s2Inv}s flip`;
+          document.getElementById('ov3').textContent = `${cfg.s3}s`;
+          document.getElementById('ov4').textContent = `${cfg.s4}s · ${cfg.s4Inv}s flip`;
+        }
+
+        document.querySelectorAll('input[name="difficulty"]').forEach((r) => {
+          r.addEventListener('change', updateOverview);
+        });
+        document.querySelectorAll('#customPanel input').forEach((inp) => {
+          inp.addEventListener('input', updateOverview);
+        });
+        updateOverview();
+
+        function validateConfig() {
+          const diff = readSelectedDifficulty();
+          const errEl = document.getElementById('comErr');
+          errEl.textContent = '';
+          if (diff !== 'custom') return { ...PRESETS[diff] };
+          const s1 = Number(document.getElementById('s1RunTime').value);
+          const s2 = Number(document.getElementById('s2RunTime').value);
+          const s2Inv = Number(document.getElementById('s2Inverted').value);
+          const s3 = Number(document.getElementById('s3RunTime').value);
+          const s4 = Number(document.getElementById('s4RunTime').value);
+          const s4Inv = Number(document.getElementById('s4Inverted').value);
+          if ([s1, s2, s2Inv, s3, s4, s4Inv].some((v) => !Number.isFinite(v) || v < 2)) {
+            errEl.textContent = 'Enter valid durations (at least 2 seconds per field).';
+            return null;
+          }
+          if (s2Inv > s2 || s4Inv > s4) {
+            errEl.textContent = 'Invert intervals should not exceed the stage length.';
+            return null;
+          }
+          return { label: 'Custom', s1, s2, s2Inv, s3, s4, s4Inv };
+        }
+
+        function runIntermission(stageNum, title, desc, onDone) {
+          clearAll();
+          currentStage = stageNum;
+          showView('inter');
+          document.getElementById('interTitle').textContent = title;
+          document.getElementById('interDesc').textContent = desc;
+          let count = 3;
+          const countEl = document.getElementById('interCount');
+          countEl.textContent = String(count);
+          beep(440, 0.08);
+          const iv = setInterval(() => {
+            count -= 1;
+            if (count <= 0) {
+              clearInterval(iv);
+              beep(660, 0.14);
+              onDone();
+            } else {
+              countEl.textContent = String(count);
+              beep(440, 0.08);
+            }
+          }, 800);
+          activeTimers.push(iv);
+        }
+
+        function startStage1() {
+          runIntermission(1, 'Stage 1 · Running', 'Keep jogging until the timer hits zero.', () => {
+            showView('s1');
+            let left = config.s1;
+            let boost = 0;
+            const timerEl = document.getElementById('s1Timer');
+            const progressEl = document.getElementById('s1Progress');
+            const runnerWrap = document.getElementById('runnerWrap');
+            const trackArea = document.getElementById('trackArea');
+
+            const updatePos = () => {
+              const elapsed = config.s1 - left;
+              const pct = Math.min(100, (elapsed / config.s1) * 100);
+              progressEl.style.width = `${pct}%`;
+              const maxX = Math.max(40, trackArea.clientWidth - 132);
+              const runnerPct = ((elapsed * 1.0 + boost * 0.45) / config.s1) % 1;
+              runnerWrap.style.transform = `translateX(${runnerPct * maxX}px)`;
+              timerEl.textContent = `${Math.max(0, left)}s`;
+            };
+
+            const boostFn = () => {
+              boost += 1;
+              beep(320 + Math.min(240, boost * 8), 0.05);
+              updatePos();
+            };
+
+            trackArea.onclick = boostFn;
+            window._s1Boost = boostFn;
+            updatePos();
+
+            const iv = setInterval(() => {
+              left -= 1;
+              updatePos();
+              if (left <= 0) {
+                clearInterval(iv);
+                trackArea.onclick = null;
+                window._s1Boost = null;
+                startStage2();
+              }
+            }, 1000);
+            activeTimers.push(iv);
+          });
+        }
+
+        function startStage2() {
+          runIntermission(2, 'Stage 2 · Action', 'Match the pose shown. Coral means do the opposite.', () => {
+            showView('s2');
+            let left = config.s2;
+            let cueNum = 0;
+            let inverted = false;
+            const timerEl = document.getElementById('s2Timer');
+            const cueEl = document.getElementById('s2CueCount');
+            const card = document.getElementById('actionCard');
+            const banner = document.getElementById('actionBanner');
+            const svg = document.getElementById('actionSvg');
+            const prompt = document.getElementById('actionPrompt');
+
+            card.classList.remove('is-inverted');
+            banner.textContent = 'Follow the pose';
+
+            const nextPose = () => {
+              cueNum += 1;
+              const pose = POSES[Math.floor(Math.random() * POSES.length)];
+              svg.innerHTML = pose.svg;
+              prompt.textContent = pose.label;
+              cueEl.textContent = String(cueNum);
+              const isFlip = Math.floor((config.s2 - left) / config.s2Inv) % 2 === 1;
+              if (isFlip !== inverted) {
+                inverted = isFlip;
+                card.classList.toggle('is-inverted', inverted);
+                banner.textContent = inverted ? 'Inverted: do the opposite' : 'Follow the pose';
+                beep(inverted ? 260 : 540, 0.14, inverted ? 'sawtooth' : 'sine');
+              } else {
+                beep(460, 0.07);
+              }
+            };
+
+            timerEl.textContent = `${left}s`;
+            nextPose();
+
+            const iv = setInterval(() => {
+              left -= 1;
+              timerEl.textContent = `${Math.max(0, left)}s`;
+              if (left > 0 && (config.s2 - left) % 3 === 0) nextPose();
+              if (left <= 0) {
+                clearInterval(iv);
+                startStage3();
+              }
+            }, 1000);
+            activeTimers.push(iv);
+          });
+        }
+
+        function startStage3() {
+          runIntermission(3, 'Stage 3 · Dance', 'Tap lanes or press arrow / WASD keys as arrows reach the top ring.', () => {
+            showView('s3');
+            let left = config.s3;
+            const timerEl = document.getElementById('s3Timer');
+            const hitsEl = document.getElementById('s3Hits');
+            const lanes = Array.from(document.querySelectorAll('.rhythm-lane'));
+            const speed = config.label === 'Hard' ? 210 : 150;
+            const spawnMs = config.label === 'Hard' ? 680 : 920;
+
+            timerEl.textContent = `${left}s`;
+            hitsEl.textContent = String(stats.hits);
+
+            const spawnArrow = () => {
+              const laneIdx = Math.floor(Math.random() * 4);
+              const lane = lanes[laneIdx];
+              const el = document.createElement('span');
+              el.className = 'falling-arrow';
+              el.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="${ARROW_PATHS[laneIdx]}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+              const startY = lane.clientHeight - 40;
+              el.style.transform = `translateY(${startY}px)`;
+              lane.appendChild(el);
+              activeArrows.push({ el, laneIdx, y: startY, hit: false });
+            };
+
+            const triggerLane = (laneIdx) => {
+              const lane = lanes[laneIdx];
+              lane.classList.add('is-hit');
+              setTimeout(() => lane.classList.remove('is-hit'), 140);
+              const match = activeArrows.find((a) => !a.hit && a.laneIdx === laneIdx && a.y >= -22 && a.y <= 62);
+              if (match) {
+                match.hit = true;
+                match.el.remove();
+                stats.hits += 1;
+                hitsEl.textContent = String(stats.hits);
+                beep(660 + laneIdx * 60, 0.08);
+              }
+            };
+
+            lanes.forEach((lane, idx) => {
+              lane.onclick = () => triggerLane(idx);
+            });
+            window._s3Trigger = triggerLane;
+
+            let lastTime = performance.now();
+            const step = (now) => {
+              const dt = Math.min(0.05, (now - lastTime) / 1000);
+              lastTime = now;
+              activeArrows.forEach((a) => {
+                if (a.hit) return;
+                a.y -= speed * dt;
+                a.el.style.transform = `translateY(${a.y}px)`;
+                if (a.y < -60) {
+                  a.hit = true;
+                  a.el.remove();
+                }
+              });
+              activeArrows = activeArrows.filter((a) => !a.hit);
+              rafId = requestAnimationFrame(step);
+            };
+            rafId = requestAnimationFrame(step);
+
+            spawnArrow();
+            const spawner = setInterval(spawnArrow, spawnMs);
+            const clock = setInterval(() => {
+              left -= 1;
+              timerEl.textContent = `${Math.max(0, left)}s`;
+              if (left <= 0) {
+                clearAll();
+                window._s3Trigger = null;
+                startStage4();
+              }
+            }, 1000);
+            activeTimers.push(spawner, clock);
+          });
+        }
+
+        function startStage4() {
+          runIntermission(4, 'Stage 4 · Move', 'Step toward lime lanes and stay clear of coral lanes.', () => {
+            showView('s4');
+            let left = config.s4;
+            const timerEl = document.getElementById('s4Timer');
+            const banner = document.getElementById('bushBanner');
+            const slots = [0, 1, 2].map((i) => document.getElementById(`bush${i}`));
+
+            banner.classList.remove('is-inverted');
+            slots.forEach((s) => s.classList.remove('is-active', 'is-alert'));
+
+            const pickLane = () => {
+              slots.forEach((s) => s.classList.remove('is-active', 'is-alert'));
+              const idx = Math.floor(Math.random() * 3);
+              const isAlert = Math.floor((config.s4 - left) / config.s4Inv) % 2 === 1;
+              slots[idx].classList.add(isAlert ? 'is-alert' : 'is-active');
+              banner.classList.toggle('is-inverted', isAlert);
+              const names = ['Left', 'Center', 'Right'];
+              banner.textContent = isAlert
+                ? `Avoid ${names[idx].toLowerCase()} lane`
+                : `Step to ${names[idx].toLowerCase()} lane`;
+              beep(isAlert ? 280 : 580, 0.1, isAlert ? 'sawtooth' : 'sine');
+            };
+
+            timerEl.textContent = `${left}s`;
+            pickLane();
+
+            const iv = setInterval(() => {
+              left -= 1;
+              timerEl.textContent = `${Math.max(0, left)}s`;
+              if (left > 0 && (config.s4 - left) % 3 === 0) pickLane();
+              if (left <= 0) {
+                clearInterval(iv);
+                finishGame();
+              }
+            }, 1000);
+            activeTimers.push(iv);
+          });
+        }
+
+        function finishGame() {
+          clearAll();
+          currentStage = 0;
+          const elapsed = Math.max(1, Math.round((Date.now() - stats.startedAt) / 1000));
+          document.getElementById('sumDiff').textContent = config.label;
+          document.getElementById('sumHits').textContent = String(stats.hits);
+          document.getElementById('sumTime').textContent = `${elapsed}s`;
+          showView('end');
+          beep(523, 0.12);
+          setTimeout(() => beep(659, 0.12), 140);
+          setTimeout(() => beep(784, 0.24), 280);
+        }
+
+        function startAdventure() {
+          const valid = validateConfig();
+          if (!valid) return;
+          config = valid;
+          stats = { hits: 0, totalTime: 0, startedAt: Date.now() };
+          startStage1();
+        }
+
+        document.getElementById('startBtn').addEventListener('click', startAdventure);
+        document.getElementById('playAgainBtn').addEventListener('click', () => {
+          clearAll();
+          showView('setup');
+        });
+
+        document.querySelectorAll('[data-action="quit"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            clearAll();
+            currentStage = 0;
+            window._s1Boost = null;
+            window._s3Trigger = null;
+            showView('setup');
+          });
+        });
+
+        document.querySelectorAll('[data-action="skip"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window._s1Boost = null;
+            window._s3Trigger = null;
+            if (currentStage === 1) startStage2();
+            else if (currentStage === 2) startStage3();
+            else if (currentStage === 3) startStage4();
+            else if (currentStage === 4) finishGame();
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (currentStage === 1 && e.code === 'Space' && window._s1Boost) {
+            e.preventDefault();
+            window._s1Boost();
+          }
+          if (currentStage === 3 && window._s3Trigger) {
+            const map = {
+              ArrowLeft: 0,
+              KeyA: 0,
+              ArrowDown: 1,
+              KeyS: 1,
+              ArrowUp: 2,
+              KeyW: 2,
+              ArrowRight: 3,
+              KeyD: 3,
+            };
+            if (e.code in map) {
+              e.preventDefault();
+              window._s3Trigger(map[e.code]);
+            }
+          }
+        });
+      })();
     </script>
-
-    <script is:inline src="/game.js"></script>
-
   </body>
 </html>
