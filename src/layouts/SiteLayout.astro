@@ -16,6 +16,7 @@ const onlineLinks = [
   { name: 'Reeodev', href: 'https://reeodev.github.io/' },
   { name: 'Google Play', href: 'https://play.google.com/store/apps/dev?id=8598060968355706100' },
   { name: 'NPM', href: 'https://www.npmjs.com/~r48n34' },
+  { name: 'Personal Site', href: 'https://reemo-studio.vercel.app/' },
 ];
 ---
 
@@ -60,9 +61,8 @@ const onlineLinks = [
         <a href={activeNav === 'home' ? '#top' : url('/')} class="brand" aria-label="Reemo home">Reemo.</a>
 
         <nav class="nav-desktop" aria-label="Primary navigation">
-          <a href={activeNav === 'home' ? '#about' : url('/#about')}>About</a>
-          <a href={activeNav === 'home' ? '#toolkit' : url('/#toolkit')}>Toolkit</a>
-          <a href={url('/archived/')} aria-current={activeNav === 'archived' ? 'page' : undefined}>Archived</a>
+          <a href={activeNav === 'home' ? '#studio' : url('/#studio')}>Studio</a>
+          <a href={activeNav === 'home' ? '#projects' : url('/#projects')}>Projects</a>
           <a href={url('/privacy/')} aria-current={activeNav === 'privacy' ? 'page' : undefined}>Privacy</a>
           <a href="https://github.com/r48n34" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
@@ -82,9 +82,8 @@ const onlineLinks = [
 
       <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation" hidden>
         <a href={url('/')}>Home</a>
-        <a href={activeNav === 'home' ? '#about' : url('/#about')}>About</a>
-        <a href={activeNav === 'home' ? '#toolkit' : url('/#toolkit')}>Toolkit</a>
-        <a href={url('/archived/')} aria-current={activeNav === 'archived' ? 'page' : undefined}>Archived</a>
+        <a href={activeNav === 'home' ? '#studio' : url('/#studio')}>Studio</a>
+        <a href={activeNav === 'home' ? '#projects' : url('/#projects')}>Projects</a>
         <a href={url('/privacy/')} aria-current={activeNav === 'privacy' ? 'page' : undefined}>Privacy</a>
         <a href="https://github.com/r48n34" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -98,9 +97,9 @@ const onlineLinks = [
       <div class="container">
         <div class="contact-grid">
           <div>
-            <h2 class="contact-heading">Let's make something useful.</h2>
+            <h2 class="contact-heading">Let's build something useful.</h2>
             <p class="contact-copy">
-              Have a product, an AI idea, or a developer tool in mind? The best place to reach me is on GitHub.
+              Have a product, tool, or workflow in mind? The best way to reach Reemo Studio is on GitHub.
             </p>
             <a
               class="cta-primary"
@@ -122,7 +121,7 @@ const onlineLinks = [
           </div>
 
           <div class="online-block">
-            <h3 class="online-heading">Find me online</h3>
+            <h3 class="online-heading">Find Reemo Studio</h3>
             <ul class="online-list">
               {onlineLinks.map((item) => (
                 <li>
@@ -465,10 +464,16 @@ const onlineLinks = [
       /* Filter tabs */
       .filter-tabs {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 1.5rem;
         border-bottom: 1px solid var(--line);
         margin-bottom: 2rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .filter-tabs::-webkit-scrollbar {
+        display: none;
       }
 
       .filter-tab {
@@ -480,6 +485,7 @@ const onlineLinks = [
         font-family: inherit;
         font-size: var(--text-sm);
         font-weight: 600;
+        white-space: nowrap;
         cursor: pointer;
         transition: color 160ms var(--ease-out);
       }

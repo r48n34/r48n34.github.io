@@ -1,84 +1,143 @@
 ---
-import '@fontsource-variable/jetbrains-mono';
 import SiteLayout from '@/layouts/SiteLayout.astro';
+import { url } from '@utils/url-utils';
 
-const pageTitle = 'Reemo Studio | Full-stack developer in Hong Kong';
+const pageTitle = 'Reemo Studio | Independent software studio';
 const pageDescription =
-  'Reemo Studio is the portfolio of a full-stack developer in Hong Kong building web, mobile and AI products.';
+  'Reemo Studio designs and ships local-first apps, developer tools, and open-source web products.';
 
-const toolkitGroups = [
+const studioPillars = [
   {
-    id: 'build',
-    title: 'Build the product',
-    summary: 'Languages, interfaces, services, and APIs.',
-    rows: [
-      {
-        label: 'Coding languages',
-        items: 'JavaScript · TypeScript · Python',
-      },
-      {
-        label: 'Frontend frameworks',
-        items: 'React & React Native · Vite · Next.js',
-      },
-      {
-        label: 'Backend frameworks',
-        items: 'Node.js · Deno · Express.js · NestJS · Fastify · Socket.IO',
-      },
-    ],
+    icon: 'bolt',
+    title: 'Fast',
+    copy: 'Lean interfaces and static builds that load right away without heavy bloat.',
   },
   {
-    id: 'run',
-    title: 'Run it in production',
-    summary: 'Agentic AI, data, and production infrastructure.',
-    rows: [
-      {
-        label: 'AI & agentic systems',
-        items: 'Agentic AI · MCP · AI Harness · TensorFlow · Keras · YOLO',
-      },
-      {
-        label: 'Databases',
-        items: 'PostgreSQL · MySQL · Firebase · MongoDB',
-      },
-      {
-        label: 'Platforms',
-        items: 'AWS · Azure · Linode · Linux / WSL · Git · Docker · Arduino',
-      },
-    ],
+    icon: 'cpu',
+    title: 'Practical',
+    copy: 'Focused releases built around real workflows for makers and dev teams.',
   },
   {
-    id: 'design',
-    title: 'Design and editing',
-    summary: 'Visual craft, motion, and everyday production tools.',
-    rows: [
-      {
-        label: 'Creative & office',
-        items:
-          'Photoshop · Premiere Pro · After Effects · Figma · Excel (Microsoft Office Specialist 2013)',
-      },
-    ],
+    icon: 'lock',
+    title: 'Local-first',
+    copy: 'Data stays on your device by default, with readable backups and no forced accounts.',
+  },
+  {
+    icon: 'spark',
+    title: 'AI ready',
+    copy: 'Local bridges and developer tools designed to work alongside modern agents.',
+  },
+];
+
+const featuredProjects = [
+  {
+    id: 'spoolbook',
+    category: 'apps',
+    kind: 'Android and offline PWA',
+    title: 'Spoolbook',
+    description:
+      'Local-first 3D-printing filament inventory, print-usage ledger, and responsive glass home-screen widgets with shared JSON backup across web and native Android.',
+    href: 'https://github.com/r48n34/3d--printer-filament-ms',
+    linkLabel: 'View on GitHub',
+    visual: 'image',
+    img: '/projects/spoolbook.png',
+    alt: 'Spoolbook filament inventory and light and dark glass home-screen widgets',
+  },
+  {
+    id: 'db-graphers',
+    category: 'web-ai',
+    kind: 'Browser schema editor',
+    title: 'DB graphers',
+    description:
+      'Free ER diagram editor that runs entirely in the browser. Draw tables, keys, and relationships once, then generate SQL, Prisma, Drizzle, Knex, Kysely, and Zod schemas.',
+    href: 'https://db-erd-gen.vercel.app/',
+    linkLabel: 'Open DB graphers',
+    visual: 'image',
+    img: '/projects/db-graphers.png',
+    alt: 'DB graphers browser ER diagram editor showing tables and foreign-key relationships',
+  },
+  {
+    id: 'tab-to-components',
+    category: 'devtools',
+    kind: 'Vite plugin on npm',
+    title: 'tab-to-components',
+    description:
+      'Dev-only Vite plugin for Alt+clicking any rendered React element to jump straight to its JSX source or copy its file path across React 18/19 and SSR frameworks.',
+    href: 'https://www.npmjs.com/package/tab-to-components',
+    linkLabel: 'View on npm',
+    visual: 'image',
+    img: '/projects/tab-to-components.jpg',
+    alt: 'tab-to-components jumping from a browser button straight to its JSX source file',
+  },
+  {
+    id: 'terminal-tools',
+    category: 'devtools',
+    kind: 'VS Code extension',
+    title: 'Terminal Tools',
+    description:
+      'Reusable terminal layouts and local-first notes inside the VS Code Activity Bar. Define shells, folders, and startup commands once and open the whole workspace in one click.',
+    href: 'https://github.com/r48n34/vsc-terminal-tools',
+    linkLabel: 'View on GitHub',
+    visual: 'image',
+    img: '/projects/terminal-tools.png',
+    alt: 'Terminal Tools launching reusable multi-pane VS Code terminal layouts',
+  },
+  {
+    id: 'sekai-sticker-v2',
+    category: 'web-ai',
+    kind: 'Offline-ready web app',
+    title: 'Sekai Sticker V2',
+    description:
+      'Free browser sticker studio for designing, batch-generating, and exporting crisp Project Sekai sticker packs with layers, custom fonts, 2× HD art, and portable JSON projects.',
+    href: 'https://github.com/r48n34/sekai-sticker-v2',
+    linkLabel: 'View on GitHub',
+    visual: 'image',
+    img: '/projects/sekai-sticker-v2.png',
+    alt: 'Sekai Sticker V2 browser sticker studio banner with illustrated character stickers',
+  },
+  {
+    id: 'patterns-generator',
+    category: 'devtools',
+    kind: 'Figma plugin',
+    title: 'Patterns generator',
+    description:
+      'Create customizable shape patterns inside Figma with a single click. Includes rows, columns, density controls, templates, saved favorites, and import/export presets.',
+    href: 'https://github.com/r48n34/Patterns-generator',
+    linkLabel: 'View on GitHub',
+    visual: 'image',
+    img: '/projects/patterns-generator.png',
+    alt: 'Patterns generator Figma plugin UI showing shape density and grid controls',
+  },
+  {
+    id: 'modern-scoreboard',
+    category: 'apps',
+    kind: 'Open-source web app',
+    title: 'Modern Score Board',
+    description:
+      'Clean, distraction-free digital scoreboards for table tennis, badminton, and pickleball built with React, TypeScript, and instant browser play.',
+    href: 'https://modern-table-tennis-score-board.vercel.app/',
+    linkLabel: 'Open scoreboard',
+    visual: 'image',
+    img: '/projects/modern-scoreboard.jpg',
+    alt: 'Modern Score Board glass scoreboard for table tennis, badminton, and pickleball',
   },
 ];
 ---
 
 <SiteLayout title={pageTitle} description={pageDescription} activeNav="home">
-  <section class="hero" aria-label="Introduction">
+  <section class="hero" aria-label="Reemo Studio introduction">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <h1 class="hero-title">Full-stack developer building useful products.</h1>
+      <h1 class="hero-title">Small studio, useful software.</h1>
       <p class="hero-lead">
-        I'm a developer in Hong Kong building clear, dependable web, mobile, and AI products.
+        Reemo Studio designs and ships local-first apps, developer tools, and open-source web products.
       </p>
       <div class="hero-action">
-        <a
-          class="cta-primary"
-          href="https://github.com/r48n34"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Connect on GitHub
+        <a class="cta-primary" href="#projects">
+          Explore projects
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
-              d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5"
+              d="M8 3.25V12.75M8 12.75L4 8.75M8 12.75L12 8.75"
               stroke="currentColor"
               stroke-width="1.8"
               stroke-linecap="round"
@@ -88,199 +147,663 @@ const toolkitGroups = [
         </a>
       </div>
 
-      <div class="stage" data-focus="overview">
-        <div class="stage-bar">
-          <div class="stage-tabs" role="tablist" aria-label="Stack view">
-            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-tab="overview">
-              Overview
-            </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="front">
-              Front
-            </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="back">
-              Back
-            </button>
-          </div>
-          <span class="stage-caption" id="stage-caption">Idea to production in Hong Kong</span>
-        </div>
-
-        <div class="stage-grid">
-          <svg class="stage-lines" viewBox="0 0 960 280" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M 190 74 C 280 74, 290 132, 340 132" class="trace trace-front"></path>
-            <path d="M 190 206 C 280 206, 290 148, 340 148" class="trace trace-back"></path>
-            <path d="M 595 140 L 650 140" class="trace trace-all"></path>
-            <circle cx="340" cy="132" r="3" class="trace-node trace-front"></circle>
-            <circle cx="340" cy="148" r="3" class="trace-node trace-back"></circle>
-            <circle cx="595" cy="140" r="3" class="trace-node trace-all"></circle>
-            <circle cx="650" cy="140" r="3" class="trace-node trace-all"></circle>
-          </svg>
-
-          <div class="stage-nodes">
-            <div class="node" data-node="front">
-              <span class="node-title">Clear interfaces.</span>
-              <span class="node-meta">React, TypeScript, React Native</span>
-            </div>
-            <div class="node" data-node="back">
-              <span class="node-title">Reliable systems.</span>
-              <span class="node-meta">Node.js, Python, cloud setup</span>
-            </div>
-          </div>
-
-          <div class="identity-plate">
-            <div class="identity-top">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <rect x="1" y="1" width="6.5" height="6.5" rx="2" fill="#d8f558"></rect>
-                <rect x="10.5" y="1" width="6.5" height="6.5" rx="2" fill="#5e8bff"></rect>
-                <rect x="1" y="10.5" width="6.5" height="6.5" rx="2" fill="#5e8bff" fill-opacity="0.45"></rect>
-                <rect x="10.5" y="10.5" width="6.5" height="6.5" rx="2" fill="#ffffff" fill-opacity="0.3"></rect>
-              </svg>
-              <span class="identity-mark">Reemo.</span>
-            </div>
-            <div class="identity-bottom">
-              <div>
-                <span class="identity-label">Full-stack developer</span>
-                <span class="identity-value">Reemo Studio</span>
-              </div>
-              <div class="identity-right">
-                <span class="identity-label">Based in</span>
-                <span class="identity-value">Hong Kong</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="code-plate" aria-label="Developer profile snippet">
-            <pre class="code-block"><code><span class="code-line"><span class="ln">1</span><span class="tk-kw">const</span> reemo = &#123;</span><span class="code-line"><span class="ln">2</span>  role: <span class="tk-str">"Full-stack"</span>,</span><span class="code-line"><span class="ln">3</span>  base: <span class="tk-str">"Hong Kong"</span>,</span><span class="code-line" data-code="front"><span class="ln">4</span>  front: [</span><span class="code-line" data-code="front"><span class="ln">5</span>    <span class="tk-str">"React"</span>, <span class="tk-str">"TypeScript"</span>,</span><span class="code-line" data-code="front"><span class="ln">6</span>  ],</span><span class="code-line" data-code="back"><span class="ln">7</span>  back: [<span class="tk-str">"Node"</span>, <span class="tk-str">"Python"</span>],</span><span class="code-line"><span class="ln">8</span>&#125;;</span></code></pre>
-          </div>
-        </div>
+      <div class="hero-blackhole" aria-hidden="true">
+        <canvas id="blackholeCanvas"></canvas>
       </div>
     </div>
   </section>
 
-  <section class="section section-navy" id="about" aria-labelledby="about-heading">
-    <div class="container about-grid">
-      <h2 id="about-heading" class="section-heading">From interface to infrastructure.</h2>
-      <div class="about-copy">
-        <p>
-          I'm Reemo, a full-stack developer in Hong Kong. I build web and mobile products end to end: thoughtful
-          interfaces in React and TypeScript, dependable services in Node and Python, and the cloud setup that
-          gets them into people's hands.
-        </p>
-        <p>
-          My path here ran through teaching at a coding bootcamp and researching computer vision at university.
-          Along the way I've built websites for nonprofits, schools, and small companies, and published plugins,
-          apps, packages, and developer tools for anyone to use.
-        </p>
-        <p>
-          My current focus is full-stack development, applied computer vision, and UI/UX.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-obsidian" id="toolkit" aria-labelledby="toolkit-heading">
+  <section class="section section-navy" id="studio" aria-labelledby="studio-heading">
     <div class="container">
-      <div class="section-head">
-        <h2 id="toolkit-heading" class="section-heading">Tools I reach for.</h2>
-        <p class="section-sub">A hands-on toolkit for building the product and running it in production.</p>
+      <div class="studio-split">
+        <div class="studio-copy">
+          <h2 id="studio-heading" class="studio-title">Independent product studio.</h2>
+          <p class="studio-primary">
+            Reemo Studio designs and ships pragmatic software across desktop, mobile, and the web.
+          </p>
+          <p class="studio-secondary">
+            Every project starts from a real friction point, crafted end to end from interface to deployment so it arrives clean, dependable, and ready to use.
+          </p>
+          <a class="studio-cta" href="#projects">
+            Explore work
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="studio-panel" aria-hidden="true">
+          <div class="sp-glow"></div>
+          <div class="sp-menu">
+            <div class="sp-item"><span class="sp-avatar" style="background:#3b82f6"></span>Spoolbook</div>
+            <div class="sp-item"><span class="sp-avatar" style="background:#22c55e"></span>DB graphers</div>
+            <div class="sp-item"><span class="sp-avatar" style="background:#a855f7"></span>tab-to-components</div>
+            <div class="sp-item"><span class="sp-avatar" style="background:#f59e0b"></span>Terminal Tools</div>
+            <div class="sp-item is-muted"><span class="sp-plus">+</span>View all releases</div>
+            <div class="sp-divider"></div>
+            <div class="sp-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Apps &amp; utilities
+            </div>
+            <div class="sp-divider"></div>
+            <div class="sp-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Developer tools
+            </div>
+            <div class="sp-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              Web &amp; AI bridges
+            </div>
+            <div class="sp-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M4 12h16" stroke="currentColor" stroke-width="1.8"/></svg>
+              Open source
+            </div>
+            <div class="sp-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+              Local-first storage
+            </div>
+            <div class="sp-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Direct releases
+            </div>
+          </div>
+          <div class="sp-sheen"></div>
+        </div>
       </div>
 
-      <div class="filter-tabs" role="tablist" aria-label="Filter toolkit">
-        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
-          All
-        </button>
-        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="build">
-          Build the product
-        </button>
-        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="run">
-          Run it in production
-        </button>
-        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="design">
-          Design and editing
-        </button>
-      </div>
-
-      <div class="toolkit-list" id="toolkit-list">
-        {toolkitGroups.map((group) => (
-          <div class="toolkit-group" data-group={group.id}>
-            <div class="toolkit-group-head">
-              <h3 class="toolkit-title">{group.title}</h3>
-              <p class="toolkit-summary">{group.summary}</p>
+      <div class="studio-pillars" aria-label="Studio principles">
+        {studioPillars.map((pillar) => (
+          <div class="pillar-item">
+            <div class="pillar-head">
+              {pillar.icon === 'bolt' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              )}
+              {pillar.icon === 'cpu' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3M7 2v3M17 2v3M7 19v3M17 19v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              )}
+              {pillar.icon === 'lock' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+              )}
+              {pillar.icon === 'spark' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                </svg>
+              )}
+              <h3>{pillar.title}</h3>
             </div>
-            <div class="toolkit-rows">
-              {group.rows.map((row) => (
-                <div class="toolkit-row">
-                  <span class="toolkit-label">{row.label}</span>
-                  <span class="toolkit-items">{row.items}</span>
-                </div>
-              ))}
-            </div>
+            <p>{pillar.copy}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
+  <section class="section section-obsidian" id="projects" aria-labelledby="projects-heading">
+    <div class="container">
+      <div class="projects-head">
+        <h2 id="projects-heading" class="section-heading">Selected work.</h2>
+        <p class="section-sub">
+          Shipped products and open-source tools built by Reemo Studio.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-project-filter="all">
+          All work
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="apps">
+          Apps
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="devtools">
+          Developer tools
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="web-ai">
+          Web and AI
+        </button>
+      </div>
+
+      <div class="project-list">
+        {featuredProjects.map((project, index) => (
+          <article
+            class={`project-row ${index % 2 === 1 ? 'is-reversed' : ''}`}
+            id={`project-${project.id}`}
+            data-category={project.category}
+          >
+            <a
+              class="project-visual"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title}`}
+            >
+              <img src={project.img} alt={project.alt} loading="lazy" />
+            </a>
+
+            <div class="project-body">
+              <p class="project-kind">{project.kind}</p>
+              <h3 class="project-title">
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                </a>
+              </h3>
+              <p class="project-desc">{project.description}</p>
+              <a
+                class="project-link"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.linkLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="more-projects" aria-labelledby="more-heading">
+        <div class="more-head">
+          <h3 id="more-heading" class="more-heading">More from the studio</h3>
+          <div class="carousel-nav" aria-label="Scroll more projects">
+            <button type="button" class="carousel-btn" id="morePrev" aria-label="Previous projects">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" id="moreNext" aria-label="Next projects">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5.5 3.5L10 8L5.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="more-track" id="moreTrack" tabindex="0" aria-label="More studio releases">
+          <!-- Card 1: Reeodev -->
+          <a class="more-card" href="https://reeodev.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-menu">
+                <div class="mc-menu-head">Topics <span>▾</span></div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#5e8bff"></span>General &amp; UI</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#d8f558"></span>HTML &amp; CSS</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#f5c542"></span>JavaScript</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#38bdf8"></span>React &amp; Native</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#34d399"></span>Vue tools</div>
+              </div>
+              <div class="mc-fade"></div>
+            </div>
+            <p class="mc-copy"><strong>Reeodev</strong> curated library of 500+ design and front-end development references, searchable without sign-up.</p>
+          </a>
+
+          <!-- Card 2: mantine-import-table -->
+          <a class="more-card" href="https://mantine-import-table.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-note-stack">
+                <div class="mc-note-back"></div>
+                <div class="mc-note">
+                  <div class="mc-note-head">
+                    <span>Import checks</span>
+                    <span>3/5</span>
+                  </div>
+                  <ul>
+                    <li class="is-done"><span class="mc-chk">✓</span>Parse XLSX / CSV</li>
+                    <li class="is-done"><span class="mc-chk">✓</span>Validate Zod schema</li>
+                    <li class="is-done"><span class="mc-chk">✓</span>Map table columns</li>
+                    <li><span class="mc-circ"></span>Review row errors</li>
+                    <li><span class="mc-circ"></span>Confirm import</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="mc-copy"><strong>mantine-import-table</strong> parses and validates XLSX and CSV uploads using Zod schemas inside Mantine 7/8.</p>
+          </a>
+
+          <!-- Card 3: Global Color Picker -->
+          <a class="more-card" href="https://chrome.google.com/webstore/detail/global-color-picker/iohmkhahkpicmogdfbnjkejnilbaccgg" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-flow">
+                <div class="mc-flow-root">
+                  <span class="mc-flow-ok">✓</span>
+                  Pixel sampled
+                </div>
+                <div class="mc-flow-children">
+                  <div class="mc-flow-line"></div>
+                  <div class="mc-flow-item">
+                    <span class="mc-swatch" style="background:#1f47e6"></span>
+                    HEX #1F47E6
+                  </div>
+                  <div class="mc-flow-item">
+                    <span class="mc-swatch" style="background:#d8f558"></span>
+                    RGB 216, 245, 88
+                  </div>
+                  <div class="mc-flow-item">
+                    <span class="mc-swatch" style="background:#34d399"></span>
+                    Copied to clipboard
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mc-copy"><strong>Global Color Picker</strong> Chrome extension for sampling exact colors from anywhere on your screen in one click.</p>
+          </a>
+
+          <!-- Card 4: Leafers -->
+          <a class="more-card" href="https://leafers.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-menu is-right">
+                <div class="mc-menu-head">Classifier <span>▾</span></div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#34d399"></span>flower400 · 400 species</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#5e8bff"></span>flower258 · by genus</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#d8f558"></span>YOLOv5 detection</div>
+                <div class="mc-menu-item"><span class="mc-dot" style="background:#a78bfa"></span>86,880 plant images</div>
+              </div>
+              <div class="mc-fade"></div>
+            </div>
+            <p class="mc-copy"><strong>Leafers</strong> deep learning Hong Kong plant recognition app backed by open Kaggle flower datasets.</p>
+          </a>
+
+          <!-- Card 5: Archived experiments -->
+          <a class="more-card" href={url('/archived/')}>
+            <div class="mc-stage" aria-hidden="true">
+              <div class="mc-flow">
+                <div class="mc-flow-root">
+                  <span class="mc-flow-ok">↗</span>
+                  Archive index
+                </div>
+                <div class="mc-flow-children">
+                  <div class="mc-flow-line"></div>
+                  <div class="mc-flow-item">健康生活大冒險</div>
+                  <div class="mc-flow-item">Game of Life windows</div>
+                  <div class="mc-flow-item">Play songs RNG · School</div>
+                </div>
+              </div>
+            </div>
+            <p class="mc-copy"><strong>Archived experiments</strong> earlier standalone browser games, cellular automata, and community web builds.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script is:inline>
-    const stage = document.querySelector('.stage');
-    const stageCaption = document.getElementById('stage-caption');
-    const stageCaptions = {
-      overview: 'Idea to production in Hong Kong',
-      front: 'React, TypeScript, and React Native interfaces',
-      back: 'Node.js, Python, and cloud services',
-    };
-    document.querySelectorAll('[data-stage-tab]').forEach((btn) => {
+    document.querySelectorAll('[data-project-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-stage-tab') || 'overview';
-        if (stage) stage.setAttribute('data-focus', target);
-        if (stageCaption) stageCaption.textContent = stageCaptions[target] || stageCaptions.overview;
-        document.querySelectorAll('[data-stage-tab]').forEach((t) => {
-          const active = t === btn;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
+        const filter = btn.getAttribute('data-project-filter') || 'all';
+        document.querySelectorAll('[data-project-filter]').forEach((tab) => {
+          const active = tab === btn;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.project-row').forEach((row) => {
+          const category = row.getAttribute('data-category');
+          row.hidden = filter !== 'all' && category !== filter;
         });
       });
     });
 
-    document.querySelectorAll('[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter') || 'all';
-        document.querySelectorAll('[data-filter]').forEach((t) => {
-          const active = t === btn;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        document.querySelectorAll('.toolkit-group').forEach((group) => {
-          const id = group.getAttribute('data-group');
-          group.hidden = filter !== 'all' && id !== filter;
-        });
-      });
-    });
+    const moreTrack = document.getElementById('moreTrack');
+    const morePrev = document.getElementById('morePrev');
+    const moreNext = document.getElementById('moreNext');
+    if (moreTrack && morePrev && moreNext) {
+      const updateArrows = () => {
+        morePrev.disabled = moreTrack.scrollLeft <= 4;
+        moreNext.disabled = moreTrack.scrollLeft + moreTrack.clientWidth >= moreTrack.scrollWidth - 4;
+      };
+      const stepScroll = (dir) => {
+        const card = moreTrack.querySelector('.more-card');
+        const dist = card ? card.getBoundingClientRect().width + 18 : 340;
+        moreTrack.scrollBy({ left: dir * dist, behavior: 'smooth' });
+      };
+      morePrev.addEventListener('click', () => stepScroll(-1));
+      moreNext.addEventListener('click', () => stepScroll(1));
+      moreTrack.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows);
+      updateArrows();
+    }
+
+    // Animated Gargantua-style black hole (WebGL gravitational lensing + 2D fallback)
+    const bhCanvas = document.getElementById('blackholeCanvas');
+    if (bhCanvas) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const gl =
+        bhCanvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'high-performance' }) ||
+        bhCanvas.getContext('experimental-webgl', { alpha: true, antialias: false });
+
+      if (gl) {
+        const vsSource = `
+          attribute vec2 a_pos;
+          void main() {
+            gl_Position = vec4(a_pos, 0.0, 1.0);
+          }
+        `;
+
+        const fsSource = `
+          precision highp float;
+          uniform vec2 u_res;
+          uniform float u_time;
+          uniform vec2 u_pointer;
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
+            for (int i = 0; i < 5; i++) {
+              v += a * noise(p);
+              p = m * p * 2.05;
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          mat2 rot2(float a) {
+            float s = sin(a), c = cos(a);
+            return mat2(c, -s, s, c);
+          }
+
+          vec3 ramp(float t) {
+            vec3 c0 = vec3(0.32, 0.04, 0.01);
+            vec3 c1 = vec3(0.84, 0.24, 0.05);
+            vec3 c2 = vec3(1.00, 0.55, 0.16);
+            vec3 c3 = vec3(1.00, 0.84, 0.56);
+            vec3 c4 = vec3(1.00, 0.97, 0.93);
+            vec3 col = mix(c0, c1, smoothstep(0.0, 0.28, t));
+            col = mix(col, c2, smoothstep(0.24, 0.56, t));
+            col = mix(col, c3, smoothstep(0.52, 0.82, t));
+            col = mix(col, c4, smoothstep(0.78, 1.0, t));
+            return col;
+          }
+
+          float stars(vec2 p, float scale, float thresh) {
+            vec2 g = p * scale;
+            vec2 id = floor(g);
+            vec2 f = fract(g) - 0.5;
+            float rnd = hash(id);
+            if (rnd < thresh) return 0.0;
+            vec2 off = vec2(hash(id + 17.3), hash(id + 41.9)) - 0.5;
+            float d = length(f - off * 0.55);
+            float tw = 0.68 + 0.32 * sin(u_time * (1.0 + rnd * 2.2) + rnd * 62.0);
+            float size = mix(0.045, 0.11, fract(rnd * 37.1));
+            return smoothstep(size, 0.008, d) * tw;
+          }
+
+          void main() {
+            // Centered coordinates scaled generously so entire lensed halo fits comfortably
+            vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / (u_res.y * 0.5);
+            // Match subtle Gargantua diagonal tilt (~10 degrees) + mouse parallax
+            uv = rot2(-0.17 + u_pointer.x * 0.025) * uv;
+            uv.y -= u_pointer.y * 0.035;
+
+            // Background deep space: teal nebula on right, warm rust glow on left, starfield
+            float r = length(uv);
+            float angle = atan(uv.y, uv.x);
+            vec2 lensUv = uv * (1.0 - 0.24 / max(r * r + 0.28, 0.28));
+
+            float neb = fbm(lensUv * 1.45 + vec2(u_time * 0.012, -u_time * 0.008));
+            float neb2 = fbm(lensUv * 2.8 - vec2(u_time * 0.02, u_time * 0.01));
+            vec3 spaceCol = vec3(0.018, 0.022, 0.035);
+            vec3 tealGlow = vec3(0.015, 0.19, 0.22) * smoothstep(-0.35, 1.45, uv.x) * (0.45 + 0.55 * neb);
+            vec3 rustNeb = vec3(0.18, 0.055, 0.022) * smoothstep(0.9, -1.2, uv.x) * (0.35 + 0.65 * neb2);
+            float st = stars(lensUv, 14.0, 0.91) + stars(lensUv + 7.1, 28.0, 0.945) * 0.65;
+            vec3 bg = spaceCol + tealGlow + rustNeb + vec3(0.92, 0.96, 1.0) * st * smoothstep(0.40, 0.65, r);
+
+            // Event horizon shadow radius
+            const float hr = 0.42;
+
+            // ---- Lensed back accretion arch (curves smoothly over top and under bottom) ----
+            // Wing stretch flattens the outer halo into the iconic flared Interstellar profile
+            float wingFlare = 0.62 * exp(-abs(uv.y) * 5.2);
+            float effectiveR = length(vec2(uv.x / (1.0 + wingFlare), uv.y));
+
+            // Flowing spiral plasma filaments wrapping continuously around the black hole
+            float flowA = angle + u_time * 0.38 - log(max(effectiveR, 0.12)) * 2.6;
+            float n1 = fbm(vec2(flowA * 1.8, effectiveR * 7.2 - u_time * 0.28));
+            float n2 = fbm(vec2(flowA * 3.6 - u_time * 0.45, effectiveR * 13.0));
+            float strands = 0.55 + 0.45 * sin(effectiveR * 34.0 + n1 * 5.2 - u_time * 1.1);
+
+            // Outer fiery aura + lensed upper/lower golden ring band
+            float archBand = smoothstep(hr - 0.02, hr + 0.08, effectiveR) * exp(-(effectiveR - hr) * 3.6);
+            float hotArch = smoothstep(hr - 0.01, hr + 0.04, effectiveR) * exp(-(effectiveR - hr) * 10.5);
+            // Slightly brighter upper crown like the reference image
+            float crownBias = 0.78 + 0.38 * smoothstep(-0.25, 0.55, uv.y);
+            // Relativistic beaming: right side flares slightly hotter
+            float rightFlare = 0.85 + 0.42 * smoothstep(-0.7, 0.9, uv.x);
+
+            float haloIntensity = archBand * (0.48 + 0.58 * n1) * (0.62 + 0.38 * n2) * strands * crownBias * rightFlare;
+            vec3 haloCol = ramp(clamp(haloIntensity * 0.85 + hotArch * 0.68, 0.0, 1.0)) * (haloIntensity * 1.45 + hotArch * 1.15);
+
+            // Wide soft warm volumetric haze radiating outward
+            float haze = exp(-max(effectiveR - hr, 0.0) * 2.2) * (0.55 + 0.45 * neb2);
+            vec3 hazeCol = vec3(0.86, 0.32, 0.09) * haze * 0.52 * smoothstep(hr * 0.92, hr + 0.05, r);
+
+            // Crisp razor-thin photon ring hugging the pitch-black shadow edge
+            float photonRing = exp(-pow((r - (hr + 0.012)) * 46.0, 2.0));
+            vec3 ringCol = vec3(1.0, 0.94, 0.82) * photonRing * 1.75;
+
+            // Pitch-black core (event horizon masks background + behind-disk light strictly!)
+            float shadowMask = smoothstep(hr - 0.008, hr + 0.015, r);
+            vec3 col = bg * shadowMask;
+            col += (haloCol + hazeCol) * shadowMask;
+            col += ringCol;
+
+            // ---- Foreground accretion disk slicing right across the front of the shadow ----
+            // Tilted slightly downward toward the lower-right horizon
+            vec2 dUv = vec2(uv.x, uv.y + 0.085);
+            float diskW = 1.65;
+            float diskH = mix(0.115, 0.042, clamp(abs(dUv.x) / diskW, 0.0, 1.0));
+            float radialX = abs(dUv.x) / diskW;
+            float wingEnv = smoothstep(1.0, 0.05, radialX);
+
+            // Soft streak noise along horizontal foreground disk
+            float dN1 = fbm(vec2(dUv.x * 2.6 - u_time * 0.55, dUv.y * 18.0));
+            float dN2 = fbm(vec2(dUv.x * 5.8 - u_time * 0.95, dUv.y * 32.0 + 3.1));
+            float diskStreaks = 0.55 + 0.45 * dN1 * 1.2 + 0.25 * dN2;
+
+            // Sharp glowing equatorial core + feathered fiery outer wing glow
+            float dyNorm = dUv.y / max(diskH, 0.01);
+            float frontCore = exp(-dyNorm * dyNorm * 2.4) * wingEnv;
+            float frontWide = exp(-dyNorm * dyNorm * 0.55) * smoothstep(1.18, 0.0, radialX);
+
+            // Hide only the back curve on the top side; keep bright disk sweeping across front
+            float frontMask = smoothstep(0.14, -0.02, dUv.y - 0.04);
+            float frontBoost = mix(0.45, 1.38, smoothstep(-0.85, 0.75, dUv.x));
+            // Intense hot spot just right of the black hole edge (matches reference flare)
+            float flareSpot = exp(-pow((uv.x - 0.44) * 4.2, 2.0) - pow((uv.y + 0.09) * 5.8, 2.0));
+
+            vec3 frontCol = ramp(clamp(frontCore * 0.92 * diskStreaks + flareSpot * 0.65, 0.0, 1.0));
+            col += frontCol * frontCore * diskStreaks * 1.65 * frontBoost * frontMask;
+            col += vec3(0.98, 0.46, 0.14) * frontWide * 0.38 * (0.65 + 0.35 * dN1) * frontBoost;
+            col += vec3(1.0, 0.96, 0.88) * flareSpot * 1.25;
+
+            // Keep very top inner shadow crisp pure black inside the front disk crossing
+            float deepCore = smoothstep(hr * 0.94, hr * 0.72, length(vec2(uv.x, uv.y - 0.07)));
+            col *= (1.0 - deepCore * 0.92 * (1.0 - clamp(frontCore * frontMask * 1.4, 0.0, 1.0)));
+
+            // Filmic tone mapping
+            col = 1.0 - exp(-col * 1.18);
+            col = pow(max(col, 0.0), vec3(0.96));
+
+            // Seamless elliptical fade into #090b10 obsidian page background (no boxy edges)
+            vec2 ev = (gl_FragCoord.xy / u_res - 0.5) * 2.0;
+            float ellip = length(vec2(ev.x * 0.92, ev.y * 1.06));
+            float edgeMask = smoothstep(1.04, 0.56, ellip);
+            vec3 pageBg = vec3(0.035, 0.043, 0.063);
+            gl_FragColor = vec4(mix(pageBg, col, edgeMask), 1.0);
+          }
+        `;
+
+        const compile = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            console.warn(gl.getShaderInfoLog(sh));
+            return null;
+          }
+          return sh;
+        };
+
+        const vs = compile(gl.VERTEX_SHADER, vsSource);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+        if (vs && fs) {
+          const prog = gl.createProgram();
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            gl.useProgram(prog);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const aPos = gl.getAttribLocation(prog, 'a_pos');
+            gl.enableVertexAttribArray(aPos);
+            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+            const uRes = gl.getUniformLocation(prog, 'u_res');
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uPointer = gl.getUniformLocation(prog, 'u_pointer');
+
+            let targetPtr = { x: 0, y: 0 };
+            let curPtr = { x: 0, y: 0 };
+
+            const resize = () => {
+              const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+              const w = Math.max(1, Math.floor(bhCanvas.clientWidth * dpr));
+              const h = Math.max(1, Math.floor(bhCanvas.clientHeight * dpr));
+              if (bhCanvas.width !== w || bhCanvas.height !== h) {
+                bhCanvas.width = w;
+                bhCanvas.height = h;
+                gl.viewport(0, 0, w, h);
+              }
+            };
+
+            const heroEl = bhCanvas.closest('.hero');
+            if (heroEl && !reducedMotion) {
+              heroEl.addEventListener('pointermove', (e) => {
+                const r = heroEl.getBoundingClientRect();
+                targetPtr.x = ((e.clientX - r.left) / r.width - 0.5) * 1.4;
+                targetPtr.y = ((e.clientY - r.top) / r.height - 0.5) * -1.0;
+              });
+              heroEl.addEventListener('pointerleave', () => {
+                targetPtr.x = 0;
+                targetPtr.y = 0;
+              });
+            }
+
+            let visible = true;
+            let rafId = 0;
+            const startTime = performance.now();
+            const renderFrame = (now) => {
+              rafId = 0;
+              resize();
+              curPtr.x += (targetPtr.x - curPtr.x) * 0.05;
+              curPtr.y += (targetPtr.y - curPtr.y) * 0.05;
+              gl.uniform2f(uRes, bhCanvas.width, bhCanvas.height);
+              gl.uniform1f(uTime, reducedMotion ? 2.4 : (now - startTime) * 0.001 + 2.4);
+              gl.uniform2f(uPointer, curPtr.x, curPtr.y);
+              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+              if (!reducedMotion && visible) {
+                rafId = requestAnimationFrame(renderFrame);
+              }
+            };
+
+            if ('IntersectionObserver' in window && !reducedMotion) {
+              const obs = new IntersectionObserver((entries) => {
+                visible = entries[0].isIntersecting;
+                if (visible && !rafId) {
+                  rafId = requestAnimationFrame(renderFrame);
+                }
+              });
+              obs.observe(bhCanvas);
+            }
+            window.addEventListener('resize', () => {
+              if (reducedMotion) renderFrame(performance.now());
+            });
+            rafId = requestAnimationFrame(renderFrame);
+          }
+        }
+      } else {
+        // Fallback 2D canvas animation if WebGL is unavailable
+        const ctx = bhCanvas.getContext('2d');
+        if (ctx) {
+          let t = 0;
+          const draw2d = () => {
+            const w = (bhCanvas.width = bhCanvas.clientWidth || 960);
+            const h = (bhCanvas.height = bhCanvas.clientHeight || 420);
+            ctx.fillStyle = '#090b10';
+            ctx.fillRect(0, 0, w, h);
+            ctx.save();
+            ctx.translate(w / 2, h / 2);
+            ctx.rotate(-0.18);
+            const r = Math.min(w, h) * 0.2;
+            const glow = ctx.createRadialGradient(0, 0, r * 0.9, 0, 0, r * 2.8);
+            glow.addColorStop(0, 'rgba(255, 224, 178, 0.95)');
+            glow.addColorStop(0.28, 'rgba(255, 130, 46, 0.65)');
+            glow.addColorStop(0.6, 'rgba(130, 40, 14, 0.22)');
+            glow.addColorStop(1, 'rgba(9, 11, 16, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, r * 3.1, r * 1.15, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 232, 195, 0.9)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.restore();
+            t += 0.02;
+            if (!reducedMotion) requestAnimationFrame(draw2d);
+          };
+          draw2d();
+        }
+      }
+    }
   </script>
 </SiteLayout>
 
 <style>
+  /* Hero */
   .hero {
     position: relative;
-    min-height: min(100dvh, 800px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 5.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: clamp(6.75rem, 11vw, 8.75rem);
+    padding-bottom: clamp(3rem, 6vw, 4.75rem);
     background-color: var(--bg-obsidian);
     overflow: hidden;
   }
 
   .hero-glow {
     position: absolute;
-    inset-block-start: -12%;
+    inset-block-start: -14%;
     inset-inline: 50%;
     transform: translateX(-50%);
-    width: min(1200px, 140vw);
-    height: 620px;
+    width: min(1240px, 145vw);
+    height: 640px;
     background: radial-gradient(
-      ellipse 56% 52% at 50% 24%,
-      rgba(31, 71, 230, 0.34),
+      ellipse 56% 52% at 50% 22%,
+      rgba(31, 71, 230, 0.36),
       rgba(31, 71, 230, 0.08) 54%,
       transparent 76%
     );
@@ -295,374 +818,659 @@ const toolkitGroups = [
 
   .hero-title {
     margin: 0 auto;
-    max-width: 17ch;
-    font-size: clamp(2.65rem, 6vw, 4.95rem);
+    max-width: 15ch;
+    font-size: clamp(2.85rem, 6.8vw, 5.7rem);
     font-weight: 800;
-    line-height: 0.98;
+    line-height: 0.96;
     letter-spacing: -0.045em;
     color: var(--ink);
     animation: rise-in 480ms var(--ease-out) both;
   }
 
   .hero-lead {
-    margin: 1.15rem auto 0;
+    margin: 1.2rem auto 0;
     max-width: 48ch;
     font-size: var(--text-body);
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--ink-muted);
     animation: rise-in 520ms 60ms var(--ease-out) both;
   }
 
   .hero-action {
-    margin-top: 1.5rem;
+    margin-top: 1.65rem;
     display: flex;
     justify-content: center;
     animation: rise-in 540ms 120ms var(--ease-out) both;
   }
 
-  /* Interactive Architectural Stage */
-  .stage {
-    margin-top: clamp(2rem, 3.6vw, 2.9rem);
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--line);
-    text-align: left;
+  /* Hero Animated Black Hole Stage */
+  .hero-blackhole {
+    position: relative;
+    width: min(100%, 1080px);
+    height: clamp(290px, 38vw, 430px);
+    margin: clamp(1.25rem, 2.8vw, 2rem) auto 0;
+    overflow: hidden;
+    background-color: transparent;
+    animation: rise-in 560ms 160ms var(--ease-out) both;
   }
 
-  .stage-bar {
-    display: flex;
+  .hero-blackhole canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Studio Introduction */
+  .studio-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+    gap: clamp(2.5rem, 6vw, 4.75rem);
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.15rem;
-    flex-wrap: wrap;
-  }
-
-  .stage-tabs {
-    display: inline-flex;
-    gap: 1.25rem;
+    padding-bottom: clamp(3rem, 5.5vw, 4.5rem);
     border-bottom: 1px solid var(--line);
   }
 
-  .stage-tab {
-    position: relative;
-    padding: 0 0 0.6rem;
-    border: 0;
-    background: transparent;
-    color: var(--ink-muted);
-    font-family: inherit;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    cursor: pointer;
-    transition: color 160ms var(--ease-out);
+  .studio-copy {
+    max-width: 50ch;
   }
 
-  .stage-tab::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: -1px;
-    height: 2px;
-    background-color: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 140ms var(--ease-out);
-  }
-
-  .stage-tab.is-active,
-  .stage-tab:hover,
-  .stage-tab:focus-visible {
+  .studio-title {
+    margin: 0;
+    font-size: clamp(2rem, 3.8vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     color: var(--ink);
   }
 
-  .stage-tab.is-active::after {
-    transform: scaleX(1);
+  .studio-primary {
+    margin: 1.25rem 0 0;
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.58;
+    color: var(--ink);
   }
 
-  .stage-caption {
+  .studio-secondary {
+    margin: 0.95rem 0 0;
     font-size: var(--text-sm);
+    line-height: 1.65;
     color: var(--ink-muted);
   }
 
-  .stage-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.25fr);
-    gap: 1.75rem;
+  .studio-cta {
+    margin-top: 1.65rem;
+    display: inline-flex;
     align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.05rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line-strong);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition:
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
 
-  .stage-lines {
+  .studio-cta:hover,
+  .studio-cta:focus-visible {
+    border-color: var(--accent);
+    background-color: rgba(216, 245, 88, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* Glowing right-side studio menu panel */
+  .studio-panel {
+    position: relative;
+    border-radius: 1.15rem;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    background-color: #090c12;
+    padding: 2rem 1.5rem 0;
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .sp-glow {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    background:
+      radial-gradient(circle at 12% 88%, rgba(34, 197, 94, 0.72), transparent 52%),
+      radial-gradient(circle at 86% 86%, rgba(14, 165, 233, 0.78), transparent 55%),
+      radial-gradient(circle at 52% 108%, rgba(190, 242, 255, 0.7), transparent 48%),
+      radial-gradient(circle at 50% 10%, rgba(12, 20, 38, 0.8), transparent 70%);
     pointer-events: none;
   }
 
-  .trace {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.14);
-    stroke-width: 1.25;
-    transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out);
-  }
-
-  .trace-node {
-    fill: rgba(255, 255, 255, 0.25);
-    transition: fill 200ms var(--ease-out);
-  }
-
-  .stage-nodes {
+  .sp-menu {
     position: relative;
     z-index: 1;
+    width: min(100%, 268px);
+    padding: 1rem 0.95rem 1.35rem;
+    border-radius: 0.9rem 0.9rem 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: none;
+    background-color: rgba(11, 13, 19, 0.92);
+    backdrop-filter: blur(10px);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-  }
-
-  .node {
-    padding: 1.15rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: 0.9rem;
-    background-color: var(--surface-elevated);
-    transition:
-      border-color 200ms var(--ease-out),
-      opacity 200ms var(--ease-out),
-      transform 200ms var(--ease-out);
-  }
-
-  .node-title {
-    display: block;
-    font-size: var(--text-body);
-    font-weight: 700;
+    gap: 0.58rem;
     color: var(--ink);
   }
 
-  .node-meta {
-    display: block;
-    margin-top: 0.3rem;
-    font-size: var(--text-sm);
-    color: var(--ink-muted);
-  }
-
-  .identity-plate {
-    position: relative;
-    z-index: 1;
-    min-height: 196px;
-    padding: 1.5rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 1rem;
-    background:
-      radial-gradient(circle at 22% 18%, rgba(31, 71, 230, 0.36), transparent 62%),
-      var(--bg-navy);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .identity-top {
+  .sp-item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-  }
-
-  .identity-mark {
-    font-size: var(--text-body);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-
-  .identity-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 2rem;
-  }
-
-  .identity-right {
-    text-align: right;
-  }
-
-  .identity-label {
-    display: block;
+    gap: 0.65rem;
     font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+    padding-inline: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .sp-item.is-muted {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .sp-item svg {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .sp-avatar {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sp-plus {
+    width: 16px;
+    text-align: center;
+    font-weight: 700;
     color: var(--ink-muted);
   }
 
-  .identity-value {
-    display: block;
-    margin-top: 0.15rem;
+  .sp-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-block: 0.2rem;
+  }
+
+  .sp-sheen {
+    position: absolute;
+    inset: auto 0 0;
+    height: 120px;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(160, 232, 245, 0.48) 100%);
+    pointer-events: none;
+  }
+
+  /* 4-column studio pillars row */
+  .studio-pillars {
+    margin-top: clamp(2.25rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  .pillar-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+  }
+
+  .pillar-head svg {
+    flex-shrink: 0;
+    color: var(--ink);
+  }
+
+  .pillar-head h3 {
+    margin: 0;
     font-size: var(--text-body);
     font-weight: 700;
     color: var(--ink);
   }
 
-  .code-plate {
-    position: relative;
-    z-index: 1;
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    background-color: #0b101b;
-    overflow-x: auto;
-  }
-
-  .code-block {
-    margin: 0;
-    padding: 1.15rem 1.3rem;
-    font-family: var(--font-mono);
+  .pillar-item p {
+    margin: 0.5rem 0 0;
     font-size: var(--text-sm);
-    line-height: 1.55;
-    color: #d6e2f5;
-  }
-
-  .code-line {
-    display: block;
-    padding-inline: 0.35rem;
-    margin-inline: -0.35rem;
-    border-radius: 0.25rem;
-    transition:
-      background-color 200ms var(--ease-out),
-      opacity 200ms var(--ease-out);
-  }
-
-  .ln {
-    display: inline-block;
-    width: 1.6rem;
-    color: #5d6f8e;
-    font-variant-numeric: tabular-nums;
-    user-select: none;
-  }
-
-  .tk-kw {
-    color: #82aaff;
-  }
-
-  .tk-str {
-    color: var(--accent);
-  }
-
-  .stage[data-focus='front'] .node[data-node='back'] {
-    opacity: 0.42;
-  }
-  .stage[data-focus='front'] .node[data-node='front'],
-  .stage[data-focus='back'] .node[data-node='back'] {
-    border-color: rgba(216, 245, 88, 0.55);
-  }
-  .stage[data-focus='front'] .trace-front,
-  .stage[data-focus='back'] .trace-back {
-    stroke: var(--accent);
-  }
-  .stage[data-focus='front'] circle.trace-front,
-  .stage[data-focus='back'] circle.trace-back {
-    fill: var(--accent);
-  }
-  .stage[data-focus='front'] [data-code='front'],
-  .stage[data-focus='back'] [data-code='back'] {
-    background-color: rgba(216, 245, 88, 0.12);
-  }
-  .stage[data-focus='back'] .node[data-node='front'] {
-    opacity: 0.42;
-  }
-  .stage[data-focus='front'] [data-code='back'],
-  .stage[data-focus='back'] [data-code='front'] {
-    opacity: 0.45;
-  }
-
-  /* About */
-  .about-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
-  }
-
-  .about-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 62ch;
-  }
-
-  .about-copy p {
-    margin: 0;
-    font-size: var(--text-body);
-    line-height: 1.72;
+    line-height: 1.58;
     color: var(--ink-muted);
+    max-width: 26ch;
   }
 
-  .about-copy p:first-child {
-    color: var(--ink);
+  /* Selected Projects */
+  .projects-head {
+    margin-bottom: 2rem;
   }
 
-  /* Toolkit */
-  .section-head {
-    margin-bottom: 2.25rem;
-  }
-
-  .toolkit-list {
+  .project-list {
     display: flex;
     flex-direction: column;
   }
 
-  .toolkit-group {
-    padding-block: 2rem;
-    border-bottom: 1px solid var(--line);
+  .project-row {
+    scroll-margin-top: 5.5rem;
     display: grid;
-    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr);
-    gap: 1.5rem 3rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 1.75rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.25rem, 4.5vw, 3.25rem);
+    border-bottom: 1px solid var(--line);
   }
 
-  .toolkit-group[hidden] {
+  .project-row[hidden] {
     display: none;
   }
 
-  .toolkit-group:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+  .project-row:first-child {
+    padding-top: 0.75rem;
   }
 
-  .toolkit-title {
+  .project-row.is-reversed .project-visual {
+    order: 2;
+  }
+
+  .project-row.is-reversed .project-body {
+    order: 1;
+  }
+
+  .project-visual {
+    display: block;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background-color: #0b1019;
+    transition:
+      border-color 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+
+  .project-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .project-visual:hover,
+  .project-visual:focus-visible {
+    border-color: rgba(216, 245, 88, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .project-body {
+    max-width: 52ch;
+  }
+
+  .project-kind {
     margin: 0;
-    font-size: var(--text-body);
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .toolkit-summary {
-    margin: 0.4rem 0 0;
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    color: var(--ink-muted);
-  }
-
-  .toolkit-rows {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .toolkit-row {
-    display: grid;
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
-    gap: 0.5rem 1.5rem;
-    padding-block: 0.9rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .toolkit-row:first-child {
-    border-top: none;
-    padding-top: 0;
-  }
-
-  .toolkit-label {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-muted);
   }
 
-  .toolkit-items {
-    font-size: var(--text-body);
-    line-height: 1.6;
+  .project-title {
+    margin: 0.35rem 0 0;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--ink);
+  }
+
+  .project-title a:hover,
+  .project-title a:focus-visible {
+    color: var(--accent);
+  }
+
+  .project-desc {
+    margin: 0.9rem 0 0;
+    font-size: var(--text-body);
+    line-height: 1.68;
+    color: var(--ink-muted);
+  }
+
+  .project-link {
+    margin-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .project-link:hover,
+  .project-link:focus-visible {
+    opacity: 0.86;
+    transform: translateX(3px);
+  }
+
+  /* More from the studio (carousel cards) */
+  .more-projects {
+    margin-top: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .more-heading {
+    margin: 0;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .carousel-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .carousel-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background-color: transparent;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      opacity 160ms var(--ease-out);
+  }
+
+  .carousel-btn:hover:not(:disabled),
+  .carousel-btn:focus-visible:not(:disabled) {
+    border-color: var(--accent);
+    background-color: rgba(216, 245, 88, 0.1);
+  }
+
+  .carousel-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .more-track {
+    display: flex;
+    gap: 1.125rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem;
+  }
+
+  .more-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .more-card {
+    flex: 0 0 calc((100% - 2.25rem) / 3.12);
+    min-width: 280px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background-color: #0c0f15;
+    padding: 1.4rem;
+    transition:
+      border-color 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+
+  .more-card:hover,
+  .more-card:focus-visible {
+    border-color: rgba(216, 245, 88, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .mc-stage {
+    position: relative;
+    height: 224px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 1.35rem;
+  }
+
+  .mc-copy {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+
+  .mc-copy strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Card visual: angled dark list menu */
+  .mc-menu {
+    width: 84%;
+    padding: 0.9rem 1rem;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #11151d;
+    transform: rotate(-5deg) translateY(8px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .mc-menu.is-right {
+    transform: rotate(4deg) translateY(8px);
+  }
+
+  .mc-menu-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mc-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .mc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .mc-fade {
+    position: absolute;
+    inset: auto 0 0;
+    height: 62px;
+    background: linear-gradient(180deg, transparent, #0c0f15 90%);
+    pointer-events: none;
+  }
+
+  /* Card visual: warm yellow sticky-note checklist */
+  .mc-note-stack {
+    position: relative;
+    width: 82%;
+    max-width: 238px;
+  }
+
+  .mc-note-back {
+    position: absolute;
+    inset: 4px -4px -5px 4px;
+    border-radius: 0.6rem;
+    background-color: #c8a81d;
+    transform: rotate(2.5deg);
+  }
+
+  .mc-note {
+    position: relative;
+    z-index: 1;
+    border-radius: 0.6rem;
+    background-color: #f9dc3d;
+    color: #1c1905;
+    padding: 0.95rem 1.05rem;
+  }
+
+  .mc-note-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    margin-bottom: 0.65rem;
+  }
+
+  .mc-note ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .mc-note li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .mc-note li.is-done {
+    opacity: 0.56;
+  }
+
+  .mc-chk {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    background-color: #8ab824;
+    color: #0e1c03;
+    display: grid;
+    place-items: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .mc-circ {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(28, 25, 5, 0.4);
+    flex-shrink: 0;
+  }
+
+  /* Card visual: branching workflow pills */
+  .mc-flow {
+    width: 90%;
+    max-width: 248px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .mc-flow-root {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #131822;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mc-flow-ok {
+    color: #34d399;
+    font-weight: 800;
+  }
+
+  .mc-flow-children {
+    position: relative;
+    padding-left: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mc-flow-line {
+    position: absolute;
+    left: 0.65rem;
+    top: -0.7rem;
+    bottom: 1.05rem;
+    border-left: 1px dashed rgba(255, 255, 255, 0.2);
+  }
+
+  .mc-flow-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.46rem 0.8rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #10141c;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #d7e1f0;
+    white-space: nowrap;
+  }
+
+  .mc-flow-item::before {
+    content: '';
+    position: absolute;
+    left: -0.9rem;
+    top: 50%;
+    width: 0.9rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  }
+
+  .mc-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 
   @keyframes rise-in {
@@ -677,27 +1485,30 @@ const toolkitGroups = [
   }
 
   @media (max-width: 960px) {
-    .stage-grid {
+    .studio-split,
+    .project-row {
       grid-template-columns: 1fr;
     }
-    .stage-lines {
-      display: none;
+    .studio-pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .about-grid,
-    .toolkit-group {
-      grid-template-columns: 1fr;
+    .project-row.is-reversed .project-visual {
+      order: 0;
+    }
+    .project-row.is-reversed .project-body {
+      order: 1;
+    }
+    .more-card {
+      flex: 0 0 82%;
     }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 640px) {
     .hero {
-      min-height: auto;
-      padding-top: 6.25rem;
-      padding-bottom: 3.5rem;
+      padding-top: 6rem;
     }
-    .toolkit-row {
+    .studio-pillars {
       grid-template-columns: 1fr;
-      gap: 0.25rem;
     }
   }
 </style>
