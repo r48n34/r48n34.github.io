@@ -1,0 +1,927 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { url } from '@utils/url-utils';
+
+const pageTitle = 'Find Reemo Studio | Reemo Studio';
+const pageDescription =
+  'Official channels for Reemo Studio: GitHub repositories, technical blog, Reeodev reference library, Google Play apps, npm packages, and personal site.';
+
+const channels = [
+  {
+    id: 'github',
+    name: 'GitHub',
+    handle: 'github.com/r48n34',
+    cta: 'Visit GitHub',
+    href: 'https://github.com/r48n34',
+    description:
+      'Browse source code, open-source releases, changelogs, and issue trackers across every studio project.',
+  },
+  {
+    id: 'blog',
+    name: 'Blog',
+    handle: 'reemo-blog.vercel.app',
+    cta: 'Read the blog',
+    href: 'https://reemo-blog.vercel.app/',
+    description:
+      'Read engineering notes, practical tutorials, and write-ups covering web development, Linux, and AI tooling.',
+  },
+  {
+    id: 'reeodev',
+    name: 'Reeodev',
+    handle: 'reeodev.github.io',
+    cta: 'Open Reeodev',
+    href: 'https://reeodev.github.io/',
+    description:
+      'Search a curated library of 500+ design tools, UI references, illustrations, and front-end utilities without sign-up.',
+  },
+  {
+    id: 'google-play',
+    name: 'Google Play',
+    handle: 'Developer ID · 8598060968355706100',
+    cta: 'View on Play',
+    href: 'https://play.google.com/store/apps/dev?id=8598060968355706100',
+    description:
+      'Install published Android apps and local-first mobile utilities shipped directly by Reemo Studio.',
+  },
+  {
+    id: 'npm',
+    name: 'NPM',
+    handle: 'npmjs.com/~r48n34',
+    cta: 'Browse packages',
+    href: 'https://www.npmjs.com/~r48n34',
+    description:
+      'Install open-source JavaScript and TypeScript packages, Vite plugins, and React helpers directly from npm.',
+  },
+  {
+    id: 'personal-site',
+    name: 'Personal Site',
+    handle: 'reemo-studio.vercel.app',
+    cta: 'Open site',
+    href: 'https://reemo-studio.vercel.app/',
+    description:
+      'Explore the dedicated Reemo Studio web presence featuring additional highlights and project links.',
+  },
+];
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} activeNav="find">
+  <section class="find-hero" aria-label="Find Reemo Studio">
+    <div class="find-glow" aria-hidden="true"></div>
+    <div class="container find-hero-inner">
+      <h1 class="find-title">Everywhere you can find Reemo Studio</h1>
+      <p class="find-lead">
+        Source code, published apps, packages, technical notes, and curated references across six official channels.
+      </p>
+      <div class="find-cta-wrap">
+        <a class="find-outline-btn" href="#channels">Browse channels</a>
+      </div>
+
+      <div class="window-frame" aria-label="Reemo Studio channel directory preview">
+        <div class="win-sidebar" aria-hidden="true">
+          <div class="win-side-head">
+            <span class="win-mark"></span>
+            <span class="win-side-brand">Reemo Studio</span>
+          </div>
+          <div class="win-nav-item is-active">All channels</div>
+          <div class="win-nav-item">GitHub</div>
+          <div class="win-nav-item">Blog</div>
+          <div class="win-nav-item">Reeodev</div>
+          <div class="win-nav-item">Google Play</div>
+          <div class="win-nav-item">NPM</div>
+          <div class="win-nav-item">Personal Site</div>
+          <div class="win-side-group">Studio</div>
+          <div class="win-nav-item is-sub">Selected work</div>
+          <div class="win-nav-item is-sub">Privacy policy</div>
+          <div class="win-nav-item is-sub">Archived pages</div>
+        </div>
+
+        <div class="win-main">
+          <div class="win-topbar" aria-hidden="true">
+            <span class="win-topbar-title">Channels</span>
+            <span class="win-topbar-meta">r48n34</span>
+          </div>
+
+          <div class="win-canvas-bg" aria-hidden="true"></div>
+
+          <div class="win-fade">
+            <p class="win-fade-label">Official links</p>
+            <div class="win-icon-row">
+              {channels.map((ch) => (
+                <a class="win-icon-tile" href={`#channel-${ch.id}`} aria-label={`Jump to ${ch.name}`}>
+                  {ch.id === 'github' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2.5a9.5 9.5 0 00-3 18.5c.47.09.64-.2.64-.45v-1.6c-2.62.57-3.17-1.1-3.17-1.1-.43-1.1-1.05-1.39-1.05-1.39-.86-.59.06-.58.06-.58.95.07 1.45.98 1.45.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.09-.24-4.29-1.05-4.29-4.65 0-1.03.37-1.87.97-2.53-.1-.24-.42-1.2.09-2.5 0 0 .79-.25 2.6.97a9.03 9.03 0 014.74 0c1.81-1.22 2.6-.97 2.6-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.53 0 3.61-2.2 4.41-4.3 4.64.34.29.64.86.64 1.74v2.58c0 .25.17.54.65.45A9.5 9.5 0 0012 2.5z" fill="currentColor" />
+                    </svg>
+                  )}
+                  {ch.id === 'blog' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {ch.id === 'reeodev' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5S9.6 6.1 12 3.5z" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                  )}
+                  {ch.id === 'google-play' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M6 4.5l13 7.5-13 7.5V4.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  {ch.id === 'npm' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M3 8h18v8H12v2H9v-2H3V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M7 11v2M11 11v2M15 11v5M18 11v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {ch.id === 'personal-site' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M3.5 9.5h17" stroke="currentColor" stroke-width="1.8" />
+                    </svg>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="channels-section" id="channels" aria-label="Official Reemo Studio links">
+    <div class="channels-grid">
+      <!-- GitHub -->
+      <article class="channel-cell" id="channel-github">
+        <div class="cell-stage" aria-hidden="true">
+          <div class="card-ledger">
+            <div class="cl-top">
+              <div>
+                <span class="cl-mark"></span>
+                <span class="cl-code">github.com/r48n34</span>
+                <div class="cl-big">GitHub</div>
+                <span class="cl-sub">Open-source repositories</span>
+              </div>
+              <div class="cl-mini-doc">
+                <span class="cl-ln w-70"></span>
+                <span class="cl-ln w-90"></span>
+                <span class="cl-ln w-60"></span>
+                <span class="cl-ln w-80"></span>
+              </div>
+            </div>
+            <div class="cl-rows">
+              <div><span>Code</span><span class="cl-bar w-60"></span></div>
+              <div><span>Issues</span><span class="cl-bar w-45"></span></div>
+              <div><span>Releases</span><span class="cl-bar w-75"></span></div>
+            </div>
+          </div>
+        </div>
+        <h2 class="cell-title">{channels[0].name}</h2>
+        <p class="cell-desc">{channels[0].description}</p>
+        <a class="cell-link" href={channels[0].href} target="_blank" rel="noopener noreferrer">
+          {channels[0].cta} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <!-- Blog -->
+      <article class="channel-cell" id="channel-blog">
+        <div class="cell-stage" aria-hidden="true">
+          <div class="card-stack-glow is-blue">
+            <div class="cs-head">Blog</div>
+            <div class="cs-list">
+              <div class="cs-row">
+                <span class="cs-icon" style="background:#3b82f6">B</span>
+                <div class="cs-meta">
+                  <strong>reemo-blog.vercel.app</strong>
+                  <span>Notes, guides &amp; write-ups</span>
+                </div>
+                <span class="cs-plus">↗</span>
+              </div>
+              <div class="cs-row">
+                <span class="cs-icon" style="background:#22c55e">AI</span>
+                <div class="cs-meta">
+                  <strong>Engineering &amp; tooling</strong>
+                  <span>Web, Linux &amp; workflows</span>
+                </div>
+                <span class="cs-plus">↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h2 class="cell-title">{channels[1].name}</h2>
+        <p class="cell-desc">{channels[1].description}</p>
+        <a class="cell-link" href={channels[1].href} target="_blank" rel="noopener noreferrer">
+          {channels[1].cta} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <!-- Reeodev -->
+      <article class="channel-cell" id="channel-reeodev">
+        <div class="cell-stage" aria-hidden="true">
+          <div class="card-ledger">
+            <div class="cl-top">
+              <div>
+                <span class="cl-mark is-cyan"></span>
+                <span class="cl-code">reeodev.github.io</span>
+                <div class="cl-big">500+ links</div>
+                <span class="cl-sub">Searchable reference library</span>
+              </div>
+              <div class="cl-mini-doc">
+                <span class="cl-ln w-85"></span>
+                <span class="cl-ln w-60"></span>
+                <span class="cl-ln w-80"></span>
+                <span class="cl-ln w-50"></span>
+              </div>
+            </div>
+            <div class="cl-rows">
+              <div><span>Design</span><span class="cl-bar w-75"></span></div>
+              <div><span>React</span><span class="cl-bar w-60"></span></div>
+              <div><span>CSS</span><span class="cl-bar w-50"></span></div>
+            </div>
+          </div>
+        </div>
+        <h2 class="cell-title">{channels[2].name}</h2>
+        <p class="cell-desc">{channels[2].description}</p>
+        <a class="cell-link" href={channels[2].href} target="_blank" rel="noopener noreferrer">
+          {channels[2].cta} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <!-- Google Play -->
+      <article class="channel-cell" id="channel-google-play">
+        <div class="cell-stage" aria-hidden="true">
+          <div class="card-stack-glow is-green">
+            <div class="cs-head">Google Play</div>
+            <div class="cs-list">
+              <div class="cs-row">
+                <span class="cs-icon" style="background:#10b981">S</span>
+                <div class="cs-meta">
+                  <strong>Spoolbook</strong>
+                  <span>Filament ledger &amp; widgets</span>
+                </div>
+                <span class="cs-plus">↗</span>
+              </div>
+              <div class="cs-row">
+                <span class="cs-icon" style="background:#38bdf8">L</span>
+                <div class="cs-meta">
+                  <strong>Leafers</strong>
+                  <span>Hong Kong plant recognition</span>
+                </div>
+                <span class="cs-plus">↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h2 class="cell-title">{channels[3].name}</h2>
+        <p class="cell-desc">{channels[3].description}</p>
+        <a class="cell-link" href={channels[3].href} target="_blank" rel="noopener noreferrer">
+          {channels[3].cta} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <!-- NPM -->
+      <article class="channel-cell" id="channel-npm">
+        <div class="cell-stage" aria-hidden="true">
+          <div class="card-ledger">
+            <div class="cl-top">
+              <div>
+                <span class="cl-mark is-coral"></span>
+                <span class="cl-code">npmjs.com/~r48n34</span>
+                <div class="cl-big">npm</div>
+                <span class="cl-sub">Published JS &amp; TS packages</span>
+              </div>
+              <div class="cl-mini-doc">
+                <span class="cl-ln w-60"></span>
+                <span class="cl-ln w-90"></span>
+                <span class="cl-ln w-75"></span>
+                <span class="cl-ln w-50"></span>
+              </div>
+            </div>
+            <div class="cl-rows">
+              <div><span>Vite</span><span class="cl-bar w-80"></span></div>
+              <div><span>React</span><span class="cl-bar w-65"></span></div>
+              <div><span>Zod</span><span class="cl-bar w-50"></span></div>
+            </div>
+          </div>
+        </div>
+        <h2 class="cell-title">{channels[4].name}</h2>
+        <p class="cell-desc">{channels[4].description}</p>
+        <a class="cell-link" href={channels[4].href} target="_blank" rel="noopener noreferrer">
+          {channels[4].cta} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+
+      <!-- Personal Site -->
+      <article class="channel-cell" id="channel-personal-site">
+        <div class="cell-stage" aria-hidden="true">
+          <div class="card-stack-glow is-lime">
+            <div class="cs-head">Personal Site</div>
+            <div class="cs-list">
+              <div class="cs-row">
+                <span class="cs-icon" style="background:#d8f558; color:#0b1202">R</span>
+                <div class="cs-meta">
+                  <strong>reemo-studio.vercel.app</strong>
+                  <span>Studio profile &amp; showcase</span>
+                </div>
+                <span class="cs-plus">↗</span>
+              </div>
+              <div class="cs-row">
+                <span class="cs-icon" style="background:#6366f1">↗</span>
+                <div class="cs-meta">
+                  <strong>Projects &amp; links</strong>
+                  <span>Additional highlights</span>
+                </div>
+                <span class="cs-plus">↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h2 class="cell-title">{channels[5].name}</h2>
+        <p class="cell-desc">{channels[5].description}</p>
+        <a class="cell-link" href={channels[5].href} target="_blank" rel="noopener noreferrer">
+          {channels[5].cta} <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="back-strip">
+    <div class="container back-inner">
+      <span>Looking for earlier browser games and standalone builds?</span>
+      <a class="back-link" href={url('/archived/')}>Open archived pages ↗</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  /* Hero */
+  .find-hero {
+    position: relative;
+    padding-top: clamp(6.25rem, 9vw, 7.75rem);
+    padding-bottom: clamp(3rem, 5vw, 4.25rem);
+    background-color: var(--bg-obsidian);
+    overflow: hidden;
+  }
+
+  .find-glow {
+    position: absolute;
+    inset-block-start: -16%;
+    inset-inline: 50%;
+    transform: translateX(-50%);
+    width: min(1180px, 140vw);
+    height: 560px;
+    background: radial-gradient(
+      ellipse 52% 48% at 50% 24%,
+      rgba(31, 71, 230, 0.24),
+      rgba(31, 71, 230, 0.05) 58%,
+      transparent 78%
+    );
+    pointer-events: none;
+  }
+
+  .find-hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .find-title {
+    margin: 0 auto;
+    max-width: 15ch;
+    font-size: clamp(2.5rem, 5.6vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  .find-lead {
+    margin: 1.25rem auto 0;
+    max-width: 48ch;
+    font-size: var(--text-body);
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .find-cta-wrap {
+    margin-top: 1.65rem;
+  }
+
+  .find-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--line-strong);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition:
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .find-outline-btn:hover,
+  .find-outline-btn:focus-visible {
+    border-color: var(--accent);
+    background-color: rgba(216, 245, 88, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* Centered fading white-to-obsidian window mockup */
+  .window-frame {
+    position: relative;
+    margin: clamp(2.1rem, 3.8vw, 3rem) auto 0;
+    width: min(100%, 960px);
+    height: clamp(290px, 34vw, 360px);
+    border-radius: 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: #ffffff;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .window-frame::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 76px;
+    background: linear-gradient(180deg, rgba(9, 11, 16, 0) 0%, rgba(9, 11, 16, 0.96) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .win-sidebar {
+    padding: 0.9rem 0.75rem 1.25rem;
+    background-color: #f4f6f9;
+    border-right: 1px solid #e2e7ef;
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    color: #334155;
+  }
+
+  .win-side-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.5rem 0.7rem;
+  }
+
+  .win-mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #1f47e6, #38bdf8);
+    flex-shrink: 0;
+  }
+
+  .win-side-brand {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .win-nav-item {
+    padding: 0.34rem 0.55rem;
+    border-radius: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #475569;
+  }
+
+  .win-nav-item.is-active {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .win-side-group {
+    margin-top: 0.55rem;
+    padding: 0 0.55rem 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .win-nav-item.is-sub {
+    color: #64748b;
+  }
+
+  .win-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 45%, #111318 85%, #090b10 100%);
+  }
+
+  .win-topbar {
+    height: 44px;
+    padding-inline: 1.25rem;
+    border-bottom: 1px solid #e5e9f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: #0f172a;
+    font-weight: 600;
+    background-color: #ffffff;
+  }
+
+  .win-topbar-meta {
+    color: #475569;
+    font-weight: 500;
+  }
+
+  .win-canvas-bg {
+    flex: 1;
+  }
+
+  .win-fade {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    padding: 3rem 1.5rem 2rem;
+    background: linear-gradient(180deg, rgba(9, 11, 16, 0) 0%, rgba(9, 11, 16, 0.84) 55%, #090b10 100%);
+    text-align: center;
+  }
+
+  .win-fade-label {
+    margin: 0 0 0.9rem;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .win-icon-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .win-icon-tile {
+    width: 48px;
+    height: 42px;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(24, 28, 36, 0.9);
+    color: #f4f7fc;
+    display: grid;
+    place-items: center;
+    transition:
+      border-color 160ms var(--ease-out),
+      transform 160ms var(--ease-out),
+      color 160ms var(--ease-out);
+  }
+
+  .win-icon-tile:hover,
+  .win-icon-tile:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* 2-Column Divided Channels Grid */
+  .channels-section {
+    background-color: #090b10;
+    border-top: 1px solid var(--line);
+  }
+
+  .channels-grid {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .channel-cell {
+    scroll-margin-top: 5rem;
+    padding: clamp(2.75rem, 5vw, 4.25rem) clamp(1.75rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .channel-cell:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .cell-stage {
+    width: 100%;
+    max-width: 390px;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  /* Style A: Dark ledger card (left reference card) */
+  .card-ledger {
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0f1218;
+    text-align: left;
+  }
+
+  .cl-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .cl-mark {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 2px solid #60a5fa;
+    margin-bottom: 0.7rem;
+  }
+
+  .cl-mark.is-cyan {
+    border-color: #38bdf8;
+  }
+
+  .cl-mark.is-coral {
+    border-color: #fb7185;
+  }
+
+  .cl-code {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .cl-big {
+    margin-top: 0.2rem;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .cl-sub {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .cl-mini-doc {
+    width: 58px;
+    height: 74px;
+    padding: 11px 9px;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #151922;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .cl-ln {
+    height: 4px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .cl-rows {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .cl-rows > div {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .cl-bar {
+    height: 6px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .w-45 { width: 45%; }
+  .w-50 { width: 50%; }
+  .w-60 { width: 60%; }
+  .w-65 { width: 65%; }
+  .w-70 { width: 70%; }
+  .w-75 { width: 75%; }
+  .w-80 { width: 80%; }
+  .w-85 { width: 85%; }
+  .w-90 { width: 90%; }
+
+  /* Style B: Stacked Integrations card with bottom spectrum glow (right reference card) */
+  .card-stack-glow {
+    position: relative;
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #0e1117;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .card-stack-glow::after {
+    content: '';
+    position: absolute;
+    inset: auto 10% -2px;
+    height: 3px;
+    border-radius: 999px;
+    opacity: 0.9;
+  }
+
+  .card-stack-glow.is-blue::after {
+    background: linear-gradient(90deg, #3b82f6, #22d3ee, #a78bfa);
+    box-shadow: 0 0 28px 6px rgba(59, 130, 246, 0.45);
+  }
+
+  .card-stack-glow.is-green::after {
+    background: linear-gradient(90deg, #10b981, #38bdf8, #d8f558);
+    box-shadow: 0 0 28px 6px rgba(16, 185, 129, 0.45);
+  }
+
+  .card-stack-glow.is-lime::after {
+    background: linear-gradient(90deg, #d8f558, #34d399, #60a5fa);
+    box-shadow: 0 0 28px 6px rgba(216, 245, 88, 0.35);
+  }
+
+  .cs-head {
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cs-list {
+    padding: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .cs-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.72rem 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #131720;
+  }
+
+  .cs-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 0.55rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .cs-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cs-meta strong {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cs-meta span {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cs-plus {
+    width: 28px;
+    height: 28px;
+    border-radius: 0.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    place-items: center;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .cell-title {
+    margin: 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cell-desc {
+    margin: 0.6rem 0 0;
+    max-width: 40ch;
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .cell-link {
+    margin-top: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent);
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .cell-link:hover,
+  .cell-link:focus-visible {
+    opacity: 0.85;
+    transform: translateX(3px);
+  }
+
+  .back-strip {
+    background-color: var(--bg-navy);
+    border-top: 1px solid var(--line);
+    padding-block: 1.65rem;
+  }
+
+  .back-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .back-link {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .back-link:hover,
+  .back-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  @media (max-width: 820px) {
+    .channels-grid {
+      grid-template-columns: 1fr;
+    }
+    .channel-cell:nth-child(even) {
+      border-left: none;
+    }
+    .window-frame {
+      grid-template-columns: 1fr;
+      height: 290px;
+    }
+    .win-sidebar {
+      display: none;
+    }
+    .win-icon-row {
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      justify-content: center;
+    }
+  }
+</style>
