@@ -1,0 +1,638 @@
+---
+import { defaultFavicons } from '@constants/icon';
+import { url } from '@utils/url-utils';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'home' | 'archived' | 'privacy';
+}
+
+const { title, description, activeNav = 'home' } = Astro.props;
+
+const onlineLinks = [
+  { name: 'GitHub', href: 'https://github.com/r48n34' },
+  { name: 'Blog', href: 'https://reemo-blog.vercel.app/' },
+  { name: 'Reeodev', href: 'https://reeodev.github.io/' },
+  { name: 'Google Play', href: 'https://play.google.com/store/apps/dev?id=8598060968355706100' },
+  { name: 'NPM', href: 'https://www.npmjs.com/~r48n34' },
+];
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Reemo Studio" />
+
+    <meta property="og:site_name" content="Reemo Studio" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {defaultFavicons.map((favicon) => (
+      <link
+        rel="icon"
+        href={url(favicon.src)}
+        sizes={favicon.sizes}
+        media={favicon.theme && `(prefers-color-scheme: ${favicon.theme})`}
+      />
+    ))}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href={activeNav === 'home' ? '#top' : url('/')} class="brand" aria-label="Reemo home">Reemo.</a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a href={activeNav === 'home' ? '#about' : url('/#about')}>About</a>
+          <a href={activeNav === 'home' ? '#toolkit' : url('/#toolkit')}>Toolkit</a>
+          <a href={url('/archived/')} aria-current={activeNav === 'archived' ? 'page' : undefined}>Archived</a>
+          <a href={url('/privacy/')} aria-current={activeNav === 'privacy' ? 'page' : undefined}>Privacy</a>
+          <a href="https://github.com/r48n34" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href={url('/')}>Home</a>
+        <a href={activeNav === 'home' ? '#about' : url('/#about')}>About</a>
+        <a href={activeNav === 'home' ? '#toolkit' : url('/#toolkit')}>Toolkit</a>
+        <a href={url('/archived/')} aria-current={activeNav === 'archived' ? 'page' : undefined}>Archived</a>
+        <a href={url('/privacy/')} aria-current={activeNav === 'privacy' ? 'page' : undefined}>Privacy</a>
+        <a href="https://github.com/r48n34" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="contact-band" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h2 class="contact-heading">Let's make something useful.</h2>
+            <p class="contact-copy">
+              Have a product, an AI idea, or a developer tool in mind? The best place to reach me is on GitHub.
+            </p>
+            <a
+              class="cta-primary"
+              href="https://github.com/r48n34"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Connect on GitHub
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="online-block">
+            <h3 class="online-heading">Find me online</h3>
+            <ul class="online-list">
+              {onlineLinks.map((item) => (
+                <li>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <span>{item.name}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <div class="footer-left">
+            <span>© 2026 Reemo Studio</span>
+            <span aria-hidden="true">·</span>
+            <span>Hong Kong</span>
+            <span aria-hidden="true">·</span>
+            <a href={url('/archived/')}>Archived</a>
+            <span aria-hidden="true">·</span>
+            <a href={url('/privacy/')}>Privacy</a>
+          </div>
+          <a href="#top" class="back-top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 36);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          menuToggle.setAttribute('aria-expanded', String(!isOpen));
+          mobileNav.hidden = isOpen;
+          header?.classList.toggle('menu-open', !isOpen);
+        });
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            mobileNav.hidden = true;
+            header?.classList.remove('menu-open');
+          });
+        });
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --bg-obsidian: #090b10;
+        --bg-navy: #0c1426;
+        --bg-cobalt: #1f47e6;
+        --surface-elevated: rgba(16, 24, 42, 0.72);
+        --line: rgba(255, 255, 255, 0.11);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --ink: #f4f7fc;
+        --ink-muted: #b0bdd4;
+        --accent: #d8f558;
+        --accent-ink: #0b1202;
+        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+        --text-heading: clamp(1.85rem, 3.2vw, 2.5rem);
+        --text-body: 1.0625rem;
+        --text-sm: 0.875rem;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-obsidian);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-obsidian);
+        color: var(--ink);
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        z-index: 50;
+        border-bottom: 1px solid transparent;
+        background-color: transparent;
+        transition:
+          background-color 200ms var(--ease-out),
+          border-color 200ms var(--ease-out),
+          backdrop-filter 200ms var(--ease-out);
+      }
+
+      .site-header.is-scrolled,
+      .site-header.menu-open {
+        background-color: rgba(9, 11, 16, 0.88);
+        border-bottom-color: var(--line);
+        backdrop-filter: blur(14px);
+      }
+
+      .header-inner {
+        width: min(1160px, calc(100% - 2.5rem));
+        margin-inline: auto;
+        height: 4.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: var(--ink);
+      }
+
+      .nav-desktop {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+      }
+
+      .nav-desktop a {
+        position: relative;
+        font-size: var(--text-sm);
+        font-weight: 500;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        padding-block: 0.25rem;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .nav-desktop a:hover,
+      .nav-desktop a:focus-visible,
+      .nav-desktop a[aria-current='page'] {
+        color: var(--ink);
+      }
+
+      .nav-desktop a[aria-current='page']::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: -2px;
+        height: 2px;
+        background-color: var(--accent);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid var(--line-strong);
+        border-radius: 0.5rem;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 1.125rem;
+        height: 1.5px;
+        background-color: currentColor;
+        transition: transform 180ms var(--ease-out);
+      }
+
+      .menu-toggle[aria-expanded='true'] span:first-child {
+        transform: translateY(3.5px) rotate(45deg);
+      }
+
+      .menu-toggle[aria-expanded='true'] span:last-child {
+        transform: translateY(-3.5px) rotate(-45deg);
+      }
+
+      .nav-mobile {
+        border-top: 1px solid var(--line);
+        padding: 0.75rem 1.25rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .nav-mobile[hidden] {
+        display: none;
+      }
+
+      .nav-mobile a {
+        padding: 0.75rem 0;
+        font-size: var(--text-body);
+        font-weight: 500;
+        color: var(--ink-muted);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-mobile a[aria-current='page'] {
+        color: var(--accent);
+      }
+
+      .nav-mobile a:last-child {
+        border-bottom: none;
+      }
+
+      /* Shared bands & typography */
+      .section {
+        padding-block: clamp(4.5rem, 8vw, 7rem);
+      }
+
+      .section-navy {
+        background-color: var(--bg-navy);
+      }
+
+      .section-obsidian {
+        background-color: var(--bg-obsidian);
+      }
+
+      .section-heading {
+        margin: 0;
+        font-size: var(--text-heading);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+      }
+
+      .section-sub {
+        margin: 0.85rem 0 0;
+        max-width: 58ch;
+        font-size: var(--text-body);
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      .page-masthead {
+        position: relative;
+        padding-top: clamp(6.75rem, 11vw, 8.75rem);
+        padding-bottom: clamp(2.75rem, 5vw, 4rem);
+        background-color: var(--bg-obsidian);
+        overflow: hidden;
+      }
+
+      .masthead-glow {
+        position: absolute;
+        inset-block-start: -35%;
+        inset-inline: 50%;
+        transform: translateX(-50%);
+        width: min(1200px, 140vw);
+        height: 460px;
+        background: radial-gradient(
+          ellipse 56% 52% at 50% 42%,
+          rgba(31, 71, 230, 0.3),
+          rgba(31, 71, 230, 0.07) 56%,
+          transparent 76%
+        );
+        pointer-events: none;
+      }
+
+      .masthead-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .masthead-title {
+        margin: 0;
+        max-width: 16ch;
+        font-size: clamp(2.65rem, 6vw, 4.75rem);
+        font-weight: 800;
+        line-height: 0.99;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+      }
+
+      .masthead-lead {
+        margin: 1.25rem 0 0;
+        max-width: 56ch;
+        font-size: var(--text-body);
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      .cta-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.875rem 1.5rem;
+        border-radius: 999px;
+        background-color: var(--accent);
+        color: var(--accent-ink);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        transition:
+          transform 180ms var(--ease-out),
+          opacity 180ms var(--ease-out);
+      }
+
+      .cta-primary:hover,
+      .cta-primary:focus-visible {
+        transform: translateY(-2px);
+        opacity: 0.94;
+      }
+
+      .cta-primary:active {
+        transform: translateY(0);
+      }
+
+      /* Filter tabs */
+      .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 2rem;
+      }
+
+      .filter-tab {
+        position: relative;
+        padding: 0 0 0.8rem;
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: inherit;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 160ms var(--ease-out);
+      }
+
+      .filter-tab::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: -1px;
+        height: 2px;
+        background-color: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 140ms var(--ease-out);
+      }
+
+      .filter-tab.is-active,
+      .filter-tab:hover,
+      .filter-tab:focus-visible {
+        color: var(--ink);
+      }
+
+      .filter-tab.is-active::after {
+        transform: scaleX(1);
+      }
+
+      /* Contact Band */
+      .contact-band {
+        background-color: var(--bg-cobalt);
+        color: #ffffff;
+        padding-top: clamp(4.5rem, 8vw, 6.75rem);
+        padding-bottom: 2.5rem;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+        gap: 3rem 4rem;
+        align-items: start;
+      }
+
+      .contact-heading {
+        margin: 0;
+        max-width: 15ch;
+        font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+        font-weight: 800;
+        line-height: 1.03;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+      }
+
+      .contact-copy {
+        margin: 1.25rem 0 2rem;
+        max-width: 46ch;
+        font-size: var(--text-body);
+        line-height: 1.65;
+        color: #e8eeff;
+      }
+
+      .online-heading {
+        margin: 0 0 1rem;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: #e8eeff;
+      }
+
+      .online-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.24);
+      }
+
+      .online-list a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 0.8rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: var(--text-body);
+        font-weight: 600;
+        color: #ffffff;
+        transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+      }
+
+      .online-list a:hover,
+      .online-list a:focus-visible {
+        opacity: 0.84;
+        transform: translateX(3px);
+      }
+
+      .footer-meta {
+        margin-top: clamp(3.5rem, 6vw, 5rem);
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.24);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: var(--text-sm);
+        color: #e8eeff;
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-meta a:hover,
+      .footer-meta a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.25rem;
+      }
+
+      .back-top {
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      @media (max-width: 960px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .container,
+        .header-inner {
+          width: min(100% - 2rem, 1160px);
+        }
+        .nav-desktop {
+          display: none;
+        }
+        .menu-toggle {
+          display: inline-flex;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </body>
+</html>

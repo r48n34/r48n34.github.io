@@ -1,0 +1,703 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const pageTitle = 'Reemo Studio | Full-stack developer in Hong Kong';
+const pageDescription =
+  'Reemo Studio is the portfolio of a full-stack developer in Hong Kong building web, mobile and AI products.';
+
+const toolkitGroups = [
+  {
+    id: 'build',
+    title: 'Build the product',
+    summary: 'Languages, interfaces, services, and APIs.',
+    rows: [
+      {
+        label: 'Coding languages',
+        items: 'JavaScript · TypeScript · Python',
+      },
+      {
+        label: 'Frontend frameworks',
+        items: 'React & React Native · Vite · Next.js',
+      },
+      {
+        label: 'Backend frameworks',
+        items: 'Node.js · Deno · Express.js · NestJS · Fastify · Socket.IO',
+      },
+    ],
+  },
+  {
+    id: 'run',
+    title: 'Run it in production',
+    summary: 'Agentic AI, data, and production infrastructure.',
+    rows: [
+      {
+        label: 'AI & agentic systems',
+        items: 'Agentic AI · MCP · AI Harness · TensorFlow · Keras · YOLO',
+      },
+      {
+        label: 'Databases',
+        items: 'PostgreSQL · MySQL · Firebase · MongoDB',
+      },
+      {
+        label: 'Platforms',
+        items: 'AWS · Azure · Linode · Linux / WSL · Git · Docker · Arduino',
+      },
+    ],
+  },
+  {
+    id: 'design',
+    title: 'Design and editing',
+    summary: 'Visual craft, motion, and everyday production tools.',
+    rows: [
+      {
+        label: 'Creative & office',
+        items:
+          'Photoshop · Premiere Pro · After Effects · Figma · Excel (Microsoft Office Specialist 2013)',
+      },
+    ],
+  },
+];
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} activeNav="home">
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <h1 class="hero-title">Full-stack developer building useful products.</h1>
+      <p class="hero-lead">
+        I'm a developer in Hong Kong building clear, dependable web, mobile, and AI products.
+      </p>
+      <div class="hero-action">
+        <a
+          class="cta-primary"
+          href="https://github.com/r48n34"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Connect on GitHub
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="stage" data-focus="overview">
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Stack view">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-tab="overview">
+              Overview
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="front">
+              Front
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="back">
+              Back
+            </button>
+          </div>
+          <span class="stage-caption" id="stage-caption">Idea to production in Hong Kong</span>
+        </div>
+
+        <div class="stage-grid">
+          <svg class="stage-lines" viewBox="0 0 960 280" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 190 74 C 280 74, 290 132, 340 132" class="trace trace-front"></path>
+            <path d="M 190 206 C 280 206, 290 148, 340 148" class="trace trace-back"></path>
+            <path d="M 595 140 L 650 140" class="trace trace-all"></path>
+            <circle cx="340" cy="132" r="3" class="trace-node trace-front"></circle>
+            <circle cx="340" cy="148" r="3" class="trace-node trace-back"></circle>
+            <circle cx="595" cy="140" r="3" class="trace-node trace-all"></circle>
+            <circle cx="650" cy="140" r="3" class="trace-node trace-all"></circle>
+          </svg>
+
+          <div class="stage-nodes">
+            <div class="node" data-node="front">
+              <span class="node-title">Clear interfaces.</span>
+              <span class="node-meta">React, TypeScript, React Native</span>
+            </div>
+            <div class="node" data-node="back">
+              <span class="node-title">Reliable systems.</span>
+              <span class="node-meta">Node.js, Python, cloud setup</span>
+            </div>
+          </div>
+
+          <div class="identity-plate">
+            <div class="identity-top">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="6.5" height="6.5" rx="2" fill="#d8f558"></rect>
+                <rect x="10.5" y="1" width="6.5" height="6.5" rx="2" fill="#5e8bff"></rect>
+                <rect x="1" y="10.5" width="6.5" height="6.5" rx="2" fill="#5e8bff" fill-opacity="0.45"></rect>
+                <rect x="10.5" y="10.5" width="6.5" height="6.5" rx="2" fill="#ffffff" fill-opacity="0.3"></rect>
+              </svg>
+              <span class="identity-mark">Reemo.</span>
+            </div>
+            <div class="identity-bottom">
+              <div>
+                <span class="identity-label">Full-stack developer</span>
+                <span class="identity-value">Reemo Studio</span>
+              </div>
+              <div class="identity-right">
+                <span class="identity-label">Based in</span>
+                <span class="identity-value">Hong Kong</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-plate" aria-label="Developer profile snippet">
+            <pre class="code-block"><code><span class="code-line"><span class="ln">1</span><span class="tk-kw">const</span> reemo = &#123;</span><span class="code-line"><span class="ln">2</span>  role: <span class="tk-str">"Full-stack"</span>,</span><span class="code-line"><span class="ln">3</span>  base: <span class="tk-str">"Hong Kong"</span>,</span><span class="code-line" data-code="front"><span class="ln">4</span>  front: [</span><span class="code-line" data-code="front"><span class="ln">5</span>    <span class="tk-str">"React"</span>, <span class="tk-str">"TypeScript"</span>,</span><span class="code-line" data-code="front"><span class="ln">6</span>  ],</span><span class="code-line" data-code="back"><span class="ln">7</span>  back: [<span class="tk-str">"Node"</span>, <span class="tk-str">"Python"</span>],</span><span class="code-line"><span class="ln">8</span>&#125;;</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy" id="about" aria-labelledby="about-heading">
+    <div class="container about-grid">
+      <h2 id="about-heading" class="section-heading">From interface to infrastructure.</h2>
+      <div class="about-copy">
+        <p>
+          I'm Reemo, a full-stack developer in Hong Kong. I build web and mobile products end to end: thoughtful
+          interfaces in React and TypeScript, dependable services in Node and Python, and the cloud setup that
+          gets them into people's hands.
+        </p>
+        <p>
+          My path here ran through teaching at a coding bootcamp and researching computer vision at university.
+          Along the way I've built websites for nonprofits, schools, and small companies, and published plugins,
+          apps, packages, and developer tools for anyone to use.
+        </p>
+        <p>
+          My current focus is full-stack development, applied computer vision, and UI/UX.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-obsidian" id="toolkit" aria-labelledby="toolkit-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="toolkit-heading" class="section-heading">Tools I reach for.</h2>
+        <p class="section-sub">A hands-on toolkit for building the product and running it in production.</p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter toolkit">
+        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+          All
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="build">
+          Build the product
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="run">
+          Run it in production
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="design">
+          Design and editing
+        </button>
+      </div>
+
+      <div class="toolkit-list" id="toolkit-list">
+        {toolkitGroups.map((group) => (
+          <div class="toolkit-group" data-group={group.id}>
+            <div class="toolkit-group-head">
+              <h3 class="toolkit-title">{group.title}</h3>
+              <p class="toolkit-summary">{group.summary}</p>
+            </div>
+            <div class="toolkit-rows">
+              {group.rows.map((row) => (
+                <div class="toolkit-row">
+                  <span class="toolkit-label">{row.label}</span>
+                  <span class="toolkit-items">{row.items}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const stage = document.querySelector('.stage');
+    const stageCaption = document.getElementById('stage-caption');
+    const stageCaptions = {
+      overview: 'Idea to production in Hong Kong',
+      front: 'React, TypeScript, and React Native interfaces',
+      back: 'Node.js, Python, and cloud services',
+    };
+    document.querySelectorAll('[data-stage-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-stage-tab') || 'overview';
+        if (stage) stage.setAttribute('data-focus', target);
+        if (stageCaption) stageCaption.textContent = stageCaptions[target] || stageCaptions.overview;
+        document.querySelectorAll('[data-stage-tab]').forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        document.querySelectorAll('[data-filter]').forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.toolkit-group').forEach((group) => {
+          const id = group.getAttribute('data-group');
+          group.hidden = filter !== 'all' && id !== filter;
+        });
+      });
+    });
+  </script>
+</SiteLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100dvh, 800px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
+    background-color: var(--bg-obsidian);
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset-block-start: -12%;
+    inset-inline: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, 140vw);
+    height: 620px;
+    background: radial-gradient(
+      ellipse 56% 52% at 50% 24%,
+      rgba(31, 71, 230, 0.34),
+      rgba(31, 71, 230, 0.08) 54%,
+      transparent 76%
+    );
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-title {
+    margin: 0 auto;
+    max-width: 17ch;
+    font-size: clamp(2.65rem, 6vw, 4.95rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    animation: rise-in 480ms var(--ease-out) both;
+  }
+
+  .hero-lead {
+    margin: 1.15rem auto 0;
+    max-width: 48ch;
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-muted);
+    animation: rise-in 520ms 60ms var(--ease-out) both;
+  }
+
+  .hero-action {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    animation: rise-in 540ms 120ms var(--ease-out) both;
+  }
+
+  /* Interactive Architectural Stage */
+  .stage {
+    margin-top: clamp(2rem, 3.6vw, 2.9rem);
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+    flex-wrap: wrap;
+  }
+
+  .stage-tabs {
+    display: inline-flex;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stage-tab {
+    position: relative;
+    padding: 0 0 0.6rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 160ms var(--ease-out);
+  }
+
+  .stage-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .stage-tab.is-active,
+  .stage-tab:hover,
+  .stage-tab:focus-visible {
+    color: var(--ink);
+  }
+
+  .stage-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .stage-caption {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .stage-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.25fr);
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .stage-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .trace {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1.25;
+    transition: stroke 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+
+  .trace-node {
+    fill: rgba(255, 255, 255, 0.25);
+    transition: fill 200ms var(--ease-out);
+  }
+
+  .stage-nodes {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .node {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background-color: var(--surface-elevated);
+    transition:
+      border-color 200ms var(--ease-out),
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .node-title {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .node-meta {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .identity-plate {
+    position: relative;
+    z-index: 1;
+    min-height: 196px;
+    padding: 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(31, 71, 230, 0.36), transparent 62%),
+      var(--bg-navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .identity-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .identity-mark {
+    font-size: var(--text-body);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .identity-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+
+  .identity-right {
+    text-align: right;
+  }
+
+  .identity-label {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .identity-value {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .code-plate {
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background-color: #0b101b;
+    overflow-x: auto;
+  }
+
+  .code-block {
+    margin: 0;
+    padding: 1.15rem 1.3rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: #d6e2f5;
+  }
+
+  .code-line {
+    display: block;
+    padding-inline: 0.35rem;
+    margin-inline: -0.35rem;
+    border-radius: 0.25rem;
+    transition:
+      background-color 200ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+
+  .ln {
+    display: inline-block;
+    width: 1.6rem;
+    color: #5d6f8e;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  .tk-kw {
+    color: #82aaff;
+  }
+
+  .tk-str {
+    color: var(--accent);
+  }
+
+  .stage[data-focus='front'] .node[data-node='back'] {
+    opacity: 0.42;
+  }
+  .stage[data-focus='front'] .node[data-node='front'],
+  .stage[data-focus='back'] .node[data-node='back'] {
+    border-color: rgba(216, 245, 88, 0.55);
+  }
+  .stage[data-focus='front'] .trace-front,
+  .stage[data-focus='back'] .trace-back {
+    stroke: var(--accent);
+  }
+  .stage[data-focus='front'] circle.trace-front,
+  .stage[data-focus='back'] circle.trace-back {
+    fill: var(--accent);
+  }
+  .stage[data-focus='front'] [data-code='front'],
+  .stage[data-focus='back'] [data-code='back'] {
+    background-color: rgba(216, 245, 88, 0.12);
+  }
+  .stage[data-focus='back'] .node[data-node='front'] {
+    opacity: 0.42;
+  }
+  .stage[data-focus='front'] [data-code='back'],
+  .stage[data-focus='back'] [data-code='front'] {
+    opacity: 0.45;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 62ch;
+  }
+
+  .about-copy p {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.72;
+    color: var(--ink-muted);
+  }
+
+  .about-copy p:first-child {
+    color: var(--ink);
+  }
+
+  /* Toolkit */
+  .section-head {
+    margin-bottom: 2.25rem;
+  }
+
+  .toolkit-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toolkit-group {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+  }
+
+  .toolkit-group[hidden] {
+    display: none;
+  }
+
+  .toolkit-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .toolkit-title {
+    margin: 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .toolkit-summary {
+    margin: 0.4rem 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .toolkit-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toolkit-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .toolkit-row:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .toolkit-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .toolkit-items {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  @keyframes rise-in {
+    from {
+      transform: translateY(14px);
+      opacity: 0.85;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .stage-grid {
+      grid-template-columns: 1fr;
+    }
+    .stage-lines {
+      display: none;
+    }
+    .about-grid,
+    .toolkit-group {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      min-height: auto;
+      padding-top: 6.25rem;
+      padding-bottom: 3.5rem;
+    }
+    .toolkit-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

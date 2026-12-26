@@ -1,0 +1,300 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { url } from '@utils/url-utils';
+
+const pageTitle = 'Privacy | Reemo Studio';
+const pageDescription =
+  'Privacy policy directory and document summary for apps and services published by Reemo studio.';
+
+const tocItems = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'collection', label: 'Information collection' },
+  { id: 'third-party', label: 'Third-party services' },
+  { id: 'logs', label: 'Log data & cookies' },
+  { id: 'security', label: 'Security & links' },
+  { id: 'children', label: 'Children' },
+  { id: 'contact', label: 'Policy contact' },
+];
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} activeNav="privacy">
+  <section class="page-masthead" aria-label="Privacy documents">
+    <div class="masthead-glow" aria-hidden="true"></div>
+    <div class="container masthead-inner">
+      <h1 class="masthead-title">Privacy.</h1>
+      <p class="masthead-lead">
+        Privacy policy pages associated with apps and services published by Reemo studio.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-navy policy-directory" aria-label="Policy index">
+    <div class="container">
+      <div class="policy-row">
+        <div class="policy-meta">
+          <h2 class="policy-title">General App Privacy Policy</h2>
+          <p class="policy-desc">
+            Covers all apps and services built and published by Reemo studio. Effective 2022-02-01. Covers local device information, third-party services, log data, cookies, and contact details.
+          </p>
+          <p class="policy-path">/privacy.html/</p>
+        </div>
+        <a class="cta-primary" href={url('/privacy.html/')}>
+          Open full policy
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-obsidian policy-sheet" aria-label="General app privacy policy summary">
+    <div class="container sheet-grid">
+      <aside class="sheet-nav" aria-label="On this page">
+        <h2 class="sheet-nav-title">Document sections</h2>
+        <ul>
+          {tocItems.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+
+      <article class="sheet-body">
+        <section class="doc-block" id="overview">
+          <h2>Overview</h2>
+          <p>
+            Reemo builds and publishes applications and services (the "Apps") as free apps unless otherwise stated. This policy applies to all Apps published by Reemo studio, which are provided at no cost and intended for use as is. If you choose to use any of these services, you agree to the collection and use of information in relation to this policy.
+          </p>
+          <p>
+            Terms used in the policy share the same meanings as in the Terms and Conditions accessible within the respective App unless otherwise defined.
+          </p>
+        </section>
+
+        <section class="doc-block" id="collection">
+          <h2>Information collection and use</h2>
+          <p>
+            For a better experience while using the service, certain personally identifiable information may be requested, including devreemo@gmail.com. Requested information is retained on your device and is not collected by Reemo in any way.
+          </p>
+        </section>
+
+        <section class="doc-block" id="third-party">
+          <h2>Third-party services</h2>
+          <p>
+            Some Apps may use third-party services that collect information used to identify you. Links to privacy policies of providers that may be used:
+          </p>
+          <ul>
+            <li>
+              <a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer">
+                Google Play Services ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://expo.io/privacy" target="_blank" rel="noopener noreferrer">
+                Expo ↗
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="doc-block" id="logs">
+          <h2>Log data and cookies</h2>
+          <p>
+            In the event of an error in an App, Log Data is collected through third-party products on your phone. This may include IP address, device name, operating system version, app configuration, time and date of use, and other statistics.
+          </p>
+          <p>
+            The service does not use cookies explicitly. However, third-party code and libraries used by an App may use cookies to collect information and improve their services. You can choose to accept or refuse these cookies.
+          </p>
+        </section>
+
+        <section class="doc-block" id="security">
+          <h2>Service providers, security, and external links</h2>
+          <p>
+            Third-party companies and individuals may be employed to facilitate the service, provide it on Reemo's behalf, perform related tasks, or analyze usage. They are obligated not to disclose or use information for any other purpose.
+          </p>
+          <p>
+            Commercially acceptable means are used to protect personal information, though no method of internet transmission or electronic storage is 100% secure. External links direct you to third-party sites not operated by Reemo.
+          </p>
+        </section>
+
+        <section class="doc-block" id="children">
+          <h2>Children's privacy</h2>
+          <p>
+            These services do not address anyone under the age of 13. Personally identifiable information from children under 13 is not knowingly collected; if discovered, it is immediately deleted from servers. Parents or guardians aware of such data should reach out so necessary action can be taken.
+          </p>
+        </section>
+
+        <section class="doc-block" id="contact">
+          <h2>Changes and contact</h2>
+          <p>
+            This policy is effective as of 2022-02-01 and may be updated periodically by posting changes on the standalone policy page.
+          </p>
+          <p>
+            For questions or suggestions regarding this privacy policy, contact devreemo@gmail.com.
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .policy-directory {
+    padding-block: clamp(2.5rem, 4.5vw, 3.5rem);
+  }
+
+  .policy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-block: 0.25rem;
+  }
+
+  .policy-meta {
+    max-width: 62ch;
+  }
+
+  .policy-title {
+    margin: 0;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .policy-desc {
+    margin: 0.75rem 0 0;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .policy-path {
+    margin: 0.5rem 0 0;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .sheet-nav {
+    position: sticky;
+    top: 6rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.15rem;
+  }
+
+  .sheet-nav-title {
+    margin: 0 0 0.85rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .sheet-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .sheet-nav a {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    transition: color 160ms var(--ease-out);
+  }
+
+  .sheet-nav a:hover,
+  .sheet-nav a:focus-visible {
+    color: var(--accent);
+  }
+
+  .sheet-body {
+    max-width: 65ch;
+  }
+
+  .doc-block {
+    scroll-margin-top: 6rem;
+    padding-block: 1.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .doc-block:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .doc-block h2 {
+    margin: 0 0 0.85rem;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .doc-block p {
+    margin: 0 0 0.95rem;
+    font-size: var(--text-body);
+    line-height: 1.72;
+    color: var(--ink-muted);
+  }
+
+  .doc-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .doc-block ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .doc-block li {
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .doc-block a {
+    color: var(--accent);
+    font-weight: 600;
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .doc-block a:hover,
+  .doc-block a:focus-visible {
+    opacity: 0.85;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  @media (max-width: 860px) {
+    .sheet-grid {
+      grid-template-columns: 1fr;
+    }
+    .sheet-nav {
+      position: static;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.25rem;
+    }
+  }
+</style>

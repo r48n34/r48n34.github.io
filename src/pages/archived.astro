@@ -1,0 +1,352 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { url } from '@utils/url-utils';
+
+const pageTitle = 'Archived | Reemo Studio';
+const pageDescription =
+  'Earlier standalone web games, browser experiments, and community pages kept live outside the main homepage.';
+
+const archivedPages = [
+  {
+    id: 'health-adventure',
+    category: 'games',
+    categoryLabel: 'Browser game',
+    title: '健康生活大冒險',
+    description:
+      'Four-stage interactive health adventure game with Easy, Hard, and Custom duration modes covering running, action cues, rhythm arrows, and movement.',
+    path: '/game/index.html/',
+    note: 'Some original external audio and image assets are no longer bundled in this repository.',
+  },
+  {
+    id: 'game-of-life',
+    category: 'games',
+    categoryLabel: 'Visual experiment',
+    title: 'Game of Life windows',
+    description:
+      'Conway cellular automaton built with p5.js that mirrors living and dead grid cells across tiled browser popup windows.',
+    path: '/game/play.html/',
+    note: 'Requires allowing popup windows in your browser to spawn the secondary grid.',
+  },
+  {
+    id: 'song-rng',
+    category: 'tools',
+    categoryLabel: 'Utility tool',
+    title: 'Play songs RNG',
+    description:
+      'Random YouTube song selector loaded from a curated text list with Enter-key triggering and playback history saved in localStorage.',
+    path: '/randProj/randpp.html/',
+    note: 'Reads track entries from /songWebText.txt in this site.',
+  },
+  {
+    id: 'minecraft-school',
+    category: 'community',
+    categoryLabel: 'Community project',
+    title: 'Minecraft school',
+    description:
+      'Showcase and download page for the LCCSC secondary school Minecraft map built by 17-18 graduating students, crediting builders and showing build progress.',
+    path: '/school/newSchoool.html/',
+    note: 'Original map built for Minecraft 1.12; includes gallery screenshots from the project.',
+  },
+];
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} activeNav="archived">
+  <section class="page-masthead" aria-label="Archived pages">
+    <div class="masthead-glow" aria-hidden="true"></div>
+    <div class="container masthead-inner">
+      <h1 class="masthead-title">Archived pages.</h1>
+      <p class="masthead-lead">
+        Earlier standalone games, browser experiments, and community pages kept live at their original paths outside the main homepage.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-navy archive-index" aria-label="Project directory">
+    <div class="container">
+      <div class="filter-tabs" role="tablist" aria-label="Filter archived pages">
+        <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-archive-filter="all">
+          All pages
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-archive-filter="games">
+          Games & experiments
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-archive-filter="tools">
+          Tools
+        </button>
+        <button type="button" class="filter-tab" role="tab" aria-selected="false" data-archive-filter="community">
+          Community
+        </button>
+      </div>
+
+      <div class="archive-list">
+        {archivedPages.map((item) => (
+          <article class="archive-item" data-category={item.category}>
+            <a class="archive-visual" href={url(item.path)} aria-label={`Open ${item.title}`}>
+              {item.id === 'health-adventure' && (
+                <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
+                  <rect width="360" height="225" fill="#090b10"></rect>
+                  <line x1="36" y1="162" x2="324" y2="162" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"></line>
+                  <rect x="44" y="102" width="54" height="60" rx="6" fill="#132245" stroke="rgba(255,255,255,0.16)"></rect>
+                  <rect x="114" y="78" width="54" height="84" rx="6" fill="#183066" stroke="rgba(255,255,255,0.22)"></rect>
+                  <rect x="184" y="56" width="54" height="106" rx="6" fill="#1f47e6" stroke="rgba(255,255,255,0.28)"></rect>
+                  <rect x="254" y="42" width="54" height="120" rx="6" fill="#d8f558"></rect>
+                  <path d="M58 84 L92 64 L132 72 L182 40 L254 30" fill="none" stroke="rgba(216,245,88,0.5)" stroke-width="1.5" stroke-dasharray="4 5"></path>
+                  <circle cx="281" cy="70" r="10" fill="#0b1202"></circle>
+                  <path d="M276 70 L280 74 L287 66" fill="none" stroke="#d8f558" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M62 184 L74 184 M132 184 L144 184 M202 184 L214 184 M272 184 L284 184" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              )}
+
+              {item.id === 'game-of-life' && (
+                <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
+                  <rect width="360" height="225" fill="#090b10"></rect>
+                  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                    <path d="M60 27V198M96 27V198M132 27V198M168 27V198M204 27V198M240 27V198M276 27V198M312 27V198"></path>
+                    <path d="M42 45H318M42 81H318M42 117H318M42 153H318M42 189H318"></path>
+                  </g>
+                  <rect x="97" y="46" width="34" height="34" rx="4" fill="#d8f558"></rect>
+                  <rect x="133" y="82" width="34" height="34" rx="4" fill="#d8f558"></rect>
+                  <rect x="61" y="118" width="34" height="34" rx="4" fill="#1f47e6"></rect>
+                  <rect x="97" y="118" width="34" height="34" rx="4" fill="#1f47e6"></rect>
+                  <rect x="133" y="118" width="34" height="34" rx="4" fill="#d8f558"></rect>
+                  <rect x="205" y="46" width="34" height="34" rx="4" fill="#183066"></rect>
+                  <rect x="241" y="82" width="34" height="34" rx="4" fill="#1f47e6"></rect>
+                  <rect x="241" y="118" width="34" height="34" rx="4" fill="#183066"></rect>
+                  <rect x="205" y="154" width="34" height="34" rx="4" fill="#1f47e6"></rect>
+                  <rect x="241" y="154" width="34" height="34" rx="4" fill="#132245"></rect>
+                </svg>
+              )}
+
+              {item.id === 'song-rng' && (
+                <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
+                  <rect width="360" height="225" fill="#090b10"></rect>
+                  <line x1="42" y1="112" x2="318" y2="112" stroke="rgba(255,255,255,0.12)" stroke-width="1"></line>
+                  <rect x="52" y="92" width="12" height="40" rx="6" fill="#183066"></rect>
+                  <rect x="74" y="70" width="12" height="84" rx="6" fill="#1f47e6"></rect>
+                  <rect x="96" y="84" width="12" height="56" rx="6" fill="#183066"></rect>
+                  <rect x="118" y="54" width="12" height="116" rx="6" fill="#d8f558"></rect>
+                  <rect x="140" y="76" width="12" height="72" rx="6" fill="#1f47e6"></rect>
+                  <rect x="162" y="42" width="12" height="140" rx="6" fill="#d8f558"></rect>
+                  <rect x="184" y="66" width="12" height="92" rx="6" fill="#1f47e6"></rect>
+                  <rect x="206" y="82" width="12" height="60" rx="6" fill="#183066"></rect>
+                  <rect x="228" y="58" width="12" height="108" rx="6" fill="#1f47e6"></rect>
+                  <rect x="250" y="90" width="12" height="44" rx="6" fill="#183066"></rect>
+                  <rect x="272" y="74" width="12" height="76" rx="6" fill="#1f47e6"></rect>
+                  <rect x="294" y="96" width="12" height="32" rx="6" fill="#183066"></rect>
+                  <circle cx="168" cy="112" r="24" fill="#090b10" fill-opacity="0.82" stroke="#d8f558" stroke-width="1.5"></circle>
+                  <path d="M163 102 L179 112 L163 122 Z" fill="#d8f558"></path>
+                </svg>
+              )}
+
+              {item.id === 'minecraft-school' && (
+                <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
+                  <rect width="360" height="225" fill="#090b10"></rect>
+                  <polygon points="180,38 264,86 180,134 96,86" fill="#1f47e6"></polygon>
+                  <polygon points="96,86 180,134 180,192 96,144" fill="#132245"></polygon>
+                  <polygon points="264,86 180,134 180,192 264,144" fill="#183066"></polygon>
+                  <polygon points="180,54 228,82 180,110 132,82" fill="#d8f558" fill-opacity="0.9"></polygon>
+                  <polygon points="116,112 134,122 134,146 116,136" fill="rgba(216,245,88,0.35)"></polygon>
+                  <polygon points="146,129 164,139 164,163 146,153" fill="rgba(255,255,255,0.22)"></polygon>
+                  <polygon points="196,139 214,129 214,153 196,163" fill="rgba(255,255,255,0.22)"></polygon>
+                  <polygon points="226,122 244,112 244,136 226,146" fill="rgba(216,245,88,0.35)"></polygon>
+                  <path d="M56 176 L180 208 L304 176" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.25"></path>
+                </svg>
+              )}
+            </a>
+
+            <div class="archive-body">
+              <p class="archive-kind">{item.categoryLabel}</p>
+              <h2 class="archive-title">
+                <a href={url(item.path)}>{item.title}</a>
+              </h2>
+              <p class="archive-desc">{item.description}</p>
+              <p class="archive-note">{item.note}</p>
+              <div class="archive-footer">
+                <span class="archive-path">{item.path}</span>
+                <a class="archive-open" href={url(item.path)}>
+                  Open page <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-obsidian archive-summary" aria-labelledby="archive-note-heading">
+    <div class="container note-grid">
+      <h2 id="archive-note-heading" class="section-heading">Original URLs preserved.</h2>
+      <p class="section-sub">
+        Every archived page stays reachable at its legacy path without cluttering the main portfolio. If an older link points directly to any of these experiments, it continues to resolve directly.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('[data-archive-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-archive-filter') || 'all';
+        document.querySelectorAll('[data-archive-filter]').forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.archive-item').forEach((item) => {
+          const category = item.getAttribute('data-category');
+          item.hidden = filter !== 'all' && category !== filter;
+        });
+      });
+    });
+  </script>
+</SiteLayout>
+
+<style>
+  .archive-index {
+    padding-top: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .archive-item {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 1.75rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .archive-item[hidden] {
+    display: none;
+  }
+
+  .archive-item:first-child {
+    padding-top: 0.75rem;
+  }
+
+  .archive-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .archive-visual {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background-color: var(--bg-obsidian);
+    aspect-ratio: 16 / 10;
+    transition:
+      border-color 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+
+  .archive-visual svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .archive-visual:hover,
+  .archive-visual:focus-visible {
+    border-color: rgba(216, 245, 88, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .archive-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .archive-kind {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .archive-title {
+    margin: 0.35rem 0 0;
+    font-size: var(--text-heading);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .archive-title a:hover,
+  .archive-title a:focus-visible {
+    color: var(--accent);
+  }
+
+  .archive-desc {
+    margin: 0.85rem 0 0;
+    max-width: 60ch;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .archive-note {
+    margin: 0.6rem 0 0;
+    max-width: 60ch;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .archive-footer {
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .archive-path {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+
+  .archive-open {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .archive-open:hover,
+  .archive-open:focus-visible {
+    opacity: 0.85;
+    transform: translateX(3px);
+  }
+
+  .note-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .note-grid .section-sub {
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 860px) {
+    .archive-item,
+    .note-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
