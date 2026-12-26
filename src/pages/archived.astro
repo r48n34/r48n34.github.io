@@ -38,6 +38,17 @@ const archivedPages = [
     note: 'Reads track entries from /songWebText.txt in this site.',
   },
   {
+    id: 'leafers',
+    category: 'tools',
+    categoryLabel: 'AI web app',
+    title: 'Leafers',
+    description:
+      'Deep learning Hong Kong plant recognition app backed by open Kaggle flower datasets (flower400 and flower258) with YOLOv5 detection.',
+    path: 'https://leafers.vercel.app/',
+    external: true,
+    note: 'Trained across 86,880 plant images covering 400 species; hosted externally on Vercel.',
+  },
+  {
     id: 'minecraft-school',
     category: 'community',
     categoryLabel: 'Community project',
@@ -79,9 +90,15 @@ const archivedPages = [
       </div>
 
       <div class="archive-list">
-        {archivedPages.map((item) => (
+        {archivedPages.map((item) => {
+          const itemHref = item.external ? item.path : url(item.path);
+          const linkAttrs = item.external
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {};
+
+          return (
           <article class="archive-item" data-category={item.category}>
-            <a class="archive-visual" href={url(item.path)} aria-label={`Open ${item.title}`}>
+            <a class="archive-visual" href={itemHref} {...linkAttrs} aria-label={`Open ${item.title}`}>
               {item.id === 'health-adventure' && (
                 <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
                   <rect width="360" height="225" fill="#090b10"></rect>
@@ -138,6 +155,24 @@ const archivedPages = [
                 </svg>
               )}
 
+              {item.id === 'leafers' && (
+                <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
+                  <rect width="360" height="225" fill="#090b10"></rect>
+                  <g stroke="rgba(216,245,88,0.65)" stroke-width="2" fill="none" stroke-linecap="round">
+                    <path d="M108 58V40H126"></path>
+                    <path d="M234 40H252V58"></path>
+                    <path d="M108 167V185H126"></path>
+                    <path d="M234 185H252V167"></path>
+                  </g>
+                  <path d="M180 174 C128 160, 114 106, 180 50 C246 106, 232 160, 180 174 Z" fill="#183066" stroke="#1f47e6" stroke-width="2"></path>
+                  <path d="M180 174 C150 152, 144 106, 180 62 C216 106, 210 152, 180 174 Z" fill="#1f47e6" fill-opacity="0.65"></path>
+                  <path d="M180 68 V182" stroke="#d8f558" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M180 100 L156 84 M180 124 L204 106 M180 146 L154 130" stroke="#d8f558" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"></path>
+                  <rect x="206" y="48" width="42" height="16" rx="4" fill="#d8f558"></rect>
+                  <text x="227" y="59" text-anchor="middle" fill="#0b1202" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="9" font-weight="800">400 sp</text>
+                </svg>
+              )}
+
               {item.id === 'minecraft-school' && (
                 <svg viewBox="0 0 360 225" width="360" height="225" aria-hidden="true">
                   <rect width="360" height="225" fill="#090b10"></rect>
@@ -157,19 +192,20 @@ const archivedPages = [
             <div class="archive-body">
               <p class="archive-kind">{item.categoryLabel}</p>
               <h2 class="archive-title">
-                <a href={url(item.path)}>{item.title}</a>
+                <a href={itemHref} {...linkAttrs}>{item.title}</a>
               </h2>
               <p class="archive-desc">{item.description}</p>
               <p class="archive-note">{item.note}</p>
               <div class="archive-footer">
                 <span class="archive-path">{item.path}</span>
-                <a class="archive-open" href={url(item.path)}>
+                <a class="archive-open" href={itemHref} {...linkAttrs}>
                   Open page <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   </section>

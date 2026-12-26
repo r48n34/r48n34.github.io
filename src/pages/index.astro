@@ -79,17 +79,16 @@ const featuredProjects = [
     alt: 'tab-to-components jumping from a browser button straight to its JSX source file',
   },
   {
-    id: 'terminal-tools',
+    id: 'global-color-picker',
     category: 'devtools',
-    kind: 'VS Code extension',
-    title: 'Terminal Tools',
+    kind: 'Chrome extension',
+    title: 'Global Color Picker',
     description:
-      'Reusable terminal layouts and local-first notes inside the VS Code Activity Bar. Define shells, folders, and startup commands once and open the whole workspace in one click.',
-    href: 'https://github.com/r48n34/vsc-terminal-tools',
-    linkLabel: 'View on GitHub',
-    visual: 'image',
-    img: '/projects/terminal-tools.png',
-    alt: 'Terminal Tools launching reusable multi-pane VS Code terminal layouts',
+      'Sample exact colors from anywhere on your screen in one click. Copy clean HEX and RGB values straight to your clipboard without leaving your active tab.',
+    href: 'https://chrome.google.com/webstore/detail/global-color-picker/iohmkhahkpicmogdfbnjkejnilbaccgg',
+    linkLabel: 'View on Chrome Web Store',
+    visual: 'color-picker',
+    alt: 'Global Color Picker Chrome extension sampling exact HEX and RGB colors from the screen',
   },
   {
     id: 'sekai-sticker-v2',
@@ -188,7 +187,7 @@ const featuredProjects = [
             <div class="sp-item"><span class="sp-avatar" style="background:#3b82f6"></span>Spoolbook</div>
             <div class="sp-item"><span class="sp-avatar" style="background:#22c55e"></span>DB graphers</div>
             <div class="sp-item"><span class="sp-avatar" style="background:#a855f7"></span>tab-to-components</div>
-            <div class="sp-item"><span class="sp-avatar" style="background:#f59e0b"></span>Terminal Tools</div>
+            <div class="sp-item"><span class="sp-avatar" style="background:#38bdf8"></span>Global Color Picker</div>
             <div class="sp-item is-muted"><span class="sp-plus">+</span>View all releases</div>
             <div class="sp-divider"></div>
             <div class="sp-item">
@@ -295,7 +294,104 @@ const featuredProjects = [
               rel="noopener noreferrer"
               aria-label={`Open ${project.title}`}
             >
-              <img src={project.img} alt={project.alt} loading="lazy" />
+              {project.visual === 'image' && project.img ? (
+                <img src={project.img} alt={project.alt} loading="lazy" />
+              ) : (
+                <svg viewBox="0 0 800 400" width="800" height="400" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gcp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#090b10" />
+                      <stop offset="55%" stop-color="#0c1528" />
+                      <stop offset="100%" stop-color="#0a1020" />
+                    </linearGradient>
+                    <linearGradient id="gcp-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0750cd" />
+                      <stop offset="45%" stop-color="#38bdf8" />
+                      <stop offset="78%" stop-color="#34d399" />
+                      <stop offset="100%" stop-color="#d8f558" />
+                    </linearGradient>
+                    <radialGradient id="gcp-glow" cx="30%" cy="52%" r="48%">
+                      <stop offset="0%" stop-color="#1f47e6" stop-opacity="0.45" />
+                      <stop offset="65%" stop-color="#1f47e6" stop-opacity="0.08" />
+                      <stop offset="100%" stop-color="#1f47e6" stop-opacity="0" />
+                    </radialGradient>
+                    <clipPath id="gcp-lens-clip">
+                      <circle cx="238" cy="200" r="88" />
+                    </clipPath>
+                  </defs>
+
+                  <rect width="800" height="400" fill="url(#gcp-bg)" />
+                  <rect width="800" height="400" fill="url(#gcp-glow)" />
+
+                  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                    <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400M640 0V400M720 0V400" />
+                    <path d="M0 80H800M0 160H800M0 240H800M0 320H800" />
+                  </g>
+
+                  <rect x="64" y="64" width="320" height="272" rx="22" fill="url(#gcp-spectrum)" fill-opacity="0.22" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+                  <rect x="88" y="88" width="272" height="224" rx="14" fill="url(#gcp-spectrum)" fill-opacity="0.88" />
+
+                  <g clip-path="url(#gcp-lens-clip)">
+                    <rect x="150" y="112" width="176" height="176" fill="#0d1b3e" />
+                    <rect x="150" y="112" width="44" height="44" fill="#0c3ca6" />
+                    <rect x="194" y="112" width="44" height="44" fill="#1849d6" />
+                    <rect x="238" y="112" width="44" height="44" fill="#2563eb" />
+                    <rect x="282" y="112" width="44" height="44" fill="#38bdf8" />
+                    <rect x="150" y="156" width="44" height="44" fill="#133d9e" />
+                    <rect x="194" y="156" width="44" height="44" fill="#1f47e6" />
+                    <rect x="238" y="156" width="44" height="44" fill="#2455eb" />
+                    <rect x="282" y="156" width="44" height="44" fill="#3b82f6" />
+                    <rect x="150" y="200" width="44" height="44" fill="#154fb8" />
+                    <rect x="194" y="200" width="44" height="44" fill="#1f47e6" />
+                    <rect x="238" y="200" width="44" height="44" fill="#2994d6" />
+                    <rect x="282" y="200" width="44" height="44" fill="#34d399" />
+                    <rect x="150" y="244" width="44" height="44" fill="#1d6fd6" />
+                    <rect x="194" y="244" width="44" height="44" fill="#38bdf8" />
+                    <rect x="238" y="244" width="44" height="44" fill="#34d399" />
+                    <rect x="282" y="244" width="44" height="44" fill="#d8f558" />
+
+                    <g stroke="rgba(9,11,16,0.38)" stroke-width="1">
+                      <path d="M194 112V288M238 112V288M282 112V288" />
+                      <path d="M150 156H326M150 200H326M150 244H326" />
+                    </g>
+
+                    <rect x="194" y="156" width="44" height="44" fill="none" stroke="#d8f558" stroke-width="3.5" />
+                  </g>
+
+                  <circle cx="238" cy="200" r="88" fill="none" stroke="#f4f7fc" stroke-width="5" />
+                  <circle cx="238" cy="200" r="91" fill="none" stroke="rgba(9,11,16,0.55)" stroke-width="2" />
+
+                  <path d="M326 178 C362 178, 372 178, 408 178" fill="none" stroke="rgba(216,245,88,0.55)" stroke-width="2" stroke-dasharray="5 6" />
+                  <circle cx="408" cy="178" r="5" fill="#d8f558" />
+
+                  <rect x="424" y="64" width="312" height="272" rx="18" fill="#101520" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+
+                  <circle cx="456" cy="98" r="9" fill="#1f47e6" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+                  <text x="476" y="103" fill="#f4f7fc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700">Pixel sampled</text>
+                  <rect x="628" y="83" width="84" height="28" rx="14" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)" stroke-width="1" />
+                  <text x="670" y="101" text-anchor="middle" fill="#34d399" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700">✓ Copied</text>
+
+                  <line x1="424" y1="126" x2="736" y2="126" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+                  <rect x="448" y="146" width="264" height="52" rx="12" fill="#151b29" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                  <rect x="462" y="160" width="24" height="24" rx="6" fill="#1f47e6" />
+                  <text x="498" y="169" fill="#b0bdd4" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600">HEX</text>
+                  <text x="498" y="187" fill="#f4f7fc" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="16" font-weight="700">#1F47E6</text>
+
+                  <rect x="448" y="210" width="264" height="52" rx="12" fill="#151b29" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                  <rect x="462" y="224" width="24" height="24" rx="6" fill="#38bdf8" />
+                  <text x="498" y="233" fill="#b0bdd4" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600">RGB</text>
+                  <text x="498" y="251" fill="#f4f7fc" font-family="JetBrains Mono Variable, ui-monospace, monospace" font-size="16" font-weight="700">31, 71, 230</text>
+
+                  <text x="448" y="286" fill="#b0bdd4" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600">Recent swatches</text>
+                  <circle cx="460" cy="306" r="11" fill="#1f47e6" stroke="#f4f7fc" stroke-width="2" />
+                  <circle cx="494" cy="306" r="11" fill="#38bdf8" />
+                  <circle cx="528" cy="306" r="11" fill="#34d399" />
+                  <circle cx="562" cy="306" r="11" fill="#d8f558" />
+                  <circle cx="596" cy="306" r="11" fill="#f59e0b" />
+                  <circle cx="630" cy="306" r="11" fill="#a78bfa" />
+                </svg>
+              )}
             </a>
 
             <div class="project-body">
@@ -376,50 +472,7 @@ const featuredProjects = [
             <p class="mc-copy"><strong>mantine-import-table</strong> parses and validates XLSX and CSV uploads using Zod schemas inside Mantine 7/8.</p>
           </a>
 
-          <!-- Card 3: Global Color Picker -->
-          <a class="more-card" href="https://chrome.google.com/webstore/detail/global-color-picker/iohmkhahkpicmogdfbnjkejnilbaccgg" target="_blank" rel="noopener noreferrer">
-            <div class="mc-stage" aria-hidden="true">
-              <div class="mc-flow">
-                <div class="mc-flow-root">
-                  <span class="mc-flow-ok">✓</span>
-                  Pixel sampled
-                </div>
-                <div class="mc-flow-children">
-                  <div class="mc-flow-line"></div>
-                  <div class="mc-flow-item">
-                    <span class="mc-swatch" style="background:#1f47e6"></span>
-                    HEX #1F47E6
-                  </div>
-                  <div class="mc-flow-item">
-                    <span class="mc-swatch" style="background:#d8f558"></span>
-                    RGB 216, 245, 88
-                  </div>
-                  <div class="mc-flow-item">
-                    <span class="mc-swatch" style="background:#34d399"></span>
-                    Copied to clipboard
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p class="mc-copy"><strong>Global Color Picker</strong> Chrome extension for sampling exact colors from anywhere on your screen in one click.</p>
-          </a>
-
-          <!-- Card 4: Leafers -->
-          <a class="more-card" href="https://leafers.vercel.app/" target="_blank" rel="noopener noreferrer">
-            <div class="mc-stage" aria-hidden="true">
-              <div class="mc-menu is-right">
-                <div class="mc-menu-head">Classifier <span>▾</span></div>
-                <div class="mc-menu-item"><span class="mc-dot" style="background:#34d399"></span>flower400 · 400 species</div>
-                <div class="mc-menu-item"><span class="mc-dot" style="background:#5e8bff"></span>flower258 · by genus</div>
-                <div class="mc-menu-item"><span class="mc-dot" style="background:#d8f558"></span>YOLOv5 detection</div>
-                <div class="mc-menu-item"><span class="mc-dot" style="background:#a78bfa"></span>86,880 plant images</div>
-              </div>
-              <div class="mc-fade"></div>
-            </div>
-            <p class="mc-copy"><strong>Leafers</strong> deep learning Hong Kong plant recognition app backed by open Kaggle flower datasets.</p>
-          </a>
-
-          <!-- Card 5: Archived experiments -->
+          <!-- Card 3: Archived experiments -->
           <a class="more-card" href={url('/archived/')}>
             <div class="mc-stage" aria-hidden="true">
               <div class="mc-flow">
@@ -431,11 +484,11 @@ const featuredProjects = [
                   <div class="mc-flow-line"></div>
                   <div class="mc-flow-item">健康生活大冒險</div>
                   <div class="mc-flow-item">Game of Life windows</div>
-                  <div class="mc-flow-item">Play songs RNG · School</div>
+                  <div class="mc-flow-item">Leafers · Songs RNG · School</div>
                 </div>
               </div>
             </div>
-            <p class="mc-copy"><strong>Archived experiments</strong> earlier standalone browser games, cellular automata, and community web builds.</p>
+            <p class="mc-copy"><strong>Archived experiments</strong> earlier standalone browser games, plant recognition, cellular automata, and community web builds.</p>
           </a>
         </div>
       </div>
@@ -1648,7 +1701,8 @@ const featuredProjects = [
       transform 180ms var(--ease-out);
   }
 
-  .project-visual img {
+  .project-visual img,
+  .project-visual svg {
     display: block;
     width: 100%;
     height: auto;
