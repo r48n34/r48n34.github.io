@@ -1,5 +1,6 @@
 ---
 import GlobalStyles from "@components/GlobalStyles.astro";
+import "../styles/global.css";
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
@@ -149,8 +150,7 @@ const siteLang = siteConfig.lang.replace('_', '-')
 	}
 </style>
 <style is:global>
-@tailwind components;
-@tailwind utilities;
+@reference "../styles/global.css";
 
 @layer components {
 	/* TODO: temporarily make banner height same for all pages since I cannot make the transition feel good

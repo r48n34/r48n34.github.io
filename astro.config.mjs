@@ -1,5 +1,4 @@
-import tailwind from "@astrojs/tailwind"
-import Compress from "astro-compress"
+import tailwindcss from "@tailwindcss/vite"
 import icon from "astro-icon"
 import { defineConfig } from "astro/config"
 import Color from "colorjs.io"
@@ -33,8 +32,8 @@ export default defineConfig({
   site: "https://fuwari.vercel.app/",
   base: "/",
   trailingSlash: "always",
+  compressHTML: true,
   integrations: [
-    tailwind(),
     swup({
       theme: false,
       animationClass: 'transition-',
@@ -52,9 +51,6 @@ export default defineConfig({
         "fa6-regular": ["*"],
         "fa6-solid": ["*"],
       },
-    }),
-    Compress({
-      Image: false,
     }),
     svelte(),
     sitemap(),
@@ -100,6 +96,7 @@ export default defineConfig({
     ],
   },
   vite: {
+    plugins: [tailwindcss()],
     build: {
       rollupOptions: {
         onwarn(warning, warn) {

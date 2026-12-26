@@ -21,7 +21,7 @@ const isPublic = src.startsWith('/');
 // https://github.com/withastro/astro/issues/3373
 let img;
 if (isLocal) {
-    const files = import.meta.glob<ImageMetadata>("../../**", { import: 'default' });
+    const files = import.meta.glob<ImageMetadata>("../../**/*.{png,jpg,jpeg,webp,gif,avif,svg,ico}", { import: 'default' });
     let normalizedPath = path.normalize(path.join("../../", basePath, src)).replace(/\\/g, "/");
     img = await (files[normalizedPath])();
 }

@@ -66,9 +66,7 @@ const className = Astro.props.class;
 
 <!-- Styles for copy-code-button -->
 <style lang="css" is:global>
-    @tailwind base;
-    @tailwind components;
-    @tailwind utilities;
+    @reference "../../styles/global.css";
 
     @layer components {
         .btn-regular-dark {
@@ -478,9 +476,7 @@ const className = Astro.props.class;
 </style>
 
 <style lang="css" is:global>
-    @tailwind base;
-    @tailwind components;
-    @tailwind utilities;
+    @reference "../../styles/global.css";
 
     @layer components {
         .custom-md h1 {
