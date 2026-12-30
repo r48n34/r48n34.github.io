@@ -38,7 +38,46 @@ const studioPillars = [
   },
 ];
 
-const featuredProjects = [
+interface FeaturedProject {
+  id: string;
+  featured?: boolean;
+  category: 'apps' | 'devtools' | 'web-ai';
+  kind: string;
+  title: string;
+  description: string;
+  highlights?: string[];
+  href: string;
+  linkLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  visual: 'image' | 'color-picker';
+  img?: string;
+  alt: string;
+}
+
+const featuredProjects: FeaturedProject[] = [
+  {
+    id: 'luremo',
+    featured: true,
+    category: 'apps',
+    kind: 'Desktop app · Windows & macOS',
+    title: 'Luremo',
+    description:
+      'Fast, local-first desktop workspace combining Markdown notes, Quick Scratchpad, region screenshots, multi-pane terminals, a built-in code editor, live system stats, 12 offline tools, optional private GitHub sync, and a floating Desktop Pill.',
+    highlights: [
+      'Rust + Tauri',
+      '12 offline tools',
+      'Desktop Pill',
+      'Private GitHub Sync',
+    ],
+    href: 'https://luremo.vercel.app/',
+    linkLabel: 'Open Luremo',
+    secondaryHref: 'https://github.com/r48n34/Luremo',
+    secondaryLabel: 'View on GitHub',
+    visual: 'image',
+    img: '/projects/luremo.svg',
+    alt: 'Luremo local-first desktop workspace with Markdown split view, live system stats, and floating Desktop Pill',
+  },
   {
     id: 'spoolbook',
     category: 'apps',
@@ -184,6 +223,7 @@ const featuredProjects = [
         <div class="studio-panel" aria-hidden="true">
           <div class="sp-glow"></div>
           <div class="sp-menu">
+            <div class="sp-item"><span class="sp-avatar" style="background:#3b6bff"></span>Luremo</div>
             <div class="sp-item"><span class="sp-avatar" style="background:#3b82f6"></span>Spoolbook</div>
             <div class="sp-item"><span class="sp-avatar" style="background:#22c55e"></span>DB graphers</div>
             <div class="sp-item"><span class="sp-avatar" style="background:#a855f7"></span>tab-to-components</div>
@@ -288,7 +328,7 @@ const featuredProjects = [
       <div class="project-list">
         {featuredProjects.map((project, index) => (
           <article
-            class={`project-row ${index % 2 === 1 ? 'is-reversed' : ''}`}
+            class={`project-row ${index % 2 === 1 ? 'is-reversed' : ''} ${project.featured ? 'is-featured' : ''}`}
             id={`project-${project.id}`}
             data-category={project.category}
           >
@@ -400,21 +440,48 @@ const featuredProjects = [
             </a>
 
             <div class="project-body">
-              <p class="project-kind">{project.kind}</p>
+              <div class="project-meta">
+                {project.featured && (
+                  <span class="featured-pill">
+                    <span class="featured-dot" aria-hidden="true"></span>
+                    Featured product
+                  </span>
+                )}
+                <p class="project-kind">{project.kind}</p>
+              </div>
               <h3 class="project-title">
                 <a href={project.href} target="_blank" rel="noopener noreferrer">
                   {project.title}
                 </a>
               </h3>
               <p class="project-desc">{project.description}</p>
-              <a
-                class="project-link"
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {project.linkLabel} <span aria-hidden="true">↗</span>
-              </a>
+              {project.highlights && (
+                <ul class="project-highlights" aria-label={`${project.title} highlights`}>
+                  {project.highlights.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              )}
+              <div class="project-actions">
+                <a
+                  class={project.featured ? 'cta-primary project-cta' : 'project-link'}
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.linkLabel} <span aria-hidden="true">↗</span>
+                </a>
+                {project.secondaryHref && (
+                  <a
+                    class="project-link-secondary"
+                    href={project.secondaryHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {project.secondaryLabel || 'GitHub'} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))}
@@ -1820,6 +1887,49 @@ const featuredProjects = [
     max-width: 52ch;
   }
 
+  .project-row.is-featured {
+    position: relative;
+    margin-bottom: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 1.25rem;
+    border: 1px solid rgba(59, 107, 255, 0.34);
+    background:
+      radial-gradient(ellipse 68% 82% at 14% 22%, rgba(7, 80, 205, 0.18), transparent 64%),
+      linear-gradient(155deg, rgba(16, 22, 38, 0.92) 0%, rgba(11, 14, 22, 0.96) 100%);
+  }
+
+  .project-row.is-featured .project-visual {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .featured-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(216, 245, 88, 0.42);
+    background-color: rgba(216, 245, 88, 0.1);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .featured-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
   .project-kind {
     margin: 0;
     font-size: var(--text-sm);
@@ -1848,8 +1958,39 @@ const featuredProjects = [
     color: var(--ink-muted);
   }
 
+  .project-highlights {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .project-highlights li {
+    padding: 0.28rem 0.68rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--line);
+    background-color: rgba(255, 255, 255, 0.04);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #dbe4f3;
+  }
+
+  .project-actions {
+    margin-top: 1.35rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.25rem;
+  }
+
+  .project-cta {
+    padding: 0.68rem 1.2rem;
+  }
+
   .project-link {
-    margin-top: 1.25rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -1863,6 +2004,22 @@ const featuredProjects = [
   .project-link:focus-visible {
     opacity: 0.86;
     transform: translateX(3px);
+  }
+
+  .project-link-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .project-link-secondary:hover,
+  .project-link-secondary:focus-visible {
+    color: var(--ink);
+    transform: translateX(2px);
   }
 
   /* More from the studio (carousel cards) */

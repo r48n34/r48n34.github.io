@@ -8,18 +8,44 @@ const pageDescription =
 
 interface ProjectItem {
   id: string;
+  featured?: boolean;
   category: 'apps' | 'devtools' | 'web-ai' | 'archived';
   kind: string;
   title: string;
   description: string;
+  highlights?: string[];
   href: string;
   linkLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
   external?: boolean;
   img?: string;
   alt: string;
 }
 
 const allProjects: ProjectItem[] = [
+  {
+    id: 'luremo',
+    featured: true,
+    category: 'apps',
+    kind: 'Desktop app · Windows & macOS',
+    title: 'Luremo',
+    description:
+      'Fast, local-first desktop workspace with Markdown notes, Quick Scratchpad, region screenshots, multi-pane terminals, a built-in code editor, live system stats, 12 offline tools, optional private GitHub sync, and a floating Desktop Pill.',
+    highlights: [
+      'Rust + Tauri',
+      '12 offline tools',
+      'Desktop Pill',
+      'Private GitHub Sync',
+    ],
+    href: 'https://luremo.vercel.app/',
+    linkLabel: 'Open Luremo',
+    secondaryHref: 'https://github.com/r48n34/Luremo',
+    secondaryLabel: 'View on GitHub',
+    external: true,
+    img: '/projects/luremo.svg',
+    alt: 'Luremo local-first desktop workspace with Markdown split view, live system stats, and floating Desktop Pill',
+  },
   {
     id: 'spoolbook',
     category: 'apps',
@@ -429,7 +455,7 @@ const totalCount = allProjects.length;
               </g>
             </svg>
           </div>
-          <p class="sc-copy"><strong>Local-first apps</strong></p>
+          <p class="sc-copy"><strong>Local-first apps</strong> including Luremo for desktop and Spoolbook for Android.</p>
         </a>
 
         <!-- Card 3: Web and AI index menu -->
@@ -483,7 +509,11 @@ const totalCount = allProjects.length;
             : {};
 
           return (
-            <article class="catalog-card" data-category={item.category}>
+            <article
+              class={`catalog-card ${item.featured ? 'is-featured' : ''}`}
+              id={`catalog-${item.id}`}
+              data-category={item.category}
+            >
               <a class="catalog-visual" href={itemHref} {...linkAttrs} aria-label={`Open ${item.title}`}>
                 {item.img ? (
                   <img src={item.img} alt={item.alt} loading="lazy" />
@@ -646,14 +676,45 @@ const totalCount = allProjects.length;
               </a>
 
               <div class="catalog-body">
-                <p class="catalog-kind">{item.kind}</p>
+                <div class="catalog-meta">
+                  {item.featured && (
+                    <span class="featured-pill">
+                      <span class="featured-dot" aria-hidden="true"></span>
+                      Featured product
+                    </span>
+                  )}
+                  <p class="catalog-kind">{item.kind}</p>
+                </div>
                 <h3 class="catalog-title">
                   <a href={itemHref} {...linkAttrs}>{item.title}</a>
                 </h3>
                 <p class="catalog-desc">{item.description}</p>
-                <a class="catalog-link" href={itemHref} {...linkAttrs}>
-                  {item.linkLabel} <span aria-hidden="true">↗</span>
-                </a>
+                {item.highlights && (
+                  <ul class="catalog-highlights" aria-label={`${item.title} highlights`}>
+                    {item.highlights.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+                <div class="catalog-actions">
+                  <a
+                    class={item.featured ? 'cta-primary catalog-cta' : 'catalog-link'}
+                    href={itemHref}
+                    {...linkAttrs}
+                  >
+                    {item.linkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                  {item.secondaryHref && (
+                    <a
+                      class="catalog-link-secondary"
+                      href={item.secondaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.secondaryLabel || 'GitHub'} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           );
@@ -1108,6 +1169,106 @@ const totalCount = allProjects.length;
     display: none;
   }
 
+  .catalog-card.is-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 1.75rem clamp(2rem, 4vw, 3.25rem);
+    align-items: center;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    border-radius: 1.25rem;
+    border: 1px solid rgba(59, 107, 255, 0.34);
+    background:
+      radial-gradient(ellipse 68% 82% at 14% 22%, rgba(7, 80, 205, 0.18), transparent 64%),
+      linear-gradient(155deg, rgba(16, 22, 38, 0.92) 0%, rgba(11, 14, 22, 0.96) 100%);
+  }
+
+  .catalog-card.is-featured[hidden] {
+    display: none;
+  }
+
+  .catalog-card.is-featured .catalog-body {
+    padding-top: 0;
+  }
+
+  .catalog-card.is-featured .catalog-title {
+    margin-top: 0.45rem;
+    font-size: var(--text-heading);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .catalog-card.is-featured .catalog-desc {
+    margin-top: 0.85rem;
+    line-height: 1.66;
+  }
+
+  .catalog-card.is-featured .catalog-actions {
+    margin-top: 1.35rem;
+    padding-top: 0;
+  }
+
+  .catalog-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.7rem;
+  }
+
+  .featured-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(216, 245, 88, 0.42);
+    background-color: rgba(216, 245, 88, 0.1);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .featured-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
+  .catalog-highlights {
+    list-style: none;
+    margin: 1.05rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .catalog-highlights li {
+    padding: 0.26rem 0.65rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--line);
+    background-color: rgba(255, 255, 255, 0.04);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #dbe4f3;
+  }
+
+  .catalog-actions {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .catalog-cta {
+    padding: 0.66rem 1.18rem;
+  }
+
   .catalog-visual {
     display: flex;
     align-items: center;
@@ -1179,8 +1340,6 @@ const totalCount = allProjects.length;
   }
 
   .catalog-link {
-    margin-top: auto;
-    padding-top: 1rem;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -1196,7 +1355,26 @@ const totalCount = allProjects.length;
     transform: translateX(3px);
   }
 
+  .catalog-link-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+    transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+
+  .catalog-link-secondary:hover,
+  .catalog-link-secondary:focus-visible {
+    color: var(--ink);
+    transform: translateX(2px);
+  }
+
   @media (max-width: 960px) {
+    .catalog-card.is-featured {
+      grid-template-columns: 1fr;
+    }
     .showcase-grid {
       grid-template-columns: 1fr;
     }
